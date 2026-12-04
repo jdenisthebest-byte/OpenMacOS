@@ -18,10 +18,19 @@ Reported by the project developer; independent verification and reproducible tes
 
 ## Snapshots
 
-Actual developer VM screenshots (image assets pending upload).
+Actual developer VM screenshots from the early OpenMac OS / PureDarwin-based build.
 
-- **Itsycal:** reaches the move-to-Applications prompt; full functionality is not established.
-- **Keka:** compression settings and preferences windows render; developer reports smooth operation.
+### Itsycal launch test
+
+Reaches the move-to-Applications prompt; full functionality is not established.
+
+![Itsycal launch test](itsycal-launch.webp)
+
+### Keka running
+
+Compression settings and preferences windows render; the developer reports smooth operation.
+
+![Keka running](keka-running.webp)
 
 ## Roadmap
 
