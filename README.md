@@ -6,6 +6,15 @@ OpenMac OS is our independent operating system project, based on a fork of the u
 
 > **Development status:** Experimental. This repository introduces the project; it does not yet contain a verified bootable release.
 
+## Current application compatibility
+
+Reported by the project developer; independent verification and reproducible test logs are pending.
+
+| Application | Current status |
+| --- | --- |
+| Ghostty | Main interface launches; terminal sessions are not functional yet. |
+| Keka | Runs smoothly in current reported testing. |
+
 ## Roadmap
 
 | Area | Goal |
