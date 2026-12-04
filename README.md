@@ -14,6 +14,14 @@ Reported by the project developer; independent verification and reproducible tes
 | --- | --- |
 | Ghostty | Main interface launches; terminal sessions are not functional yet. |
 | Keka | Runs smoothly in current reported testing. |
+| Itsycal | Launches to its move-to-Applications prompt. |
+
+## Snapshots
+
+Actual developer VM screenshots (image assets pending upload).
+
+- **Itsycal:** reaches the move-to-Applications prompt; full functionality is not established.
+- **Keka:** compression settings and preferences windows render; developer reports smooth operation.
 
 ## Roadmap
 
