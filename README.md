@@ -2,7 +2,7 @@
 
 **Open source. Native ambitions. A new desktop for macOS applications.**
 
-OpenMac OS is our independent operating system project, formerly known as our PureDarwin project. Our mission is to build a Darwin/XNU-based desktop capable of running macOS applications on compatible hardware.
+OpenMac OS is our independent operating system project, based on a fork of the upstream PureDarwin project. Our mission is to build a Darwin/XNU-based desktop capable of running macOS applications on compatible hardware.
 
 > **Development status:** Experimental. This repository introduces the project; it does not yet contain a verified bootable release.
 
