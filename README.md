@@ -16,6 +16,33 @@ Reported by the project developer; independent verification and reproducible tes
 | Keka | Runs smoothly in current reported testing. |
 | Itsycal | Launches to its move-to-Applications prompt. |
 
+### Compatibility demonstrated in related Darwin projects
+
+The following apps have been reported running or demonstrated on PureDarwin or its downstream project RefyOS (formerly BeagleOS). They are OpenMac OS integration and regression-test targets, **not** verified OpenMac OS support. Results can depend on framework versions, graphics drivers, and downstream changes that are not available in our build.
+
+| Application | Demonstrated on | Upstream status | Evidence / limitations |
+| --- | --- | --- | --- |
+| Firefox | PureDarwin / RefyOS | Reported running | [Original Mac binary; RefyOS reports accelerated rendering.](https://puredarwin.org/) |
+| TextMate | PureDarwin | Reported running | [Unmodified Mac application reported to run upstream.](https://puredarwin.org/) |
+| VLC | RefyOS / BeagleOS | Reported running | [Developer reports 1080p video playback with audio.](https://teapawt.net/arielhartung) |
+| REAPER | RefyOS / BeagleOS | Reported running | [Developer reports original Mac binary with working audio.](https://teapawt.net/arielhartung) |
+| SwiftBar 2.1.1 | RefyOS | Reported running | [Original Mac binary using Swift, AppKit and some SwiftUI.](https://teapawt.net/arielhartung) |
+| Pika | RefyOS | Partial | [Basic color picker and welcome interface work; Pro Picker is unsupported.](https://teapawt.net/arielhartung/status/2125648540894650618) |
+| Visual Studio Code | RefyOS | Work in progress | [Original x86_64 Mac build runs in development; full Electron functionality is unverified.](https://teapawt.net/arielhartung) |
+| paletta | PureDarwin (third-party project) | Work in progress | [Universal paint app demonstrated on PureDarwin; not ready for release.](https://teapawt.net/arielhartung) |
+
+Sources reviewed December 4, 2026. The [RefyOS compatibility catalog](https://refyos.com/compatibility/) could not be retrieved, so this is a non-exhaustive list of individually documented reports. No third-party application binaries or proprietary frameworks are bundled here.
+
+### Integration and testing priorities
+
+- Firefox and TextMate: reproduce upstream AppKit and graphics support; test browsing, text editing and file saving.
+- VLC and REAPER: verify media playback, audio output and device handling.
+- SwiftBar and Pika: implement missing Swift/SwiftUI interfaces and test menu items, picker behavior and permissions.
+- Visual Studio Code: test Electron rendering, sandbox behavior, editing and terminal processes; do not treat it as fully compatible until verified.
+- paletta: test drawing, document operations and image export when a reproducible build is available.
+
+Record the exact OpenMac OS commit, application version and architecture, launch logs, functional test results, and hardware or VM configuration before promoting an application to verified support.
+
 ## Snapshots
 
 Actual developer VM screenshots from the early OpenMac OS / PureDarwin-based build.
