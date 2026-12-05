@@ -1,0 +1,28 @@
+{
+  "provider": "WebKit",
+  "imports_by_consumer": {
+    "pd-candidate/Ghostty.app/Contents/Frameworks/Sparkle.framework/Versions/B/Sparkle": [
+      "_OBJC_CLASS_$_WKContentRuleListStore",
+      "_OBJC_CLASS_$_WKUserContentController",
+      "_OBJC_CLASS_$_WKUserScript",
+      "_OBJC_CLASS_$_WKWebView",
+      "_OBJC_CLASS_$_WKWebViewConfiguration",
+      "_OBJC_CLASS_$_WebPreferences",
+      "_OBJC_CLASS_$_WebView"
+    ]
+  },
+  "unique_import_count": 7,
+  "candidate_checked": true,
+  "matched": [
+    "_OBJC_CLASS_$_WKUserContentController",
+    "_OBJC_CLASS_$_WKUserScript",
+    "_OBJC_CLASS_$_WKWebView",
+    "_OBJC_CLASS_$_WKWebViewConfiguration",
+    "_OBJC_CLASS_$_WebPreferences",
+    "_OBJC_CLASS_$_WebView"
+  ],
+  "unmatched": [
+    "_OBJC_CLASS_$_WKContentRuleListStore"
+  ],
+  "scope": "Direct Intel symbol names only. Matching names are not ABI or launch proof."
+}

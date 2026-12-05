@@ -1,0 +1,14 @@
+#include <Availability.h>
+#include <os/availability.h>
+#undef API_AVAILABLE
+#undef API_UNAVAILABLE
+#undef API_DEPRECATED
+#undef API_DEPRECATED_WITH_REPLACEMENT
+#undef SPI_AVAILABLE
+#undef SPI_UNAVAILABLE
+#define API_AVAILABLE(...)
+#define API_UNAVAILABLE(...)
+#define API_DEPRECATED(...)
+#define API_DEPRECATED_WITH_REPLACEMENT(...)
+#define SPI_AVAILABLE(...)
+#define SPI_UNAVAILABLE(...)

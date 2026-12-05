@@ -1,0 +1,5 @@
+ext4: mount ok, dev 0x1000002
+com.apple.launchd                1        com.apple.launchd                                                1         *** launchd[1] has started up. ***
+pd-console-login: exec /bin/zsh
+neuswc: drawing to IOGOPFramebuffer
+CPU halted

@@ -1,0 +1,4 @@
+module PDItemProvider {
+    header "../../pd-foundation-native/Port/PDItemProvider.h"
+    export *
+}

@@ -1,0 +1,61 @@
+PD_SWIFT_APPINTENTS_VM_BEGIN
+ProductName:	PureDarwin
+ProductVersion:	26.5
+BuildVersion:	25F74
+prime_notifications: no keys
+PDSerialHID: listening for SOH lines on the serial console
+<array ID="0"></array>
+pdkext: loaded /Library/KernelCollections/AuxiliaryKernelExtensions.kc
+HID: Legacy shim 2
+Network configuration not updated
+00026414 [IOFB?]::waitQuietController time left 15, status 0, regId 0x10000013d
+00026417 [PWR]::systemPowerChange(e0000340)
+00026417 [DARK]::systemPowerChange  0x0->0xf
+00026419 [FB]::initializegIOFBSetPreviewImage: true
+00026421 [S]::readClamshellState 0
+kPEDisableScreen -1
+IOFB: console disabled, notifying DisplayModeWillChange
+IOFB: notified, calling enableController
+IOFB: enableController returned 0x0
+00026426 [display-A]::assignGLIndex openGLIndex 1 assigned 0x00000000 0x00000001
+00026426 [display-A]::open this 0x87cb087ccd823db3 "IOGOPFramebuffer" "display"
+00026427 [display-A]::open singleth 0, this 0x87cb087ccd823db3 controller 0x87cb087ccdba02b3
+00026427 [display-A]::open init time now 26427863561 start 26425790231
+00026429 [display-A]::updateOnlinekConnectionCheckEnable == -454540715616, status: 0xe00002c7, time: 0 ms
+00026429 [display-A]::updateOnline invalidating aliasMode 0xffffffff, currentDepth 0
+00026439 [display-A]::addFramebufferNotificationWithOptions added notification: 0xffffff962b9acc00 (AppleDisplay) (0x1, 0, 0x993) to group 1(1)
+00026441 [display-A]::displaysOnlinemakeDisplayConnects time: 11 ms
+00026445 [display-A]::open opened 1, started 0, gl 0x00000001
+00026445 [display-A]::open 0
+00026445 [IOGfbUC]::withTask
+00026446 [display-A-UC]::start
+neuswc: IOGOPFramebuffer opened (0x0)
+neuswc: drawing to IOGOPFramebuffer
+00026459 [display-A]::extGetCurrentDisplayMode displayMode 0x00000001, depth 0, aliasMode 0xffffffff
+00026461 [display-A-UC]::clientMemoryForType
+00026464 [display-A]::waitQuietController already waited
+display-A: newUserClient failed: 0 0xe00002c2 0x10000013d IOGOPFramebuffer
+neuswc: no presenter, copying into the mapped framebuffer
+00026489 [display-A]::extGetCurrentDisplayMode displayMode 0x00000001, depth 0, aliasMode 0xffffffff
+=== SwiftUIScroll ===
+Native scroll positions: 120.0, 592.0, 0.0
+PD_SWIFTUI_NATIVE_SCROLL_PASS document movement, end clamp and return to origin
+EXIT 0
+=== SwiftUIEditor ===
+PD_SWIFTUI_NATIVE_EDITOR_PASS multiline native edits, Unicode, binding update without feedback
+EXIT 0
+Ghostty is tested unchanged; later missing frameworks may mask unresolved imports.
+=== OriginalGhostty ===
+dyld: throwf: Symbol not found: _$s7SwiftUI10_ShapeViewVMn
+  Referenced from: /opt/pd-probe/Ghostty.app/Contents/MacOS/ghostty
+  Expected in: /System/Library/Frameworks/SwiftUI.framework/Versions/A/SwiftUI
+
+dyld: dyld cache load error: shared cache file open() failed
+dyld: Symbol not found: _$s7SwiftUI10_ShapeViewVMn
+  Referenced from: /opt/pd-probe/Ghostty.app/Contents/MacOS/ghostty
+  Expected in: /System/Library/Frameworks/SwiftUI.framework/Versions/A/SwiftUI
+
+Failed to send exception EXC_CORPSE_NOTIFY. error code: 5 for pid 86 proc=? etype=10 subcode=0x600000004
+/opt/pd-probe/run-probe: line 12:    86 Abort trap: 6              "$@"
+EXIT 134
+PD_SWIFT_APPINTENTS_VM_END

@@ -1,0 +1,50 @@
+{
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "payload_bytes": 352489189,
+  "formats": {
+    "FMG v1 raw": {
+      "bytes": 352490231,
+      "extract_ms": [
+        360.558,
+        188.883,
+        167.9
+      ],
+      "median_ms": 188.883,
+      "byte_audit_passed": true
+    },
+    "FMG v2 zstd 6": {
+      "bytes": 127598627,
+      "extract_ms": [
+        769.812,
+        708.408,
+        840.257
+      ],
+      "median_ms": 769.812,
+      "byte_audit_passed": true
+    },
+    "FMG v2 zstd 9": {
+      "bytes": 124343473,
+      "extract_ms": [
+        716.133,
+        713.571,
+        893.717
+      ],
+      "median_ms": 716.133,
+      "byte_audit_passed": true
+    },
+    "DEB zstd 6": {
+      "bytes": 126258120,
+      "extract_ms": [
+        1183.941,
+        1252.217,
+        1156.445
+      ],
+      "median_ms": 1183.941,
+      "byte_audit_passed": true
+    }
+  },
+  "note": "Same Chromium runtime files. Warm page cache; separate fresh output directory per run; DEB extraction is dpkg-deb -x, FMG verifies CRC on unpack. Not measured on XNU or Acer. No cold OS-cache claim.",
+  "verified_install_ms": 943.288,
+  "cached_launch_plan_median_ms": 0.246,
+  "random_64KiB_read_median_ms": 9.4515
+}

@@ -1,0 +1,88 @@
+run 0 old9 650.877
+run 0 new9 255.815
+run 0 new13 322.36
+run 0 new15 364.706
+run 0 deb 1264.95
+run 1 new9 193.399
+run 1 new13 179.461
+run 1 new15 185.204
+run 1 deb 779.192
+run 1 old9 797.352
+run 2 new13 220.507
+run 2 new15 213.693
+run 2 deb 958.965
+run 2 old9 769.274
+run 2 new9 231.606
+{
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "payload_bytes": 352489189,
+  "workers": 4,
+  "runs": 3,
+  "formats": {
+    "FMG v0.4 level 9": {
+      "bytes": 124343473,
+      "pack_ms": 6645.536,
+      "extract_ms": [
+        650.877,
+        797.352,
+        769.274
+      ],
+      "byte_audit_passed": true,
+      "extract_median_ms": 769.274
+    },
+    "FMG v0.5 level 9": {
+      "bytes": 124343473,
+      "pack_ms": 2607.935,
+      "extract_ms": [
+        255.815,
+        193.399,
+        231.606
+      ],
+      "byte_audit_passed": true,
+      "extract_median_ms": 231.606
+    },
+    "FMG v0.5 level 13": {
+      "bytes": 123263275,
+      "pack_ms": 12256.629,
+      "extract_ms": [
+        322.36,
+        179.461,
+        220.507
+      ],
+      "byte_audit_passed": true,
+      "extract_median_ms": 220.507
+    },
+    "FMG v0.5 level 15": {
+      "bytes": 122822257,
+      "pack_ms": 16334.706,
+      "extract_ms": [
+        364.706,
+        185.204,
+        213.693
+      ],
+      "byte_audit_passed": true,
+      "extract_median_ms": 213.693
+    },
+    "DEB zstd level 6": {
+      "bytes": 126258116,
+      "pack_ms": 4868.407,
+      "extract_ms": [
+        1264.95,
+        779.192,
+        958.965
+      ],
+      "byte_audit_passed": true,
+      "extract_median_ms": 958.965
+    }
+  },
+  "level_13_serial_extract_ms": [
+    484.338,
+    464.318,
+    585.826
+  ],
+  "level_13_serial_median_ms": 484.338,
+  "level_13_verified_install_ms": 481.522,
+  "cached_launch_plan_median_ms": 0.205,
+  "chromium_version": "Chromium 144.0.7559.96",
+  "notes": "Warm OS file cache, rotated order, fresh directories, same Chromium runtime, same-level v0.4/v0.5 archives bit-identical. SHA-256 byte audit outside timings on first extraction of each format. DEB uses dpkg-deb -x, no equivalent per-file CRC. Cached launch plan excludes browser initialization. Host Linux only, no page-rendering or XNU claim. Packing times are single runs."
+}

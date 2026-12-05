@@ -1,0 +1,4 @@
+{"image_bytes": 136345904, "installed": {"id": "f8726ea80441da3573e1ea877e56c996d56f35378f56c3b61c995385057b042a", "cached": false}}
+First combined benchmark timed out after installation. Timing rerun separately with /usr/bin/python3: 24 interleaved runs; old 45.523 ms median, new 1.091 ms median. See V07-CLI-system-python.json. Earlier venv timing retained separately (venv Python startup unusually slow, not used as headline).
+Adaptive warm result: 33554432 bytes read across 3 files, 32 MiB budget, 2934 MiB headroom, no skip.
+No real browser startup or navigation test in v0.7. Prior policy block and display issues are unresolved.

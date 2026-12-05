@@ -1,0 +1,16 @@
+test_absolute_link_rewrite (__main__.Tests.test_absolute_link_rewrite) ... ok
+test_collision (__main__.Tests.test_collision) ... ok
+test_deb (__main__.Tests.test_deb) ... ok
+test_dynamic (__main__.Tests.test_dynamic) ... ok
+test_link_escape (__main__.Tests.test_link_escape) ... ok
+test_link_write (__main__.Tests.test_link_write) ... ok
+test_missing_loader (__main__.Tests.test_missing_loader) ... ok
+test_mixed (__main__.Tests.test_mixed) ... ok
+test_no_host_run (__main__.Tests.test_no_host_run) ... ok
+test_rpm (__main__.Tests.test_rpm) ... ok
+test_traversal (__main__.Tests.test_traversal) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 11.728s
+
+OK

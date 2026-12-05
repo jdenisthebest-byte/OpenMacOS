@@ -1,0 +1,1 @@
+Combine ordinal 11, 92 unique bindings: 92 strong and 0 weak. The exact set equals the new Mach-O export-trie name matches. Matching names do not prove Apple layouts or behavior.

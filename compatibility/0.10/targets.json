@@ -1,0 +1,725 @@
+{
+  "target_architecture": "x86_64",
+  "refyos_catalog": "https://refyos.com/compatibility/",
+  "reef_catalog": "https://cutefish.org/reef/apps/",
+  "targets": [
+    {
+      "id": "1password",
+      "name": "1Password",
+      "version": null,
+      "kind": "Electron",
+      "source": "https://1password.com",
+      "reference": {
+        "project": "RefyOS",
+        "status": "progress",
+        "import_coverage_percent": null
+      }
+    },
+    {
+      "id": "alttab",
+      "name": "AltTab",
+      "version": "11.10.2",
+      "kind": "AppKit",
+      "source": "https://github.com/lwouis/alt-tab-macos",
+      "reference": {
+        "project": "RefyOS",
+        "status": "surveyed",
+        "import_coverage_percent": 81.7
+      }
+    },
+    {
+      "id": "appcommander",
+      "name": "AppCommander",
+      "version": "1.0",
+      "kind": "SwiftUI",
+      "source": null,
+      "reference": {
+        "project": "RefyOS",
+        "status": "surveyed",
+        "import_coverage_percent": 61.1
+      }
+    },
+    {
+      "id": "bun",
+      "name": "Bun",
+      "version": "1.4.5",
+      "kind": "Command line",
+      "source": "https://github.com/oven-sh/bun",
+      "reference": {
+        "project": "RefyOS",
+        "status": "works",
+        "import_coverage_percent": 100
+      }
+    },
+    {
+      "id": "bzip2",
+      "name": "bzip2",
+      "version": "1.0.8",
+      "kind": "Built-in tools",
+      "source": "https://sourceware.org/bzip2/",
+      "reference": {
+        "project": "RefyOS",
+        "status": "works",
+        "import_coverage_percent": null
+      }
+    },
+    {
+      "id": "chromium",
+      "name": "Chromium",
+      "version": null,
+      "kind": "Chromium",
+      "source": "https://www.chromium.org/getting-involved/download-chromium/"
+    },
+    {
+      "id": "claude-code",
+      "name": "Claude Code",
+      "version": "2.1.330",
+      "kind": "Command line",
+      "source": "https://claude.com/claude-code",
+      "reference": {
+        "project": "RefyOS",
+        "status": "works",
+        "import_coverage_percent": null
+      }
+    },
+    {
+      "id": "codeedit",
+      "name": "CodeEdit",
+      "version": "0.3.6",
+      "kind": "SwiftUI",
+      "source": "https://github.com/CodeEditApp/CodeEdit",
+      "reference": {
+        "project": "RefyOS",
+        "status": "surveyed",
+        "import_coverage_percent": 52.6
+      }
+    },
+    {
+      "id": "codex",
+      "name": "Codex CLI",
+      "version": "0.172.0",
+      "kind": "Command line",
+      "source": "https://github.com/openai/codex",
+      "reference": {
+        "project": "RefyOS",
+        "status": "works",
+        "import_coverage_percent": null
+      }
+    },
+    {
+      "id": "coteditor-7.1.2",
+      "name": "CotEditor",
+      "version": "7.1.2",
+      "kind": "AppKit + SwiftUI",
+      "source": "https://github.com/coteditor/CotEditor/releases",
+      "reference": {
+        "project": "Cutefish Reef"
+      }
+    },
+    {
+      "id": "coteditor",
+      "name": "CotEditor",
+      "version": "7.1.3",
+      "kind": "AppKit + SwiftUI",
+      "source": "https://github.com/coteditor/CotEditor",
+      "reference": {
+        "project": "RefyOS",
+        "status": "surveyed",
+        "import_coverage_percent": 44.3
+      }
+    },
+    {
+      "id": "curl",
+      "name": "curl",
+      "version": "8.21.0",
+      "kind": "Built-in tools",
+      "source": "https://curl.se",
+      "reference": {
+        "project": "RefyOS",
+        "status": "works",
+        "import_coverage_percent": null
+      }
+    },
+    {
+      "id": "deno",
+      "name": "Deno",
+      "version": "2.9.8",
+      "kind": "Command line",
+      "source": "https://github.com/denoland/deno",
+      "reference": {
+        "project": "RefyOS",
+        "status": "works",
+        "import_coverage_percent": 100
+      }
+    },
+    {
+      "id": "discord",
+      "name": "Discord",
+      "version": null,
+      "kind": "Electron",
+      "source": "https://discord.com",
+      "reference": {
+        "project": "RefyOS",
+        "status": "progress",
+        "import_coverage_percent": null
+      }
+    },
+    {
+      "id": "enchanted",
+      "name": "Enchanted",
+      "version": "1.8.2",
+      "kind": "SwiftUI",
+      "source": "https://github.com/gluonfield/enchanted",
+      "reference": {
+        "project": "RefyOS",
+        "status": "surveyed",
+        "import_coverage_percent": 50.8
+      }
+    },
+    {
+      "id": "fd",
+      "name": "fd",
+      "version": "10.5.2",
+      "kind": "Command line",
+      "source": "https://github.com/sharkdp/fd",
+      "reference": {
+        "project": "RefyOS",
+        "status": "works",
+        "import_coverage_percent": 100
+      }
+    },
+    {
+      "id": "figma",
+      "name": "Figma",
+      "version": null,
+      "kind": "Electron",
+      "source": "https://www.figma.com",
+      "reference": {
+        "project": "RefyOS",
+        "status": "progress",
+        "import_coverage_percent": null
+      }
+    },
+    {
+      "id": "firefox",
+      "name": "Firefox",
+      "version": "161.0",
+      "kind": "Other native",
+      "source": "https://www.mozilla.org/firefox/",
+      "reference": {
+        "project": "RefyOS",
+        "status": "partial",
+        "import_coverage_percent": 100
+      }
+    },
+    {
+      "id": "ghostty",
+      "name": "Ghostty",
+      "version": "1.4.0",
+      "kind": "AppKit + SwiftUI",
+      "source": "https://ghostty.org/download",
+      "reference": {
+        "project": "Cutefish Reef"
+      }
+    },
+    {
+      "id": "gh",
+      "name": "GitHub CLI",
+      "version": "2.105.0",
+      "kind": "Command line",
+      "source": "https://github.com/cli/cli",
+      "reference": {
+        "project": "RefyOS",
+        "status": "works",
+        "import_coverage_percent": 100
+      }
+    },
+    {
+      "id": "go",
+      "name": "Go",
+      "version": "1.27.4",
+      "kind": "Command line",
+      "source": "https://go.dev/",
+      "reference": {
+        "project": "RefyOS",
+        "status": "works",
+        "import_coverage_percent": 100
+      }
+    },
+    {
+      "id": "gzip",
+      "name": "gzip",
+      "version": "file_cmds-479",
+      "kind": "Built-in tools",
+      "source": "https://github.com/apple-oss-distributions/file_cmds",
+      "reference": {
+        "project": "RefyOS",
+        "status": "works",
+        "import_coverage_percent": null
+      }
+    },
+    {
+      "id": "hammerspoon",
+      "name": "Hammerspoon",
+      "version": "1.1.1",
+      "kind": "AppKit",
+      "source": "https://github.com/Hammerspoon/hammerspoon",
+      "reference": {
+        "project": "RefyOS",
+        "status": "surveyed",
+        "import_coverage_percent": 67.8
+      }
+    },
+    {
+      "id": "hdiutil",
+      "name": "hdiutil",
+      "version": null,
+      "kind": "Built-in tools",
+      "source": null,
+      "reference": {
+        "project": "RefyOS",
+        "status": "works",
+        "import_coverage_percent": null
+      }
+    },
+    {
+      "id": "hexfiend",
+      "name": "Hex Fiend",
+      "version": "2.18.1",
+      "kind": "AppKit",
+      "source": "https://github.com/HexFiend/HexFiend",
+      "reference": {
+        "project": "RefyOS",
+        "status": "surveyed",
+        "import_coverage_percent": null
+      }
+    },
+    {
+      "id": "homebrew",
+      "name": "Homebrew",
+      "version": "7.0.16",
+      "kind": "Command line",
+      "source": "https://brew.sh",
+      "reference": {
+        "project": "RefyOS",
+        "status": "partial",
+        "import_coverage_percent": null
+      }
+    },
+    {
+      "id": "hornet-doin",
+      "name": "HoRNet DoIn",
+      "version": "1.3.3",
+      "kind": "Other native",
+      "source": "https://www.hornetplugins.com",
+      "reference": {
+        "project": "RefyOS",
+        "status": "works",
+        "import_coverage_percent": null
+      }
+    },
+    {
+      "id": "network-cmds",
+      "name": "ifconfig, ping, netstat, route, arp",
+      "version": "network_cmds-741.100.2",
+      "kind": "Built-in tools",
+      "source": "https://github.com/apple-oss-distributions/network_cmds",
+      "reference": {
+        "project": "RefyOS",
+        "status": "works",
+        "import_coverage_percent": null
+      }
+    },
+    {
+      "id": "iina",
+      "name": "IINA",
+      "version": "1.5.1",
+      "kind": "AppKit + SwiftUI",
+      "source": "https://github.com/iina/iina",
+      "reference": {
+        "project": "RefyOS",
+        "status": "surveyed",
+        "import_coverage_percent": 72.8
+      },
+      "also_requested_by": "Cutefish Reef list"
+    },
+    {
+      "id": "iterm2",
+      "name": "iTerm2",
+      "version": "3.7.9",
+      "kind": "AppKit + SwiftUI",
+      "source": "https://github.com/gnachman/iTerm2",
+      "reference": {
+        "project": "RefyOS",
+        "status": "surveyed",
+        "import_coverage_percent": 75.7
+      }
+    },
+    {
+      "id": "itsycal-0.15.15",
+      "name": "Itsycal",
+      "version": "0.15.15",
+      "kind": "AppKit",
+      "source": "https://itsycal.s3.amazonaws.com/Itsycal-0.15.15.zip",
+      "reference": {
+        "project": "Cutefish Reef"
+      }
+    },
+    {
+      "id": "itsycal",
+      "name": "Itsycal",
+      "version": "0.29.0",
+      "kind": "AppKit",
+      "source": "https://github.com/sfsam/Itsycal",
+      "reference": {
+        "project": "RefyOS",
+        "status": "surveyed",
+        "import_coverage_percent": 94.5
+      }
+    },
+    {
+      "id": "jq",
+      "name": "jq",
+      "version": "1.8.2",
+      "kind": "Command line",
+      "source": "https://github.com/jqlang/jq",
+      "reference": {
+        "project": "RefyOS",
+        "status": "works",
+        "import_coverage_percent": 100
+      }
+    },
+    {
+      "id": "keepingyouawake",
+      "name": "KeepingYouAwake",
+      "version": "1.6.8",
+      "kind": "AppKit",
+      "source": "https://github.com/newmarcel/KeepingYouAwake",
+      "reference": {
+        "project": "RefyOS",
+        "status": "partial",
+        "import_coverage_percent": 99
+      }
+    },
+    {
+      "id": "keka",
+      "name": "Keka",
+      "version": "1.6.8",
+      "kind": "AppKit",
+      "source": "https://www.keka.io/",
+      "reference": {
+        "project": "Cutefish Reef"
+      }
+    },
+    {
+      "id": "linearmouse",
+      "name": "LinearMouse",
+      "version": null,
+      "kind": "AppKit + SwiftUI",
+      "source": "https://github.com/linearmouse/linearmouse",
+      "reference": {
+        "project": "RefyOS",
+        "status": "surveyed",
+        "import_coverage_percent": 59.2
+      }
+    },
+    {
+      "id": "maccy",
+      "name": "Maccy",
+      "version": "2.8.0",
+      "kind": "SwiftUI",
+      "source": "https://github.com/p0deje/Maccy",
+      "reference": {
+        "project": "RefyOS",
+        "status": "surveyed",
+        "import_coverage_percent": 54.1
+      }
+    },
+    {
+      "id": "macvim",
+      "name": "MacVim",
+      "version": "r184",
+      "kind": "AppKit",
+      "source": "https://github.com/macvim-dev/macvim",
+      "reference": {
+        "project": "RefyOS",
+        "status": "works",
+        "import_coverage_percent": 95.3
+      }
+    },
+    {
+      "id": "mstodo",
+      "name": "Microsoft To Do",
+      "version": "2.169 (260306.1239)",
+      "kind": "AppKit + SwiftUI",
+      "source": "https://apps.apple.com/app/microsoft-to-do/id1274495053",
+      "reference": {
+        "project": "RefyOS",
+        "status": "surveyed",
+        "import_coverage_percent": 73.9
+      }
+    },
+    {
+      "id": "word",
+      "name": "Microsoft Word",
+      "version": "16.114",
+      "kind": "Other native",
+      "source": "https://learn.microsoft.com/officeupdates/update-history-office-for-mac",
+      "reference": {
+        "project": "Cutefish Reef"
+      }
+    },
+    {
+      "id": "monitorcontrol",
+      "name": "MonitorControl",
+      "version": "4.4.0",
+      "kind": "AppKit + SwiftUI",
+      "source": "https://github.com/MonitorControl/MonitorControl",
+      "reference": {
+        "project": "RefyOS",
+        "status": "surveyed",
+        "import_coverage_percent": 91.5
+      }
+    },
+    {
+      "id": "mygo",
+      "name": "MyGo Music",
+      "version": "0.1.25",
+      "kind": "Other native",
+      "source": "https://music.egoist.dev/download/",
+      "reference": {
+        "project": "Cutefish Reef"
+      }
+    },
+    {
+      "id": "netnewswire",
+      "name": "NetNewsWire",
+      "version": "7.2.1",
+      "kind": "AppKit + SwiftUI",
+      "source": "https://github.com/Ranchero-Software/NetNewsWire/releases",
+      "reference": {
+        "project": "Cutefish Reef"
+      }
+    },
+    {
+      "id": "node",
+      "name": "Node.js",
+      "version": "26.13.1",
+      "kind": "Command line",
+      "source": "https://nodejs.org/",
+      "reference": {
+        "project": "RefyOS",
+        "status": "works",
+        "import_coverage_percent": 100
+      }
+    },
+    {
+      "id": "notion",
+      "name": "Notion",
+      "version": null,
+      "kind": "Electron",
+      "source": "https://www.notion.com",
+      "reference": {
+        "project": "RefyOS",
+        "status": "progress",
+        "import_coverage_percent": null
+      }
+    },
+    {
+      "id": "omnifocus",
+      "name": "OmniFocus",
+      "version": "4.9.3",
+      "kind": "AppKit + SwiftUI",
+      "source": "https://www.omnigroup.com/omnifocus",
+      "reference": {
+        "project": "Cutefish Reef"
+      }
+    },
+    {
+      "id": "opencode",
+      "name": "opencode",
+      "version": "1.19.6",
+      "kind": "Command line",
+      "source": "https://github.com/sst/opencode",
+      "reference": {
+        "project": "RefyOS",
+        "status": "works",
+        "import_coverage_percent": null
+      }
+    },
+    {
+      "id": "openemu",
+      "name": "OpenEmu",
+      "version": "2.4.1",
+      "kind": "AppKit",
+      "source": "https://github.com/OpenEmu/OpenEmu",
+      "reference": {
+        "project": "RefyOS",
+        "status": "surveyed",
+        "import_coverage_percent": 89.9
+      }
+    },
+    {
+      "id": "pika",
+      "name": "Pika",
+      "version": "2.0.3",
+      "kind": "SwiftUI",
+      "source": "https://github.com/superhighfives/pika",
+      "reference": {
+        "project": "RefyOS",
+        "status": "partial",
+        "import_coverage_percent": null
+      }
+    },
+    {
+      "id": "reaper",
+      "name": "REAPER",
+      "version": "7.86",
+      "kind": "Other native",
+      "source": "https://www.reaper.fm/",
+      "reference": {
+        "project": "RefyOS",
+        "status": "works",
+        "import_coverage_percent": 88.9
+      }
+    },
+    {
+      "id": "rectangle",
+      "name": "Rectangle",
+      "version": "2.0.5",
+      "kind": "AppKit + SwiftUI",
+      "source": "https://github.com/rxhanson/Rectangle",
+      "reference": {
+        "project": "RefyOS",
+        "status": "surveyed",
+        "import_coverage_percent": 64.6
+      }
+    },
+    {
+      "id": "ripgrep",
+      "name": "ripgrep",
+      "version": "16.0.0",
+      "kind": "Command line",
+      "source": "https://github.com/BurntSushi/ripgrep",
+      "reference": {
+        "project": "RefyOS",
+        "status": "works",
+        "import_coverage_percent": 100
+      }
+    },
+    {
+      "id": "sequelace",
+      "name": "Sequel Ace",
+      "version": "6.1.0 (20117)",
+      "kind": "AppKit + SwiftUI",
+      "source": "https://github.com/Sequel-Ace/Sequel-Ace",
+      "reference": {
+        "project": "RefyOS",
+        "status": "surveyed",
+        "import_coverage_percent": 65.5
+      }
+    },
+    {
+      "id": "slack",
+      "name": "Slack",
+      "version": null,
+      "kind": "Electron",
+      "source": "https://slack.com",
+      "reference": {
+        "project": "RefyOS",
+        "status": "progress",
+        "import_coverage_percent": null
+      }
+    },
+    {
+      "id": "sloth",
+      "name": "Sloth",
+      "version": "3.6",
+      "kind": "AppKit",
+      "source": "https://sveinbjorn.org/sloth",
+      "reference": {
+        "project": "Cutefish Reef"
+      }
+    },
+    {
+      "id": "speedtest",
+      "name": "Speedtest by Ookla",
+      "version": "1.29",
+      "kind": "GUI",
+      "source": "https://apps.apple.com/app/speedtest-by-ookla/id1153157709",
+      "reference": {
+        "project": "Cutefish Reef"
+      }
+    },
+    {
+      "id": "stats",
+      "name": "Stats",
+      "version": "3.1.1",
+      "kind": "AppKit + SwiftUI",
+      "source": "https://github.com/exelban/stats",
+      "reference": {
+        "project": "RefyOS",
+        "status": "surveyed",
+        "import_coverage_percent": 71.3
+      }
+    },
+    {
+      "id": "sudo",
+      "name": "sudo",
+      "version": "1.9.17p2",
+      "kind": "Built-in tools",
+      "source": "https://www.sudo.ws",
+      "reference": {
+        "project": "RefyOS",
+        "status": "works",
+        "import_coverage_percent": null
+      }
+    },
+    {
+      "id": "swiftbar",
+      "name": "SwiftBar",
+      "version": "2.1.1",
+      "kind": "AppKit + SwiftUI",
+      "source": "https://github.com/swiftbar/SwiftBar",
+      "reference": {
+        "project": "RefyOS",
+        "status": "works",
+        "import_coverage_percent": null
+      }
+    },
+    {
+      "id": "tailscale",
+      "name": "Tailscale",
+      "version": "1.105.0",
+      "kind": "Command line",
+      "source": "https://tailscale.com",
+      "reference": {
+        "project": "RefyOS",
+        "status": "partial",
+        "import_coverage_percent": null
+      }
+    },
+    {
+      "id": "tar",
+      "name": "tar (bsdtar)",
+      "version": "3.8.8",
+      "kind": "Built-in tools",
+      "source": "https://www.libarchive.org",
+      "reference": {
+        "project": "RefyOS",
+        "status": "works",
+        "import_coverage_percent": null
+      }
+    },
+    {
+      "id": "telegram-macos",
+      "name": "Telegram for macOS",
+      "version": "13.2.0",
+      "kind": "AppKit + SwiftUI",
+      "source": "https://macos.telegram.org",
+      "reference": {
+        "project": "Cutefish Reef"
+      }
+    }
+  ]
+}

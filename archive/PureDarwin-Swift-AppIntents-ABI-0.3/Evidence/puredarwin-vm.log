@@ -1,0 +1,20 @@
+PD_SWIFT_APPINTENTS_VM_BEGIN
+ProductName:	PureDarwin
+ProductVersion:	26.5
+BuildVersion:	25F74
+=== SwiftTypedResults ===
+PD_SWIFT_APPINTENTS_TYPED_RESULTS_PASS
+EXIT 0
+=== SwiftParametersAndQueries ===
+PD_SWIFT_APPINTENTS_PARAMETERS_AND_ENTITY_QUERIES_PASS
+PD_SWIFT_APPINTENTS_LOCAL_EXECUTION_PASS
+EXIT 0
+Ghostty is a loader-only test: the ABI gate is known red.
+=== OriginalGhostty ===
+dyld: dyld cache load error: shared cache file open() failed
+dyld: Library not loaded: /System/Library/Frameworks/Combine.framework/Versions/A/Combine
+  Referenced from: /opt/pd-probe/Ghostty.app/Contents/MacOS/ghostty
+  Reason: image not found
+/opt/pd-probe/run-probe: line 12:    59 Abort trap: 6              "$@"
+EXIT 134
+PD_SWIFT_APPINTENTS_VM_END

@@ -1,0 +1,18 @@
+diff --git a/textedit/src/main.m b/textedit/src/main.m
+index b43079a..b916cc2 100644
+--- a/textedit/src/main.m
++++ b/textedit/src/main.m
+@@ -14,7 +14,12 @@ static void EachFont(NSTextStorage *ts, NSRange r, void (^blk)(NSFont *f, NSRang
+ 	NSUInteger i = r.location, end = NSMaxRange(r);
+ 	while (i < end) { NSRange er; id v = [ts attribute: NSFontAttributeName atIndex: i effectiveRange: &er]; NSRange cut = NSIntersectionRange(er, r); blk(v, cut); i = NSMaxRange(er) > i ? NSMaxRange(er) : i + 1; }
+ }
+-@interface TEDocument : NSObject <NSWindowDelegate, NSTextViewDelegate> { @public NSWindow *window; NSTextView *text; NSString *path; BOOL rich, edited; NSView *fmtBar; NSScrollView *scroll; CGFloat zoom; NSSegmentedControl *traits, *align; NSComboBox *size; }
++#if defined(__PUREDARWIN__)
++@interface TEDocument : NSObject <NSWindowDelegate>
++#else
++@interface TEDocument : NSObject <NSWindowDelegate, NSTextViewDelegate>
++#endif
++{ @public NSWindow *window; NSTextView *text; NSString *path; BOOL rich, edited; NSView *fmtBar; NSScrollView *scroll; CGFloat zoom; NSSegmentedControl *traits, *align; NSComboBox *size; }
+ + (NSMutableArray *)all; + (TEDocument *)current;
+ - (void)open:(NSString *)p; - (BOOL)saveTo:(NSString *)p;
+ @end

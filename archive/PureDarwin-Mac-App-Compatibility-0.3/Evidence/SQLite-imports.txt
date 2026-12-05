@@ -1,0 +1,1 @@
+NetNewsWire startup closure RSDatabase: 38/38 chained SQLite symbol names exported. Not launch proof.

@@ -1,0 +1,14 @@
+{
+  "browser": "Chromium 144.0.7559.96",
+  "policy_file": "/etc/chromium/policies/managed/000_policy_merge.json",
+  "managed_URLBlocklist": ["*"],
+  "observed_navigation_results": {
+    "file_url": "blocked by organization policy",
+    "http_loopback_127_0_0_1": "blocked by organization policy",
+    "chrome_version_internal_page": "net::ERR_BLOCKED_BY_ADMINISTRATOR"
+  },
+  "conclusion": "This host is configured to block every navigable URL. The browser page failure is an administrative policy restriction, not evidence of an FMG or Chromium renderer defect.",
+  "policy_changed_or_bypassed": false,
+  "sandbox_disabled": false,
+  "next_valid_test": "Run tests/render_cdp.py as an unprivileged user in an environment where the administrator permits a dedicated loopback HTTP test origin."
+}

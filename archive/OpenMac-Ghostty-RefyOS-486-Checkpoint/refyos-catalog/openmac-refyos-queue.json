@@ -1,0 +1,1785 @@
+{
+  "provenance": {
+    "source_page": "https://refyos.com/compatibility/",
+    "catalog_payload_sha256": "bbe6b31c6459c0dd18ac44e8983d76e47fb7918efdea72e169806b9e8eefb51b",
+    "published_list_updated": "2026-12-03",
+    "captured_at_utc": "2026-12-05T02:38:56Z",
+    "scope_note": "Upstream metadata is attributed to RefyOS. No unverified OpenMac launches or workflows are asserted."
+  },
+  "execution_gate": {
+    "required_first": "Ghostty 1.4.0 original Intel app",
+    "proof": "Real Ghostty terminal window and visible output of an interactively typed command",
+    "other_app_launches_before_gate": false
+  },
+  "scope_counts": {
+    "main_catalog_rows": 61,
+    "gui_apps": 38,
+    "standalone_cli_apps": 13,
+    "built_in_tools_rows": 10,
+    "separate_audio_plugins": 17,
+    "refyos_main_status_totals": {
+      "progress": 7,
+      "surveyed": 21,
+      "works": 27,
+      "partial": 6
+    },
+    "refyos_plugin_status_totals": {
+      "works": 16,
+      "partial": 1
+    }
+  },
+  "gui_apps": [
+    {
+      "id": "1password",
+      "app": "1Password",
+      "kind": "Electron",
+      "source": "https://1password.com",
+      "refyos": {
+        "reported_status": "progress",
+        "reported_version": null,
+        "reported_tested_date": "2026-11-27",
+        "reported_minimum_macos": null,
+        "reported_import_coverage_percent": null,
+        "reported_license": "Proprietary"
+      },
+      "openmac": {
+        "scope_state": "queued behind Ghostty",
+        "catalog_launch_result": "not tested in this catalog pass",
+        "verified_artifact_version": null,
+        "verified_binary_sha256": null,
+        "actual_window": null,
+        "workflow_pass": null
+      },
+      "planned_workstream": "common-electron-runtime",
+      "acquisition_check": "obtain official artifact; independently check license, account, and Intel availability",
+      "planned_smoke_test": "Verify dependency loading and a real window before attempting a local app workflow."
+    },
+    {
+      "id": "alttab",
+      "app": "AltTab",
+      "kind": "AppKit",
+      "source": "https://github.com/lwouis/alt-tab-macos",
+      "refyos": {
+        "reported_status": "surveyed",
+        "reported_version": "11.10.2",
+        "reported_tested_date": "2026-11-23",
+        "reported_minimum_macos": "12.0",
+        "reported_import_coverage_percent": 81.7,
+        "reported_license": "GPL-3.0"
+      },
+      "openmac": {
+        "scope_state": "queued behind Ghostty",
+        "catalog_launch_result": "not tested in this catalog pass",
+        "verified_artifact_version": null,
+        "verified_binary_sha256": null,
+        "actual_window": null,
+        "workflow_pass": null
+      },
+      "planned_workstream": "desktop-integration",
+      "acquisition_check": "verify official artifact and Intel slice; do not infer redistribution permission",
+      "planned_smoke_test": "Verify actual menu item or window, then separately test the permission-dependent feature."
+    },
+    {
+      "id": "appcommander",
+      "app": "AppCommander",
+      "kind": "SwiftUI",
+      "source": null,
+      "refyos": {
+        "reported_status": "surveyed",
+        "reported_version": "1.0",
+        "reported_tested_date": "2026-11-23",
+        "reported_minimum_macos": "13.1",
+        "reported_import_coverage_percent": 61.1,
+        "reported_license": "Proprietary"
+      },
+      "openmac": {
+        "scope_state": "queued behind Ghostty",
+        "catalog_launch_result": "not tested in this catalog pass",
+        "verified_artifact_version": null,
+        "verified_binary_sha256": null,
+        "actual_window": null,
+        "workflow_pass": null
+      },
+      "planned_workstream": "swiftui-foundation",
+      "acquisition_check": "official source not supplied by upstream; identify it before acquisition",
+      "planned_smoke_test": "Verify dependency loading and a real window before attempting a local app workflow."
+    },
+    {
+      "id": "codeedit",
+      "app": "CodeEdit",
+      "kind": "SwiftUI",
+      "source": "https://github.com/CodeEditApp/CodeEdit",
+      "refyos": {
+        "reported_status": "surveyed",
+        "reported_version": "0.3.6",
+        "reported_tested_date": "2026-11-23",
+        "reported_minimum_macos": "12.0",
+        "reported_import_coverage_percent": 52.6,
+        "reported_license": "MIT"
+      },
+      "openmac": {
+        "scope_state": "queued behind Ghostty",
+        "catalog_launch_result": "not tested in this catalog pass",
+        "verified_artifact_version": null,
+        "verified_binary_sha256": null,
+        "actual_window": null,
+        "workflow_pass": null
+      },
+      "planned_workstream": "swiftui-foundation",
+      "acquisition_check": "verify official artifact and Intel slice; do not infer redistribution permission",
+      "planned_smoke_test": "Verify dependency loading and a real window before attempting a local app workflow."
+    },
+    {
+      "id": "coteditor",
+      "app": "CotEditor",
+      "kind": "AppKit + SwiftUI",
+      "source": "https://github.com/coteditor/CotEditor",
+      "refyos": {
+        "reported_status": "surveyed",
+        "reported_version": "7.1.3",
+        "reported_tested_date": "2026-11-23",
+        "reported_minimum_macos": "12.0",
+        "reported_import_coverage_percent": 44.3,
+        "reported_license": "Apache-2.0"
+      },
+      "openmac": {
+        "scope_state": "queued behind Ghostty",
+        "catalog_launch_result": "not tested in this catalog pass",
+        "verified_artifact_version": null,
+        "verified_binary_sha256": null,
+        "actual_window": null,
+        "workflow_pass": null
+      },
+      "planned_workstream": "swiftui-foundation",
+      "acquisition_check": "verify official artifact and Intel slice; do not infer redistribution permission",
+      "planned_smoke_test": "Verify dependency loading and a real window before attempting a local app workflow."
+    },
+    {
+      "id": "discord",
+      "app": "Discord",
+      "kind": "Electron",
+      "source": "https://discord.com",
+      "refyos": {
+        "reported_status": "progress",
+        "reported_version": null,
+        "reported_tested_date": "2026-11-27",
+        "reported_minimum_macos": null,
+        "reported_import_coverage_percent": null,
+        "reported_license": "Proprietary"
+      },
+      "openmac": {
+        "scope_state": "queued behind Ghostty",
+        "catalog_launch_result": "not tested in this catalog pass",
+        "verified_artifact_version": null,
+        "verified_binary_sha256": null,
+        "actual_window": null,
+        "workflow_pass": null
+      },
+      "planned_workstream": "common-electron-runtime",
+      "acquisition_check": "obtain official artifact; independently check license, account, and Intel availability",
+      "planned_smoke_test": "Verify dependency loading and a real window before attempting a local app workflow."
+    },
+    {
+      "id": "enchanted",
+      "app": "Enchanted",
+      "kind": "SwiftUI",
+      "source": "https://github.com/gluonfield/enchanted",
+      "refyos": {
+        "reported_status": "surveyed",
+        "reported_version": "1.8.2",
+        "reported_tested_date": "2026-11-23",
+        "reported_minimum_macos": "14.0",
+        "reported_import_coverage_percent": 50.8,
+        "reported_license": "Apache-2.0"
+      },
+      "openmac": {
+        "scope_state": "queued behind Ghostty",
+        "catalog_launch_result": "not tested in this catalog pass",
+        "verified_artifact_version": null,
+        "verified_binary_sha256": null,
+        "actual_window": null,
+        "workflow_pass": null
+      },
+      "planned_workstream": "swiftui-foundation",
+      "acquisition_check": "verify official artifact and Intel slice; do not infer redistribution permission",
+      "planned_smoke_test": "Verify dependency loading and a real window before attempting a local app workflow."
+    },
+    {
+      "id": "figma",
+      "app": "Figma",
+      "kind": "Electron",
+      "source": "https://www.figma.com",
+      "refyos": {
+        "reported_status": "progress",
+        "reported_version": null,
+        "reported_tested_date": "2026-11-27",
+        "reported_minimum_macos": null,
+        "reported_import_coverage_percent": null,
+        "reported_license": "Proprietary"
+      },
+      "openmac": {
+        "scope_state": "queued behind Ghostty",
+        "catalog_launch_result": "not tested in this catalog pass",
+        "verified_artifact_version": null,
+        "verified_binary_sha256": null,
+        "actual_window": null,
+        "workflow_pass": null
+      },
+      "planned_workstream": "common-electron-runtime",
+      "acquisition_check": "obtain official artifact; independently check license, account, and Intel availability",
+      "planned_smoke_test": "Verify dependency loading and a real window before attempting a local app workflow."
+    },
+    {
+      "id": "firefox",
+      "app": "Firefox",
+      "kind": "Other native",
+      "source": "https://www.mozilla.org/firefox/",
+      "refyos": {
+        "reported_status": "partial",
+        "reported_version": "161.0",
+        "reported_tested_date": "2026-11-25",
+        "reported_minimum_macos": "10.15",
+        "reported_import_coverage_percent": 100,
+        "reported_license": "MPL-2.0"
+      },
+      "openmac": {
+        "scope_state": "queued behind Ghostty",
+        "catalog_launch_result": "not tested in this catalog pass",
+        "verified_artifact_version": null,
+        "verified_binary_sha256": null,
+        "actual_window": null,
+        "workflow_pass": null
+      },
+      "planned_workstream": "native-app-launch",
+      "acquisition_check": "verify official artifact and Intel slice; do not infer redistribution permission",
+      "planned_smoke_test": "Verify dependency loading and a real window before attempting a local app workflow."
+    },
+    {
+      "id": "hammerspoon",
+      "app": "Hammerspoon",
+      "kind": "AppKit",
+      "source": "https://github.com/Hammerspoon/hammerspoon",
+      "refyos": {
+        "reported_status": "surveyed",
+        "reported_version": "1.1.1",
+        "reported_tested_date": "2026-11-23",
+        "reported_minimum_macos": "13.0",
+        "reported_import_coverage_percent": 67.8,
+        "reported_license": "MIT"
+      },
+      "openmac": {
+        "scope_state": "queued behind Ghostty",
+        "catalog_launch_result": "not tested in this catalog pass",
+        "verified_artifact_version": null,
+        "verified_binary_sha256": null,
+        "actual_window": null,
+        "workflow_pass": null
+      },
+      "planned_workstream": "desktop-integration",
+      "acquisition_check": "verify official artifact and Intel slice; do not infer redistribution permission",
+      "planned_smoke_test": "Verify actual menu item or window, then separately test the permission-dependent feature."
+    },
+    {
+      "id": "hexfiend",
+      "app": "Hex Fiend",
+      "kind": "AppKit",
+      "source": "https://github.com/HexFiend/HexFiend",
+      "refyos": {
+        "reported_status": "surveyed",
+        "reported_version": "2.18.1",
+        "reported_tested_date": "2026-11-25",
+        "reported_minimum_macos": null,
+        "reported_import_coverage_percent": null,
+        "reported_license": "BSD-2-Clause"
+      },
+      "openmac": {
+        "scope_state": "queued behind Ghostty",
+        "catalog_launch_result": "not tested in this catalog pass",
+        "verified_artifact_version": null,
+        "verified_binary_sha256": null,
+        "actual_window": null,
+        "workflow_pass": null
+      },
+      "planned_workstream": "native-app-launch",
+      "acquisition_check": "verify official artifact and Intel slice; do not infer redistribution permission",
+      "planned_smoke_test": "Verify dependency loading and a real window before attempting a local app workflow."
+    },
+    {
+      "id": "hornet-doin",
+      "app": "HoRNet DoIn",
+      "kind": "Other native",
+      "source": "https://www.hornetplugins.com",
+      "refyos": {
+        "reported_status": "works",
+        "reported_version": "1.3.3",
+        "reported_tested_date": "2026-12-03",
+        "reported_minimum_macos": null,
+        "reported_import_coverage_percent": null,
+        "reported_license": "Proprietary"
+      },
+      "openmac": {
+        "scope_state": "queued behind Ghostty",
+        "catalog_launch_result": "not tested in this catalog pass",
+        "verified_artifact_version": null,
+        "verified_binary_sha256": null,
+        "actual_window": null,
+        "workflow_pass": null
+      },
+      "planned_workstream": "media-audio-native",
+      "acquisition_check": "obtain official artifact; independently check license, account, and Intel availability",
+      "planned_smoke_test": "Verify a real app window; then test a local media session, separating audio, decode, and optional plugin support."
+    },
+    {
+      "id": "iina",
+      "app": "IINA",
+      "kind": "AppKit + SwiftUI",
+      "source": "https://github.com/iina/iina",
+      "refyos": {
+        "reported_status": "surveyed",
+        "reported_version": "1.5.1",
+        "reported_tested_date": "2026-11-23",
+        "reported_minimum_macos": "11.0",
+        "reported_import_coverage_percent": 72.8,
+        "reported_license": "GPL-3.0"
+      },
+      "openmac": {
+        "scope_state": "queued behind Ghostty",
+        "catalog_launch_result": "not tested in this catalog pass",
+        "verified_artifact_version": null,
+        "verified_binary_sha256": null,
+        "actual_window": null,
+        "workflow_pass": null
+      },
+      "planned_workstream": "media-audio-native",
+      "acquisition_check": "verify official artifact and Intel slice; do not infer redistribution permission",
+      "planned_smoke_test": "Verify a real app window; then test a local media session, separating audio, decode, and optional plugin support."
+    },
+    {
+      "id": "iterm2",
+      "app": "iTerm2",
+      "kind": "AppKit + SwiftUI",
+      "source": "https://github.com/gnachman/iTerm2",
+      "refyos": {
+        "reported_status": "surveyed",
+        "reported_version": "3.7.9",
+        "reported_tested_date": "2026-11-23",
+        "reported_minimum_macos": "13.0",
+        "reported_import_coverage_percent": 75.7,
+        "reported_license": "GPL-2.0"
+      },
+      "openmac": {
+        "scope_state": "queued behind Ghostty",
+        "catalog_launch_result": "not tested in this catalog pass",
+        "verified_artifact_version": null,
+        "verified_binary_sha256": null,
+        "actual_window": null,
+        "workflow_pass": null
+      },
+      "planned_workstream": "swiftui-foundation",
+      "acquisition_check": "verify official artifact and Intel slice; do not infer redistribution permission",
+      "planned_smoke_test": "Verify dependency loading and a real window before attempting a local app workflow."
+    },
+    {
+      "id": "itsycal",
+      "app": "Itsycal",
+      "kind": "AppKit",
+      "source": "https://github.com/sfsam/Itsycal",
+      "refyos": {
+        "reported_status": "surveyed",
+        "reported_version": "0.29.0",
+        "reported_tested_date": "2026-11-23",
+        "reported_minimum_macos": "10.14",
+        "reported_import_coverage_percent": 94.5,
+        "reported_license": "MIT"
+      },
+      "openmac": {
+        "scope_state": "queued behind Ghostty",
+        "catalog_launch_result": "not tested in this catalog pass",
+        "verified_artifact_version": null,
+        "verified_binary_sha256": null,
+        "actual_window": null,
+        "workflow_pass": null
+      },
+      "planned_workstream": "desktop-integration",
+      "acquisition_check": "verify official artifact and Intel slice; do not infer redistribution permission",
+      "planned_smoke_test": "Verify actual menu item or window, then separately test the permission-dependent feature."
+    },
+    {
+      "id": "keepingyouawake",
+      "app": "KeepingYouAwake",
+      "kind": "AppKit",
+      "source": "https://github.com/newmarcel/KeepingYouAwake",
+      "refyos": {
+        "reported_status": "partial",
+        "reported_version": "1.6.8",
+        "reported_tested_date": "2026-11-25",
+        "reported_minimum_macos": null,
+        "reported_import_coverage_percent": 99,
+        "reported_license": "MIT"
+      },
+      "openmac": {
+        "scope_state": "queued behind Ghostty",
+        "catalog_launch_result": "not tested in this catalog pass",
+        "verified_artifact_version": null,
+        "verified_binary_sha256": null,
+        "actual_window": null,
+        "workflow_pass": null
+      },
+      "planned_workstream": "desktop-integration",
+      "acquisition_check": "verify official artifact and Intel slice; do not infer redistribution permission",
+      "planned_smoke_test": "Verify actual menu item or window, then separately test the permission-dependent feature."
+    },
+    {
+      "id": "linearmouse",
+      "app": "LinearMouse",
+      "kind": "AppKit + SwiftUI",
+      "source": "https://github.com/linearmouse/linearmouse",
+      "refyos": {
+        "reported_status": "surveyed",
+        "reported_version": null,
+        "reported_tested_date": "2026-11-23",
+        "reported_minimum_macos": "10.15",
+        "reported_import_coverage_percent": 59.2,
+        "reported_license": "MIT"
+      },
+      "openmac": {
+        "scope_state": "queued behind Ghostty",
+        "catalog_launch_result": "not tested in this catalog pass",
+        "verified_artifact_version": null,
+        "verified_binary_sha256": null,
+        "actual_window": null,
+        "workflow_pass": null
+      },
+      "planned_workstream": "desktop-integration",
+      "acquisition_check": "verify official artifact and Intel slice; do not infer redistribution permission",
+      "planned_smoke_test": "Verify actual menu item or window, then separately test the permission-dependent feature."
+    },
+    {
+      "id": "maccy",
+      "app": "Maccy",
+      "kind": "SwiftUI",
+      "source": "https://github.com/p0deje/Maccy",
+      "refyos": {
+        "reported_status": "surveyed",
+        "reported_version": "2.8.0",
+        "reported_tested_date": "2026-11-23",
+        "reported_minimum_macos": "12.0",
+        "reported_import_coverage_percent": 54.1,
+        "reported_license": "MIT"
+      },
+      "openmac": {
+        "scope_state": "queued behind Ghostty",
+        "catalog_launch_result": "not tested in this catalog pass",
+        "verified_artifact_version": null,
+        "verified_binary_sha256": null,
+        "actual_window": null,
+        "workflow_pass": null
+      },
+      "planned_workstream": "desktop-integration",
+      "acquisition_check": "verify official artifact and Intel slice; do not infer redistribution permission",
+      "planned_smoke_test": "Verify actual menu item or window, then separately test the permission-dependent feature."
+    },
+    {
+      "id": "macvim",
+      "app": "MacVim",
+      "kind": "AppKit",
+      "source": "https://github.com/macvim-dev/macvim",
+      "refyos": {
+        "reported_status": "works",
+        "reported_version": "r184",
+        "reported_tested_date": "2026-11-25",
+        "reported_minimum_macos": null,
+        "reported_import_coverage_percent": 95.3,
+        "reported_license": "Vim"
+      },
+      "openmac": {
+        "scope_state": "queued behind Ghostty",
+        "catalog_launch_result": "not tested in this catalog pass",
+        "verified_artifact_version": null,
+        "verified_binary_sha256": null,
+        "actual_window": null,
+        "workflow_pass": null
+      },
+      "planned_workstream": "native-app-launch",
+      "acquisition_check": "verify official artifact and Intel slice; do not infer redistribution permission",
+      "planned_smoke_test": "Verify dependency loading and a real window before attempting a local app workflow."
+    },
+    {
+      "id": "mstodo",
+      "app": "Microsoft To Do",
+      "kind": "AppKit + SwiftUI",
+      "source": "https://apps.apple.com/app/microsoft-to-do/id1274495053",
+      "refyos": {
+        "reported_status": "surveyed",
+        "reported_version": "2.169 (260306.1239)",
+        "reported_tested_date": "2026-11-23",
+        "reported_minimum_macos": "13.0",
+        "reported_import_coverage_percent": 73.9,
+        "reported_license": "Proprietary"
+      },
+      "openmac": {
+        "scope_state": "queued behind Ghostty",
+        "catalog_launch_result": "not tested in this catalog pass",
+        "verified_artifact_version": null,
+        "verified_binary_sha256": null,
+        "actual_window": null,
+        "workflow_pass": null
+      },
+      "planned_workstream": "swiftui-foundation",
+      "acquisition_check": "official App Store listing; obtain an authorized Intel-compatible artifact",
+      "planned_smoke_test": "Verify dependency loading and a real window before attempting a local app workflow."
+    },
+    {
+      "id": "monitorcontrol",
+      "app": "MonitorControl",
+      "kind": "AppKit + SwiftUI",
+      "source": "https://github.com/MonitorControl/MonitorControl",
+      "refyos": {
+        "reported_status": "surveyed",
+        "reported_version": "4.4.0",
+        "reported_tested_date": "2026-11-23",
+        "reported_minimum_macos": "10.14",
+        "reported_import_coverage_percent": 91.5,
+        "reported_license": "MIT"
+      },
+      "openmac": {
+        "scope_state": "queued behind Ghostty",
+        "catalog_launch_result": "not tested in this catalog pass",
+        "verified_artifact_version": null,
+        "verified_binary_sha256": null,
+        "actual_window": null,
+        "workflow_pass": null
+      },
+      "planned_workstream": "desktop-integration",
+      "acquisition_check": "verify official artifact and Intel slice; do not infer redistribution permission",
+      "planned_smoke_test": "Verify actual menu item or window, then separately test the permission-dependent feature."
+    },
+    {
+      "id": "notion",
+      "app": "Notion",
+      "kind": "Electron",
+      "source": "https://www.notion.com",
+      "refyos": {
+        "reported_status": "progress",
+        "reported_version": null,
+        "reported_tested_date": "2026-11-27",
+        "reported_minimum_macos": null,
+        "reported_import_coverage_percent": null,
+        "reported_license": "Proprietary"
+      },
+      "openmac": {
+        "scope_state": "queued behind Ghostty",
+        "catalog_launch_result": "not tested in this catalog pass",
+        "verified_artifact_version": null,
+        "verified_binary_sha256": null,
+        "actual_window": null,
+        "workflow_pass": null
+      },
+      "planned_workstream": "common-electron-runtime",
+      "acquisition_check": "obtain official artifact; independently check license, account, and Intel availability",
+      "planned_smoke_test": "Verify dependency loading and a real window before attempting a local app workflow."
+    },
+    {
+      "id": "openemu",
+      "app": "OpenEmu",
+      "kind": "AppKit",
+      "source": "https://github.com/OpenEmu/OpenEmu",
+      "refyos": {
+        "reported_status": "surveyed",
+        "reported_version": "2.4.1",
+        "reported_tested_date": "2026-11-23",
+        "reported_minimum_macos": "10.14.4",
+        "reported_import_coverage_percent": 89.9,
+        "reported_license": "BSD + GPL"
+      },
+      "openmac": {
+        "scope_state": "queued behind Ghostty",
+        "catalog_launch_result": "not tested in this catalog pass",
+        "verified_artifact_version": null,
+        "verified_binary_sha256": null,
+        "actual_window": null,
+        "workflow_pass": null
+      },
+      "planned_workstream": "native-app-launch",
+      "acquisition_check": "verify official artifact and Intel slice; do not infer redistribution permission",
+      "planned_smoke_test": "Verify dependency loading and a real window before attempting a local app workflow."
+    },
+    {
+      "id": "pika",
+      "app": "Pika",
+      "kind": "SwiftUI",
+      "source": "https://github.com/superhighfives/pika",
+      "refyos": {
+        "reported_status": "partial",
+        "reported_version": "2.0.3",
+        "reported_tested_date": "2026-11-26",
+        "reported_minimum_macos": "14.0",
+        "reported_import_coverage_percent": null,
+        "reported_license": "MIT"
+      },
+      "openmac": {
+        "scope_state": "queued behind Ghostty",
+        "catalog_launch_result": "not tested in this catalog pass",
+        "verified_artifact_version": null,
+        "verified_binary_sha256": null,
+        "actual_window": null,
+        "workflow_pass": null
+      },
+      "planned_workstream": "swiftui-foundation",
+      "acquisition_check": "verify official artifact and Intel slice; do not infer redistribution permission",
+      "planned_smoke_test": "Verify dependency loading and a real window before attempting a local app workflow."
+    },
+    {
+      "id": "reaper",
+      "app": "REAPER",
+      "kind": "Other native",
+      "source": "https://www.reaper.fm/",
+      "refyos": {
+        "reported_status": "works",
+        "reported_version": "7.86",
+        "reported_tested_date": "2026-11-23",
+        "reported_minimum_macos": "11.0",
+        "reported_import_coverage_percent": 88.9,
+        "reported_license": "Proprietary"
+      },
+      "openmac": {
+        "scope_state": "queued behind Ghostty",
+        "catalog_launch_result": "not tested in this catalog pass",
+        "verified_artifact_version": null,
+        "verified_binary_sha256": null,
+        "actual_window": null,
+        "workflow_pass": null
+      },
+      "planned_workstream": "media-audio-native",
+      "acquisition_check": "obtain official artifact; independently check license, account, and Intel availability",
+      "planned_smoke_test": "Verify a real app window; then test a local media session, separating audio, decode, and optional plugin support."
+    },
+    {
+      "id": "rectangle",
+      "app": "Rectangle",
+      "kind": "AppKit + SwiftUI",
+      "source": "https://github.com/rxhanson/Rectangle",
+      "refyos": {
+        "reported_status": "surveyed",
+        "reported_version": "2.0.5",
+        "reported_tested_date": "2026-11-25",
+        "reported_minimum_macos": "12.0",
+        "reported_import_coverage_percent": 64.6,
+        "reported_license": "MIT"
+      },
+      "openmac": {
+        "scope_state": "queued behind Ghostty",
+        "catalog_launch_result": "not tested in this catalog pass",
+        "verified_artifact_version": null,
+        "verified_binary_sha256": null,
+        "actual_window": null,
+        "workflow_pass": null
+      },
+      "planned_workstream": "desktop-integration",
+      "acquisition_check": "verify official artifact and Intel slice; do not infer redistribution permission",
+      "planned_smoke_test": "Verify actual menu item or window, then separately test the permission-dependent feature."
+    },
+    {
+      "id": "sequelace",
+      "app": "Sequel Ace",
+      "kind": "AppKit + SwiftUI",
+      "source": "https://github.com/Sequel-Ace/Sequel-Ace",
+      "refyos": {
+        "reported_status": "surveyed",
+        "reported_version": "6.1.0 (20117)",
+        "reported_tested_date": "2026-11-23",
+        "reported_minimum_macos": "10.15",
+        "reported_import_coverage_percent": 65.5,
+        "reported_license": "MIT"
+      },
+      "openmac": {
+        "scope_state": "queued behind Ghostty",
+        "catalog_launch_result": "not tested in this catalog pass",
+        "verified_artifact_version": null,
+        "verified_binary_sha256": null,
+        "actual_window": null,
+        "workflow_pass": null
+      },
+      "planned_workstream": "swiftui-foundation",
+      "acquisition_check": "verify official artifact and Intel slice; do not infer redistribution permission",
+      "planned_smoke_test": "Verify dependency loading and a real window before attempting a local app workflow."
+    },
+    {
+      "id": "slack",
+      "app": "Slack",
+      "kind": "Electron",
+      "source": "https://slack.com",
+      "refyos": {
+        "reported_status": "progress",
+        "reported_version": null,
+        "reported_tested_date": "2026-11-27",
+        "reported_minimum_macos": null,
+        "reported_import_coverage_percent": null,
+        "reported_license": "Proprietary"
+      },
+      "openmac": {
+        "scope_state": "queued behind Ghostty",
+        "catalog_launch_result": "not tested in this catalog pass",
+        "verified_artifact_version": null,
+        "verified_binary_sha256": null,
+        "actual_window": null,
+        "workflow_pass": null
+      },
+      "planned_workstream": "common-electron-runtime",
+      "acquisition_check": "obtain official artifact; independently check license, account, and Intel availability",
+      "planned_smoke_test": "Verify dependency loading and a real window before attempting a local app workflow."
+    },
+    {
+      "id": "stats",
+      "app": "Stats",
+      "kind": "AppKit + SwiftUI",
+      "source": "https://github.com/exelban/stats",
+      "refyos": {
+        "reported_status": "surveyed",
+        "reported_version": "3.1.1",
+        "reported_tested_date": "2026-11-25",
+        "reported_minimum_macos": "12.0",
+        "reported_import_coverage_percent": 71.3,
+        "reported_license": "MIT"
+      },
+      "openmac": {
+        "scope_state": "queued behind Ghostty",
+        "catalog_launch_result": "not tested in this catalog pass",
+        "verified_artifact_version": null,
+        "verified_binary_sha256": null,
+        "actual_window": null,
+        "workflow_pass": null
+      },
+      "planned_workstream": "desktop-integration",
+      "acquisition_check": "verify official artifact and Intel slice; do not infer redistribution permission",
+      "planned_smoke_test": "Verify actual menu item or window, then separately test the permission-dependent feature."
+    },
+    {
+      "id": "swiftbar",
+      "app": "SwiftBar",
+      "kind": "AppKit + SwiftUI",
+      "source": "https://github.com/swiftbar/SwiftBar",
+      "refyos": {
+        "reported_status": "works",
+        "reported_version": "2.1.1",
+        "reported_tested_date": "2026-11-26",
+        "reported_minimum_macos": "10.14.4",
+        "reported_import_coverage_percent": null,
+        "reported_license": "MIT"
+      },
+      "openmac": {
+        "scope_state": "queued behind Ghostty",
+        "catalog_launch_result": "not tested in this catalog pass",
+        "verified_artifact_version": null,
+        "verified_binary_sha256": null,
+        "actual_window": null,
+        "workflow_pass": null
+      },
+      "planned_workstream": "desktop-integration",
+      "acquisition_check": "verify official artifact and Intel slice; do not infer redistribution permission",
+      "planned_smoke_test": "Verify actual menu item or window, then separately test the permission-dependent feature."
+    },
+    {
+      "id": "telegram-desktop",
+      "app": "Telegram Desktop",
+      "kind": "Qt",
+      "source": "https://github.com/telegramdesktop/tdesktop",
+      "refyos": {
+        "reported_status": "works",
+        "reported_version": "7.4.6",
+        "reported_tested_date": "2026-11-26",
+        "reported_minimum_macos": "10.13",
+        "reported_import_coverage_percent": null,
+        "reported_license": "GPL-3.0"
+      },
+      "openmac": {
+        "scope_state": "queued behind Ghostty",
+        "catalog_launch_result": "not tested in this catalog pass",
+        "verified_artifact_version": null,
+        "verified_binary_sha256": null,
+        "actual_window": null,
+        "workflow_pass": null
+      },
+      "planned_workstream": "qt-runtime",
+      "acquisition_check": "verify official artifact and Intel slice; do not infer redistribution permission",
+      "planned_smoke_test": "Verify dependency loading and a real window before attempting a local app workflow."
+    },
+    {
+      "id": "telegram-macos",
+      "app": "Telegram for macOS",
+      "kind": "AppKit",
+      "source": "https://macos.telegram.org",
+      "refyos": {
+        "reported_status": "progress",
+        "reported_version": "13.2.0",
+        "reported_tested_date": "2026-11-27",
+        "reported_minimum_macos": null,
+        "reported_import_coverage_percent": null,
+        "reported_license": null
+      },
+      "openmac": {
+        "scope_state": "queued behind Ghostty",
+        "catalog_launch_result": "not tested in this catalog pass",
+        "verified_artifact_version": null,
+        "verified_binary_sha256": null,
+        "actual_window": null,
+        "workflow_pass": null
+      },
+      "planned_workstream": "native-app-launch",
+      "acquisition_check": "release terms not supplied by upstream; verify vendor terms",
+      "planned_smoke_test": "Verify dependency loading and a real window before attempting a local app workflow."
+    },
+    {
+      "id": "textmate",
+      "app": "TextMate",
+      "kind": "AppKit",
+      "source": "https://github.com/textmate/textmate",
+      "refyos": {
+        "reported_status": "surveyed",
+        "reported_version": "2.0.23",
+        "reported_tested_date": "2026-11-23",
+        "reported_minimum_macos": null,
+        "reported_import_coverage_percent": 90.2,
+        "reported_license": "GPL-3.0"
+      },
+      "openmac": {
+        "scope_state": "queued behind Ghostty",
+        "catalog_launch_result": "not tested in this catalog pass",
+        "verified_artifact_version": null,
+        "verified_binary_sha256": null,
+        "actual_window": null,
+        "workflow_pass": null
+      },
+      "planned_workstream": "native-app-launch",
+      "acquisition_check": "verify official artifact and Intel slice; do not infer redistribution permission",
+      "planned_smoke_test": "Verify dependency loading and a real window before attempting a local app workflow."
+    },
+    {
+      "id": "topmanager",
+      "app": "TopManager",
+      "kind": "SwiftUI",
+      "source": "https://github.com/hariel1985/TopManager",
+      "refyos": {
+        "reported_status": "surveyed",
+        "reported_version": "1.2.0",
+        "reported_tested_date": "2026-11-23",
+        "reported_minimum_macos": "13.0",
+        "reported_import_coverage_percent": 40.7,
+        "reported_license": "GPL-3.0"
+      },
+      "openmac": {
+        "scope_state": "queued behind Ghostty",
+        "catalog_launch_result": "not tested in this catalog pass",
+        "verified_artifact_version": null,
+        "verified_binary_sha256": null,
+        "actual_window": null,
+        "workflow_pass": null
+      },
+      "planned_workstream": "swiftui-foundation",
+      "acquisition_check": "verify official artifact and Intel slice; do not infer redistribution permission",
+      "planned_smoke_test": "Verify dependency loading and a real window before attempting a local app workflow."
+    },
+    {
+      "id": "transmission",
+      "app": "Transmission",
+      "kind": "AppKit",
+      "source": "https://github.com/transmission/transmission",
+      "refyos": {
+        "reported_status": "partial",
+        "reported_version": "4.1.4",
+        "reported_tested_date": "2026-11-25",
+        "reported_minimum_macos": "12.0",
+        "reported_import_coverage_percent": 95.9,
+        "reported_license": "GPL-2.0 / GPL-3.0"
+      },
+      "openmac": {
+        "scope_state": "queued behind Ghostty",
+        "catalog_launch_result": "not tested in this catalog pass",
+        "verified_artifact_version": null,
+        "verified_binary_sha256": null,
+        "actual_window": null,
+        "workflow_pass": null
+      },
+      "planned_workstream": "native-app-launch",
+      "acquisition_check": "verify official artifact and Intel slice; do not infer redistribution permission",
+      "planned_smoke_test": "Verify dependency loading and a real window before attempting a local app workflow."
+    },
+    {
+      "id": "vscode",
+      "app": "Visual Studio Code",
+      "kind": "Electron",
+      "source": "https://code.visualstudio.com",
+      "refyos": {
+        "reported_status": "progress",
+        "reported_version": null,
+        "reported_tested_date": "2026-11-27",
+        "reported_minimum_macos": null,
+        "reported_import_coverage_percent": null,
+        "reported_license": "Proprietary"
+      },
+      "openmac": {
+        "scope_state": "queued behind Ghostty",
+        "catalog_launch_result": "not tested in this catalog pass",
+        "verified_artifact_version": null,
+        "verified_binary_sha256": null,
+        "actual_window": null,
+        "workflow_pass": null
+      },
+      "planned_workstream": "common-electron-runtime",
+      "acquisition_check": "obtain official artifact; independently check license, account, and Intel availability",
+      "planned_smoke_test": "Verify dependency loading and a real window before attempting a local app workflow."
+    },
+    {
+      "id": "vlc",
+      "app": "VLC",
+      "kind": "Other native",
+      "source": "https://www.videolan.org/vlc/",
+      "refyos": {
+        "reported_status": "works",
+        "reported_version": "3.0.24",
+        "reported_tested_date": "2026-11-23",
+        "reported_minimum_macos": null,
+        "reported_import_coverage_percent": 95.4,
+        "reported_license": "GPL-2.0-or-later"
+      },
+      "openmac": {
+        "scope_state": "queued behind Ghostty",
+        "catalog_launch_result": "not tested in this catalog pass",
+        "verified_artifact_version": null,
+        "verified_binary_sha256": null,
+        "actual_window": null,
+        "workflow_pass": null
+      },
+      "planned_workstream": "media-audio-native",
+      "acquisition_check": "verify official artifact and Intel slice; do not infer redistribution permission",
+      "planned_smoke_test": "Verify a real app window; then test a local media session, separating audio, decode, and optional plugin support."
+    },
+    {
+      "id": "xcodes",
+      "app": "Xcodes",
+      "kind": "SwiftUI",
+      "source": "https://github.com/XcodesOrg/XcodesApp",
+      "refyos": {
+        "reported_status": "surveyed",
+        "reported_version": "4.2.0",
+        "reported_tested_date": "2026-11-23",
+        "reported_minimum_macos": "12.0",
+        "reported_import_coverage_percent": 66.3,
+        "reported_license": "MIT"
+      },
+      "openmac": {
+        "scope_state": "queued behind Ghostty",
+        "catalog_launch_result": "not tested in this catalog pass",
+        "verified_artifact_version": null,
+        "verified_binary_sha256": null,
+        "actual_window": null,
+        "workflow_pass": null
+      },
+      "planned_workstream": "swiftui-foundation",
+      "acquisition_check": "verify official artifact and Intel slice; do not infer redistribution permission",
+      "planned_smoke_test": "Verify dependency loading and a real window before attempting a local app workflow."
+    }
+  ],
+  "standalone_cli_apps": [
+    {
+      "id": "bun",
+      "app": "Bun",
+      "kind": "Command line",
+      "source": "https://github.com/oven-sh/bun",
+      "refyos": {
+        "reported_status": "works",
+        "reported_version": "1.4.5",
+        "reported_tested_date": "2026-11-23",
+        "reported_minimum_macos": "13.0",
+        "reported_import_coverage_percent": 100,
+        "reported_license": "MIT"
+      },
+      "openmac": {
+        "scope_state": "queued behind Ghostty",
+        "catalog_launch_result": "not tested in this catalog pass",
+        "verified_artifact_version": null,
+        "verified_binary_sha256": null,
+        "actual_window": null,
+        "workflow_pass": null
+      },
+      "planned_workstream": "offline-cli-loader",
+      "acquisition_check": "verify official artifact and Intel slice; do not infer redistribution permission",
+      "planned_smoke_test": "Confirm Intel binary identity, then check version and a deterministic offline subcommand where available."
+    },
+    {
+      "id": "claude-code",
+      "app": "Claude Code",
+      "kind": "Command line",
+      "source": "https://claude.com/claude-code",
+      "refyos": {
+        "reported_status": "works",
+        "reported_version": "2.1.330",
+        "reported_tested_date": "2026-11-25",
+        "reported_minimum_macos": null,
+        "reported_import_coverage_percent": null,
+        "reported_license": "Proprietary"
+      },
+      "openmac": {
+        "scope_state": "queued behind Ghostty",
+        "catalog_launch_result": "not tested in this catalog pass",
+        "verified_artifact_version": null,
+        "verified_binary_sha256": null,
+        "actual_window": null,
+        "workflow_pass": null
+      },
+      "planned_workstream": "offline-cli-loader",
+      "acquisition_check": "obtain official artifact; independently check license, account, and Intel availability",
+      "planned_smoke_test": "Confirm Intel binary identity, then check version and a deterministic offline subcommand where available."
+    },
+    {
+      "id": "codex",
+      "app": "Codex CLI",
+      "kind": "Command line",
+      "source": "https://github.com/openai/codex",
+      "refyos": {
+        "reported_status": "works",
+        "reported_version": "0.172.0",
+        "reported_tested_date": "2026-11-24",
+        "reported_minimum_macos": null,
+        "reported_import_coverage_percent": null,
+        "reported_license": "Apache-2.0"
+      },
+      "openmac": {
+        "scope_state": "queued behind Ghostty",
+        "catalog_launch_result": "not tested in this catalog pass",
+        "verified_artifact_version": null,
+        "verified_binary_sha256": null,
+        "actual_window": null,
+        "workflow_pass": null
+      },
+      "planned_workstream": "offline-cli-loader",
+      "acquisition_check": "verify official artifact and Intel slice; do not infer redistribution permission",
+      "planned_smoke_test": "Confirm Intel binary identity, then check version and a deterministic offline subcommand where available."
+    },
+    {
+      "id": "deno",
+      "app": "Deno",
+      "kind": "Command line",
+      "source": "https://github.com/denoland/deno",
+      "refyos": {
+        "reported_status": "works",
+        "reported_version": "2.9.8",
+        "reported_tested_date": "2026-11-23",
+        "reported_minimum_macos": "12.0",
+        "reported_import_coverage_percent": 100,
+        "reported_license": "MIT"
+      },
+      "openmac": {
+        "scope_state": "queued behind Ghostty",
+        "catalog_launch_result": "not tested in this catalog pass",
+        "verified_artifact_version": null,
+        "verified_binary_sha256": null,
+        "actual_window": null,
+        "workflow_pass": null
+      },
+      "planned_workstream": "offline-cli-loader",
+      "acquisition_check": "verify official artifact and Intel slice; do not infer redistribution permission",
+      "planned_smoke_test": "Confirm Intel binary identity, then check version and a deterministic offline subcommand where available."
+    },
+    {
+      "id": "fd",
+      "app": "fd",
+      "kind": "Command line",
+      "source": "https://github.com/sharkdp/fd",
+      "refyos": {
+        "reported_status": "works",
+        "reported_version": "10.5.2",
+        "reported_tested_date": "2026-11-23",
+        "reported_minimum_macos": null,
+        "reported_import_coverage_percent": 100,
+        "reported_license": "MIT OR Apache-2.0"
+      },
+      "openmac": {
+        "scope_state": "queued behind Ghostty",
+        "catalog_launch_result": "not tested in this catalog pass",
+        "verified_artifact_version": null,
+        "verified_binary_sha256": null,
+        "actual_window": null,
+        "workflow_pass": null
+      },
+      "planned_workstream": "offline-cli-loader",
+      "acquisition_check": "verify official artifact and Intel slice; do not infer redistribution permission",
+      "planned_smoke_test": "Confirm Intel binary identity, then check version and a deterministic offline subcommand where available."
+    },
+    {
+      "id": "gh",
+      "app": "GitHub CLI",
+      "kind": "Command line",
+      "source": "https://github.com/cli/cli",
+      "refyos": {
+        "reported_status": "works",
+        "reported_version": "2.105.0",
+        "reported_tested_date": "2026-11-23",
+        "reported_minimum_macos": "13.0",
+        "reported_import_coverage_percent": 100,
+        "reported_license": "MIT"
+      },
+      "openmac": {
+        "scope_state": "queued behind Ghostty",
+        "catalog_launch_result": "not tested in this catalog pass",
+        "verified_artifact_version": null,
+        "verified_binary_sha256": null,
+        "actual_window": null,
+        "workflow_pass": null
+      },
+      "planned_workstream": "offline-cli-loader",
+      "acquisition_check": "verify official artifact and Intel slice; do not infer redistribution permission",
+      "planned_smoke_test": "Confirm Intel binary identity, then check version and a deterministic offline subcommand where available."
+    },
+    {
+      "id": "go",
+      "app": "Go",
+      "kind": "Command line",
+      "source": "https://go.dev/",
+      "refyos": {
+        "reported_status": "works",
+        "reported_version": "1.27.4",
+        "reported_tested_date": "2026-11-23",
+        "reported_minimum_macos": "11.0",
+        "reported_import_coverage_percent": 100,
+        "reported_license": "BSD-3-Clause"
+      },
+      "openmac": {
+        "scope_state": "queued behind Ghostty",
+        "catalog_launch_result": "not tested in this catalog pass",
+        "verified_artifact_version": null,
+        "verified_binary_sha256": null,
+        "actual_window": null,
+        "workflow_pass": null
+      },
+      "planned_workstream": "offline-cli-loader",
+      "acquisition_check": "verify official artifact and Intel slice; do not infer redistribution permission",
+      "planned_smoke_test": "Confirm Intel binary identity, then check version and a deterministic offline subcommand where available."
+    },
+    {
+      "id": "homebrew",
+      "app": "Homebrew",
+      "kind": "Command line",
+      "source": "https://brew.sh",
+      "refyos": {
+        "reported_status": "partial",
+        "reported_version": "7.0.16",
+        "reported_tested_date": "2026-11-27",
+        "reported_minimum_macos": null,
+        "reported_import_coverage_percent": null,
+        "reported_license": "BSD-2-Clause"
+      },
+      "openmac": {
+        "scope_state": "queued behind Ghostty",
+        "catalog_launch_result": "not tested in this catalog pass",
+        "verified_artifact_version": null,
+        "verified_binary_sha256": null,
+        "actual_window": null,
+        "workflow_pass": null
+      },
+      "planned_workstream": "offline-cli-loader",
+      "acquisition_check": "verify official artifact and Intel slice; do not infer redistribution permission",
+      "planned_smoke_test": "Confirm Intel binary identity, then check version and a deterministic offline subcommand where available."
+    },
+    {
+      "id": "jq",
+      "app": "jq",
+      "kind": "Command line",
+      "source": "https://github.com/jqlang/jq",
+      "refyos": {
+        "reported_status": "works",
+        "reported_version": "1.8.2",
+        "reported_tested_date": "2026-11-23",
+        "reported_minimum_macos": "14.0",
+        "reported_import_coverage_percent": 100,
+        "reported_license": "MIT"
+      },
+      "openmac": {
+        "scope_state": "queued behind Ghostty",
+        "catalog_launch_result": "not tested in this catalog pass",
+        "verified_artifact_version": null,
+        "verified_binary_sha256": null,
+        "actual_window": null,
+        "workflow_pass": null
+      },
+      "planned_workstream": "offline-cli-loader",
+      "acquisition_check": "verify official artifact and Intel slice; do not infer redistribution permission",
+      "planned_smoke_test": "Confirm Intel binary identity, then check version and a deterministic offline subcommand where available."
+    },
+    {
+      "id": "node",
+      "app": "Node.js",
+      "kind": "Command line",
+      "source": "https://nodejs.org/",
+      "refyos": {
+        "reported_status": "works",
+        "reported_version": "26.13.1",
+        "reported_tested_date": "2026-11-23",
+        "reported_minimum_macos": "13.5",
+        "reported_import_coverage_percent": 100,
+        "reported_license": "MIT"
+      },
+      "openmac": {
+        "scope_state": "queued behind Ghostty",
+        "catalog_launch_result": "not tested in this catalog pass",
+        "verified_artifact_version": null,
+        "verified_binary_sha256": null,
+        "actual_window": null,
+        "workflow_pass": null
+      },
+      "planned_workstream": "offline-cli-loader",
+      "acquisition_check": "verify official artifact and Intel slice; do not infer redistribution permission",
+      "planned_smoke_test": "Confirm Intel binary identity, then check version and a deterministic offline subcommand where available."
+    },
+    {
+      "id": "opencode",
+      "app": "opencode",
+      "kind": "Command line",
+      "source": "https://github.com/sst/opencode",
+      "refyos": {
+        "reported_status": "works",
+        "reported_version": "1.19.6",
+        "reported_tested_date": "2026-11-24",
+        "reported_minimum_macos": null,
+        "reported_import_coverage_percent": null,
+        "reported_license": "MIT"
+      },
+      "openmac": {
+        "scope_state": "queued behind Ghostty",
+        "catalog_launch_result": "not tested in this catalog pass",
+        "verified_artifact_version": null,
+        "verified_binary_sha256": null,
+        "actual_window": null,
+        "workflow_pass": null
+      },
+      "planned_workstream": "offline-cli-loader",
+      "acquisition_check": "verify official artifact and Intel slice; do not infer redistribution permission",
+      "planned_smoke_test": "Confirm Intel binary identity, then check version and a deterministic offline subcommand where available."
+    },
+    {
+      "id": "ripgrep",
+      "app": "ripgrep",
+      "kind": "Command line",
+      "source": "https://github.com/BurntSushi/ripgrep",
+      "refyos": {
+        "reported_status": "works",
+        "reported_version": "16.0.0",
+        "reported_tested_date": "2026-11-23",
+        "reported_minimum_macos": null,
+        "reported_import_coverage_percent": 100,
+        "reported_license": "MIT OR Unlicense"
+      },
+      "openmac": {
+        "scope_state": "queued behind Ghostty",
+        "catalog_launch_result": "not tested in this catalog pass",
+        "verified_artifact_version": null,
+        "verified_binary_sha256": null,
+        "actual_window": null,
+        "workflow_pass": null
+      },
+      "planned_workstream": "offline-cli-loader",
+      "acquisition_check": "verify official artifact and Intel slice; do not infer redistribution permission",
+      "planned_smoke_test": "Confirm Intel binary identity, then check version and a deterministic offline subcommand where available."
+    },
+    {
+      "id": "tailscale",
+      "app": "Tailscale",
+      "kind": "Command line",
+      "source": "https://tailscale.com",
+      "refyos": {
+        "reported_status": "partial",
+        "reported_version": "1.105.0",
+        "reported_tested_date": "2026-11-20",
+        "reported_minimum_macos": null,
+        "reported_import_coverage_percent": null,
+        "reported_license": "BSD-3-Clause"
+      },
+      "openmac": {
+        "scope_state": "queued behind Ghostty",
+        "catalog_launch_result": "not tested in this catalog pass",
+        "verified_artifact_version": null,
+        "verified_binary_sha256": null,
+        "actual_window": null,
+        "workflow_pass": null
+      },
+      "planned_workstream": "offline-cli-loader",
+      "acquisition_check": "verify official artifact and Intel slice; do not infer redistribution permission",
+      "planned_smoke_test": "Confirm Intel binary identity, then check version and a deterministic offline subcommand where available."
+    }
+  ],
+  "built_in_tools_inventory": [
+    {
+      "id": "bzip2",
+      "app": "bzip2",
+      "kind": "Built-in tools",
+      "source": "https://sourceware.org/bzip2/",
+      "refyos": {
+        "reported_status": "works",
+        "reported_version": "1.0.8",
+        "reported_tested_date": "2026-11-25",
+        "reported_minimum_macos": null,
+        "reported_import_coverage_percent": null,
+        "reported_license": "bzip2-1.0.6"
+      },
+      "openmac": {
+        "scope_state": "queued behind Ghostty",
+        "catalog_launch_result": "not tested in this catalog pass",
+        "verified_artifact_version": null,
+        "verified_binary_sha256": null,
+        "actual_window": null,
+        "workflow_pass": null
+      },
+      "planned_workstream": "base-system-inventory",
+      "acquisition_check": "verify locally shipped tool; not a third-party application",
+      "planned_smoke_test": "Check locally installed executable identity and a harmless offline command."
+    },
+    {
+      "id": "curl",
+      "app": "curl",
+      "kind": "Built-in tools",
+      "source": "https://curl.se",
+      "refyos": {
+        "reported_status": "works",
+        "reported_version": "8.21.0",
+        "reported_tested_date": "2026-11-25",
+        "reported_minimum_macos": null,
+        "reported_import_coverage_percent": null,
+        "reported_license": "curl"
+      },
+      "openmac": {
+        "scope_state": "queued behind Ghostty",
+        "catalog_launch_result": "not tested in this catalog pass",
+        "verified_artifact_version": null,
+        "verified_binary_sha256": null,
+        "actual_window": null,
+        "workflow_pass": null
+      },
+      "planned_workstream": "base-system-inventory",
+      "acquisition_check": "verify locally shipped tool; not a third-party application",
+      "planned_smoke_test": "Check locally installed executable identity and a harmless offline command."
+    },
+    {
+      "id": "gzip",
+      "app": "gzip",
+      "kind": "Built-in tools",
+      "source": "https://github.com/apple-oss-distributions/file_cmds",
+      "refyos": {
+        "reported_status": "works",
+        "reported_version": "file_cmds-479",
+        "reported_tested_date": "2026-11-25",
+        "reported_minimum_macos": null,
+        "reported_import_coverage_percent": null,
+        "reported_license": "BSD-2-Clause"
+      },
+      "openmac": {
+        "scope_state": "queued behind Ghostty",
+        "catalog_launch_result": "not tested in this catalog pass",
+        "verified_artifact_version": null,
+        "verified_binary_sha256": null,
+        "actual_window": null,
+        "workflow_pass": null
+      },
+      "planned_workstream": "base-system-inventory",
+      "acquisition_check": "verify locally shipped tool; not a third-party application",
+      "planned_smoke_test": "Check locally installed executable identity and a harmless offline command."
+    },
+    {
+      "id": "hdiutil",
+      "app": "hdiutil",
+      "kind": "Built-in tools",
+      "source": null,
+      "refyos": {
+        "reported_status": "works",
+        "reported_version": null,
+        "reported_tested_date": "2026-11-25",
+        "reported_minimum_macos": null,
+        "reported_import_coverage_percent": null,
+        "reported_license": "MPL-2.0 OR BSD-2-Clause"
+      },
+      "openmac": {
+        "scope_state": "queued behind Ghostty",
+        "catalog_launch_result": "not tested in this catalog pass",
+        "verified_artifact_version": null,
+        "verified_binary_sha256": null,
+        "actual_window": null,
+        "workflow_pass": null
+      },
+      "planned_workstream": "base-system-inventory",
+      "acquisition_check": "verify locally shipped tool; not a third-party application",
+      "planned_smoke_test": "Check locally installed executable identity and a harmless offline command."
+    },
+    {
+      "id": "network-cmds",
+      "app": "ifconfig, ping, netstat, route, arp",
+      "kind": "Built-in tools",
+      "source": "https://github.com/apple-oss-distributions/network_cmds",
+      "refyos": {
+        "reported_status": "works",
+        "reported_version": "network_cmds-741.100.2",
+        "reported_tested_date": "2026-11-25",
+        "reported_minimum_macos": null,
+        "reported_import_coverage_percent": null,
+        "reported_license": "APSL-2.0 / BSD"
+      },
+      "openmac": {
+        "scope_state": "queued behind Ghostty",
+        "catalog_launch_result": "not tested in this catalog pass",
+        "verified_artifact_version": null,
+        "verified_binary_sha256": null,
+        "actual_window": null,
+        "workflow_pass": null
+      },
+      "planned_workstream": "base-system-inventory",
+      "acquisition_check": "verify locally shipped tool; not a third-party application",
+      "planned_smoke_test": "Check locally installed executable identity and a harmless offline command."
+    },
+    {
+      "id": "sudo",
+      "app": "sudo",
+      "kind": "Built-in tools",
+      "source": "https://www.sudo.ws",
+      "refyos": {
+        "reported_status": "works",
+        "reported_version": "1.9.17p2",
+        "reported_tested_date": "2026-11-25",
+        "reported_minimum_macos": null,
+        "reported_import_coverage_percent": null,
+        "reported_license": "ISC"
+      },
+      "openmac": {
+        "scope_state": "queued behind Ghostty",
+        "catalog_launch_result": "not tested in this catalog pass",
+        "verified_artifact_version": null,
+        "verified_binary_sha256": null,
+        "actual_window": null,
+        "workflow_pass": null
+      },
+      "planned_workstream": "base-system-inventory",
+      "acquisition_check": "verify locally shipped tool; not a third-party application",
+      "planned_smoke_test": "Check locally installed executable identity and a harmless offline command."
+    },
+    {
+      "id": "tar",
+      "app": "tar (bsdtar)",
+      "kind": "Built-in tools",
+      "source": "https://www.libarchive.org",
+      "refyos": {
+        "reported_status": "works",
+        "reported_version": "3.8.8",
+        "reported_tested_date": "2026-11-25",
+        "reported_minimum_macos": null,
+        "reported_import_coverage_percent": null,
+        "reported_license": "BSD-2-Clause"
+      },
+      "openmac": {
+        "scope_state": "queued behind Ghostty",
+        "catalog_launch_result": "not tested in this catalog pass",
+        "verified_artifact_version": null,
+        "verified_binary_sha256": null,
+        "actual_window": null,
+        "workflow_pass": null
+      },
+      "planned_workstream": "base-system-inventory",
+      "acquisition_check": "verify locally shipped tool; not a third-party application",
+      "planned_smoke_test": "Check locally installed executable identity and a harmless offline command."
+    },
+    {
+      "id": "xz",
+      "app": "xz",
+      "kind": "Built-in tools",
+      "source": "https://tukaani.org/xz/",
+      "refyos": {
+        "reported_status": "works",
+        "reported_version": "5.8.3",
+        "reported_tested_date": "2026-11-25",
+        "reported_minimum_macos": null,
+        "reported_import_coverage_percent": null,
+        "reported_license": "0BSD"
+      },
+      "openmac": {
+        "scope_state": "queued behind Ghostty",
+        "catalog_launch_result": "not tested in this catalog pass",
+        "verified_artifact_version": null,
+        "verified_binary_sha256": null,
+        "actual_window": null,
+        "workflow_pass": null
+      },
+      "planned_workstream": "base-system-inventory",
+      "acquisition_check": "verify locally shipped tool; not a third-party application",
+      "planned_smoke_test": "Check locally installed executable identity and a harmless offline command."
+    },
+    {
+      "id": "zip",
+      "app": "zip and unzip",
+      "kind": "Built-in tools",
+      "source": "https://infozip.sourceforge.net",
+      "refyos": {
+        "reported_status": "works",
+        "reported_version": "3.0 / 6.0",
+        "reported_tested_date": "2026-11-25",
+        "reported_minimum_macos": null,
+        "reported_import_coverage_percent": null,
+        "reported_license": "Info-ZIP"
+      },
+      "openmac": {
+        "scope_state": "queued behind Ghostty",
+        "catalog_launch_result": "not tested in this catalog pass",
+        "verified_artifact_version": null,
+        "verified_binary_sha256": null,
+        "actual_window": null,
+        "workflow_pass": null
+      },
+      "planned_workstream": "base-system-inventory",
+      "acquisition_check": "verify locally shipped tool; not a third-party application",
+      "planned_smoke_test": "Check locally installed executable identity and a harmless offline command."
+    },
+    {
+      "id": "zstd",
+      "app": "zstd",
+      "kind": "Built-in tools",
+      "source": "https://github.com/facebook/zstd",
+      "refyos": {
+        "reported_status": "works",
+        "reported_version": "1.5.7",
+        "reported_tested_date": "2026-11-25",
+        "reported_minimum_macos": null,
+        "reported_import_coverage_percent": null,
+        "reported_license": "BSD-3-Clause"
+      },
+      "openmac": {
+        "scope_state": "queued behind Ghostty",
+        "catalog_launch_result": "not tested in this catalog pass",
+        "verified_artifact_version": null,
+        "verified_binary_sha256": null,
+        "actual_window": null,
+        "workflow_pass": null
+      },
+      "planned_workstream": "base-system-inventory",
+      "acquisition_check": "verify locally shipped tool; not a third-party application",
+      "planned_smoke_test": "Check locally installed executable identity and a harmless offline command."
+    }
+  ],
+  "separate_audio_plugins": [
+    {
+      "id": "fabfilter-micro",
+      "plugin": "FabFilter Micro",
+      "vendor": "FabFilter",
+      "source": "https://www.fabfilter.com/products/micro-filter-plug-in",
+      "reported_version": "1.32",
+      "reported_status": "works",
+      "reported_tested_date": "2026-12-03",
+      "reported_license": "Proprietary",
+      "reported_host": "REAPER",
+      "reported_formats": "AU, VST3, CLAP",
+      "openmac_scope_state": "separate host-dependent test; not started"
+    },
+    {
+      "id": "fabfilter-one",
+      "plugin": "FabFilter One",
+      "vendor": "FabFilter",
+      "source": "https://www.fabfilter.com/products",
+      "reported_version": "3.52",
+      "reported_status": "works",
+      "reported_tested_date": "2026-12-03",
+      "reported_license": "Proprietary",
+      "reported_host": "REAPER",
+      "reported_formats": "AU, VST3, CLAP",
+      "openmac_scope_state": "separate host-dependent test; not started"
+    },
+    {
+      "id": "fabfilter-pro-c-3",
+      "plugin": "FabFilter Pro-C 3",
+      "vendor": "FabFilter",
+      "source": "https://www.fabfilter.com/products",
+      "reported_version": "3.02",
+      "reported_status": "works",
+      "reported_tested_date": "2026-12-03",
+      "reported_license": "Proprietary",
+      "reported_host": "REAPER",
+      "reported_formats": "AU, VST3, CLAP",
+      "openmac_scope_state": "separate host-dependent test; not started"
+    },
+    {
+      "id": "fabfilter-pro-ds",
+      "plugin": "FabFilter Pro-DS",
+      "vendor": "FabFilter",
+      "source": "https://www.fabfilter.com/products",
+      "reported_version": "1.32",
+      "reported_status": "works",
+      "reported_tested_date": "2026-12-03",
+      "reported_license": "Proprietary",
+      "reported_host": "REAPER",
+      "reported_formats": "AU, VST3, CLAP",
+      "openmac_scope_state": "separate host-dependent test; not started"
+    },
+    {
+      "id": "fabfilter-pro-g",
+      "plugin": "FabFilter Pro-G",
+      "vendor": "FabFilter",
+      "source": "https://www.fabfilter.com/products",
+      "reported_version": "1.42",
+      "reported_status": "works",
+      "reported_tested_date": "2026-12-03",
+      "reported_license": "Proprietary",
+      "reported_host": "REAPER",
+      "reported_formats": "AU, VST3, CLAP",
+      "openmac_scope_state": "separate host-dependent test; not started"
+    },
+    {
+      "id": "fabfilter-pro-l-2",
+      "plugin": "FabFilter Pro-L 2",
+      "vendor": "FabFilter",
+      "source": "https://www.fabfilter.com/products",
+      "reported_version": "2.26",
+      "reported_status": "works",
+      "reported_tested_date": "2026-12-03",
+      "reported_license": "Proprietary",
+      "reported_host": "REAPER",
+      "reported_formats": "AU, VST3, CLAP",
+      "openmac_scope_state": "separate host-dependent test; not started"
+    },
+    {
+      "id": "fabfilter-pro-mb",
+      "plugin": "FabFilter Pro-MB",
+      "vendor": "FabFilter",
+      "source": "https://www.fabfilter.com/products",
+      "reported_version": "1.33",
+      "reported_status": "works",
+      "reported_tested_date": "2026-12-03",
+      "reported_license": "Proprietary",
+      "reported_host": "REAPER",
+      "reported_formats": "AU, VST3, CLAP",
+      "openmac_scope_state": "separate host-dependent test; not started"
+    },
+    {
+      "id": "fabfilter-pro-q-4",
+      "plugin": "FabFilter Pro-Q 4",
+      "vendor": "FabFilter",
+      "source": "https://www.fabfilter.com/products",
+      "reported_version": "4.13",
+      "reported_status": "works",
+      "reported_tested_date": "2026-12-03",
+      "reported_license": "Proprietary",
+      "reported_host": "REAPER",
+      "reported_formats": "AU, VST3, CLAP",
+      "openmac_scope_state": "separate host-dependent test; not started"
+    },
+    {
+      "id": "fabfilter-pro-r-2",
+      "plugin": "FabFilter Pro-R 2",
+      "vendor": "FabFilter",
+      "source": "https://www.fabfilter.com/products",
+      "reported_version": "2.06",
+      "reported_status": "works",
+      "reported_tested_date": "2026-12-03",
+      "reported_license": "Proprietary",
+      "reported_host": "REAPER",
+      "reported_formats": "AU, VST3, CLAP",
+      "openmac_scope_state": "separate host-dependent test; not started"
+    },
+    {
+      "id": "fabfilter-saturn-2",
+      "plugin": "FabFilter Saturn 2",
+      "vendor": "FabFilter",
+      "source": "https://www.fabfilter.com/products",
+      "reported_version": "2.13",
+      "reported_status": "works",
+      "reported_tested_date": "2026-12-03",
+      "reported_license": "Proprietary",
+      "reported_host": "REAPER",
+      "reported_formats": "AU, VST3, CLAP",
+      "openmac_scope_state": "separate host-dependent test; not started"
+    },
+    {
+      "id": "fabfilter-simplon",
+      "plugin": "FabFilter Simplon",
+      "vendor": "FabFilter",
+      "source": "https://www.fabfilter.com/products",
+      "reported_version": "1.42",
+      "reported_status": "works",
+      "reported_tested_date": "2026-12-03",
+      "reported_license": "Proprietary",
+      "reported_host": "REAPER",
+      "reported_formats": "AU, VST3, CLAP",
+      "openmac_scope_state": "separate host-dependent test; not started"
+    },
+    {
+      "id": "fabfilter-timeless-3",
+      "plugin": "FabFilter Timeless 3",
+      "vendor": "FabFilter",
+      "source": "https://www.fabfilter.com/products",
+      "reported_version": "3.10",
+      "reported_status": "works",
+      "reported_tested_date": "2026-12-03",
+      "reported_license": "Proprietary",
+      "reported_host": "REAPER",
+      "reported_formats": "AU, VST3, CLAP",
+      "openmac_scope_state": "separate host-dependent test; not started"
+    },
+    {
+      "id": "fabfilter-twin-3",
+      "plugin": "FabFilter Twin 3",
+      "vendor": "FabFilter",
+      "source": "https://www.fabfilter.com/products",
+      "reported_version": "3.10",
+      "reported_status": "works",
+      "reported_tested_date": "2026-12-03",
+      "reported_license": "Proprietary",
+      "reported_host": "REAPER",
+      "reported_formats": "AU, VST3, CLAP",
+      "openmac_scope_state": "separate host-dependent test; not started"
+    },
+    {
+      "id": "fabfilter-volcano-3",
+      "plugin": "FabFilter Volcano 3",
+      "vendor": "FabFilter",
+      "source": "https://www.fabfilter.com/products",
+      "reported_version": "3.09",
+      "reported_status": "works",
+      "reported_tested_date": "2026-12-03",
+      "reported_license": "Proprietary",
+      "reported_host": "REAPER",
+      "reported_formats": "AU, VST3, CLAP",
+      "openmac_scope_state": "separate host-dependent test; not started"
+    },
+    {
+      "id": "hornet-80verb",
+      "plugin": "HoRNet 80Verb",
+      "vendor": "HoRNet",
+      "source": "https://www.hornetplugins.com",
+      "reported_version": "1.0.1",
+      "reported_status": "works",
+      "reported_tested_date": "2026-12-03",
+      "reported_license": "Proprietary",
+      "reported_host": "REAPER",
+      "reported_formats": "AU, VST3",
+      "openmac_scope_state": "separate host-dependent test; not started"
+    },
+    {
+      "id": "instashadow",
+      "plugin": "InstaShadow",
+      "vendor": "InstaSoft",
+      "source": "https://github.com/hariel1985/InstaShadow",
+      "reported_version": "1.1",
+      "reported_status": "works",
+      "reported_tested_date": "2026-11-24",
+      "reported_license": "GPL-3.0",
+      "reported_host": "REAPER",
+      "reported_formats": "AU, VST3",
+      "openmac_scope_state": "separate host-dependent test; not started"
+    },
+    {
+      "id": "tone3000",
+      "plugin": "TONE3000",
+      "vendor": "TONE3000",
+      "source": "https://www.tone3000.com",
+      "reported_version": "0.0.12",
+      "reported_status": "partial",
+      "reported_tested_date": "2026-11-23",
+      "reported_license": "Proprietary",
+      "reported_host": "REAPER",
+      "reported_formats": "AU, VST3 (+ standalone app)",
+      "openmac_scope_state": "separate host-dependent test; not started"
+    }
+  ]
+}

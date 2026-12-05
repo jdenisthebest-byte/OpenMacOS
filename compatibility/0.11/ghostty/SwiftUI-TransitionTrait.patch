@@ -1,0 +1,12 @@
+--- a/catch-up/SwiftUI/Sources/Transitions.swift
++++ b/catch-up/SwiftUI/Sources/Transitions.swift
+@@ -52,7 +52,8 @@ public struct AnyTransition {
+         return out
+     }
+ }
+-public struct TransitionTraitKey {
++public struct TransitionTraitKey: _ViewTraitKey {
++    public typealias Value = AnyTransition
+     public static var defaultValue:AnyTransition {.identity}
+ }
+ fileprivate struct TransitionPlacement {

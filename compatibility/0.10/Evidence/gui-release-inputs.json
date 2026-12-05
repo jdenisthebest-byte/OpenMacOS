@@ -1,0 +1,156 @@
+{
+  "alttab": {
+    "url": "https://github.com/lwouis/alt-tab-macos/releases/download/v11.10.2/AltTab-11.10.2.zip",
+    "sha256": "5a2a821a83be1092df0f63d2403359ef2f7d52ad39cec36d930e4c7554cc045b",
+    "bytes": 4885500,
+    "file": "alttab.zip",
+    "verified_release_digest": true
+  },
+  "codeedit": {
+    "url": "https://github.com/CodeEditApp/CodeEdit/releases/download/v0.3.6/CodeEdit.dmg",
+    "sha256": "fa5478f80d591c15f08f5e7a93662b5baf33012718768bf0ae800b44ac4eeac9",
+    "bytes": 35962501,
+    "file": "codeedit.dmg",
+    "verified_release_digest": true
+  },
+  "coteditor": {
+    "url": "https://github.com/coteditor/CotEditor/releases/download/7.1.3/CotEditor_7.1.3.dmg",
+    "sha256": "c8cbe6437434516bb23f93efe057fd058ad56ded5523ac113081a8ae68dab184",
+    "bytes": 26757632,
+    "file": "coteditor.dmg",
+    "verified_release_digest": true
+  },
+  "coteditor-7.1.2": {
+    "url": "https://github.com/coteditor/CotEditor/releases/download/7.1.2/CotEditor_7.1.2.dmg",
+    "sha256": "ee9bd48a0c923f046509798cf87422207e47d30077ecb6cdf2737a8f2d88a626",
+    "bytes": 26651136,
+    "file": "coteditor-7.1.2.dmg",
+    "verified_release_digest": true
+  },
+  "hammerspoon": {
+    "url": "https://github.com/Hammerspoon/hammerspoon/releases/download/1.1.1/Hammerspoon-1.1.1.zip",
+    "sha256": "11bb1c90faf5427f37c7bd4fe7eab9774ae43e1d5cb020c5b3088dac32849efa",
+    "bytes": 9704557,
+    "file": "hammerspoon.zip",
+    "verified_release_digest": true
+  },
+  "hexfiend": {
+    "url": "https://github.com/HexFiend/HexFiend/releases/download/v2.18.1/Hex_Fiend_2.18.1.dmg",
+    "sha256": "837041623a21eaae59b9b6c0bb7f75533938ab96580861ee7e276bb926e0e076",
+    "bytes": 5390717,
+    "file": "hexfiend.dmg",
+    "verified_release_digest": false
+  },
+  "iina": {
+    "url": "https://github.com/iina/iina/releases/download/v1.5.1/IINA.v1.5.1.dmg",
+    "sha256": "f414507ec60bcfeda3a9f539f74470253e31b619d031e7a9e9a71519da1598cd",
+    "bytes": 113092405,
+    "file": "iina.dmg",
+    "verified_release_digest": true
+  },
+  "keepingyouawake": {
+    "url": "https://github.com/newmarcel/KeepingYouAwake/releases/download/1.6.8/KeepingYouAwake-1.6.8.zip",
+    "sha256": "8001a149b4490c008fdac19898bce9902d516c4aa6412a7eb0f9a37443b15c6b",
+    "bytes": 4510061,
+    "file": "keepingyouawake.zip",
+    "verified_release_digest": true
+  },
+  "linearmouse": {
+    "url": "https://github.com/linearmouse/linearmouse/releases/download/v0.13.0/LinearMouse.dmg",
+    "sha256": "609276d5db79874034c9469a4eb56ccde6ed6fd01c52404f41fd4b493042789b",
+    "bytes": 6184959,
+    "file": "linearmouse.dmg",
+    "verified_release_digest": true
+  },
+  "maccy": {
+    "url": "https://github.com/p0deje/Maccy/releases/download/2.8.0/Maccy.app.zip",
+    "sha256": "e684e1ce0c60d7cffd3a2b182dc37bd7e88c29967a64a431a2c71be65b1d27e0",
+    "bytes": 5288775,
+    "file": "maccy.zip",
+    "verified_release_digest": true
+  },
+  "macvim": {
+    "url": "https://github.com/macvim-dev/macvim/releases/download/release-184/MacVim.dmg",
+    "sha256": "9e980b758b3855deb8dca78b05335c85bfd3592a79d5d52ce104b3f20ed4f6e8",
+    "bytes": 26360181,
+    "file": "macvim.dmg",
+    "verified_release_digest": true
+  },
+  "monitorcontrol": {
+    "url": "https://github.com/MonitorControl/MonitorControl/releases/download/v4.4.0/MonitorControl.4.4.0.dmg",
+    "sha256": "e058da598b92f6ca674f4398c0b6fa49b3b5567ccfddccf6c6a5b23c5c625612",
+    "bytes": 20391423,
+    "file": "monitorcontrol.dmg",
+    "verified_release_digest": true
+  },
+  "netnewswire": {
+    "url": "https://github.com/Ranchero-Software/NetNewsWire/releases/download/mac-7.2.1/NetNewsWire7.2.1.zip",
+    "sha256": "9459896e516ac6c34685b38111dc456a3d1a4e49c964e40bc8f8af8fdc3b17db",
+    "bytes": 10002485,
+    "file": "netnewswire.zip",
+    "verified_release_digest": true
+  },
+  "openemu": {
+    "url": "https://github.com/OpenEmu/OpenEmu/releases/download/v2.4.1/OpenEmu_2.4.1.zip",
+    "sha256": "521ca1305c012d38f6f907f50399fefbf4e45a9bb8d9d4063157ffca78b217d4",
+    "bytes": 39547515,
+    "file": "openemu.zip",
+    "verified_release_digest": false
+  },
+  "pika": {
+    "url": "https://github.com/superhighfives/pika/releases/download/2.0.3/Pika-2.0.3.dmg",
+    "sha256": "0c089146dd1c89a47dbb66dcca023b8af2427bf38ccd4f40c907214c037f8b3f",
+    "bytes": 8613124,
+    "file": "pika.dmg",
+    "verified_release_digest": true
+  },
+  "rectangle": {
+    "url": "https://github.com/rxhanson/Rectangle/releases/download/v2.0.5/Rectangle2.0.5.zip",
+    "sha256": "783ed9edc3ab1fc3627011a8c9ebb974074fab10fee2c3748d556b688e985a50",
+    "bytes": 5065903,
+    "file": "rectangle.zip",
+    "verified_release_digest": true
+  },
+  "sloth": {
+    "url": "https://github.com/sveinbjornt/Sloth/releases/download/3.6/sloth-3.6.zip",
+    "sha256": "d3997c364c0b5f58e8676d336b78943cfcbc54e6c78cab348bd1580c29332da6",
+    "bytes": 1343658,
+    "file": "sloth.zip",
+    "verified_release_digest": true
+  },
+  "stats": {
+    "url": "https://github.com/exelban/stats/releases/download/v3.1.1/Stats.dmg",
+    "sha256": "2fbe64690251e5c92102a2091052c76f440561397fcb7e0246821c331386bdd9",
+    "bytes": 8386915,
+    "file": "stats.dmg",
+    "verified_release_digest": true
+  },
+  "swiftbar": {
+    "url": "https://github.com/swiftbar/SwiftBar/releases/download/v2.1.1/SwiftBar.v2.1.1.b597.zip",
+    "sha256": "fcdec490782d6587046304044951c63de49ac422fc63892a6fab2dd7bc70c0cd",
+    "bytes": 2991349,
+    "file": "swiftbar.zip",
+    "verified_release_digest": true
+  },
+  "keka": {
+    "url": "https://github.com/aonez/Keka/releases/download/v1.6.8/Keka-1.6.8.dmg",
+    "sha256": "25a4daf0492b7e3bca043c8a7ba1ae97507dd8dbf872811daf74b01f16a12125",
+    "bytes": 34392393,
+    "file": "keka.dmg",
+    "verified_release_digest": false
+  },
+  "iterm2": {
+    "url": "https://iterm2.com/downloads/stable/iTerm2-3_7_9.zip",
+    "sha256": "beb96a1089b061c80e030101947aee13d54ba5e4058ad00b82e79633be29d3d2",
+    "bytes": 78118306,
+    "file": "iterm2.zip",
+    "verified_release_digest": false
+  },
+  "reaper": {
+    "url": "https://www.reaper.fm/files/7.x/reaper786_x86_64.dmg",
+    "sha256": "489115e7b220e4fe923ac4feaadb6ed51020999db7c9a88a3661130b3f4cd960",
+    "bytes": 24708469,
+    "file": "reaper.dmg",
+    "verified_release_digest": false
+  }
+}

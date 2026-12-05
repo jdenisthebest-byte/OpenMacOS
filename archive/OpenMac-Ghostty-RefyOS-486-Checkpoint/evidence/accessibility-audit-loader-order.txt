@@ -1,0 +1,168 @@
+static SwiftUI.SafeAreaRegions.all.getter : SwiftUI.SafeAreaRegions
+static SwiftUI.SafeAreaRegions.container.getter : SwiftUI.SafeAreaRegions
+SwiftUI.ScrollViewProxy.scrollTo<A where A: Swift.Hashable>(_: A, anchor: SwiftUI.UnitPoint?) -> ()
+type metadata accessor for SwiftUI.ScrollViewProxy
+nominal type descriptor for SwiftUI.ScrollViewProxy
+nominal type descriptor for SwiftUI.ScrollViewReader
+protocol conformance descriptor for SwiftUI.ScrollViewReader<A> : SwiftUI.View in SwiftUI
+nominal type descriptor for SwiftUI.SubscriptionView
+protocol conformance descriptor for SwiftUI.SubscriptionView<A, B> : SwiftUI.View in SwiftUI
+protocol witness table for SwiftUI._FixedSizeLayout : SwiftUI.ViewModifier in SwiftUI
+nominal type descriptor for SwiftUI._FixedSizeLayout
+nominal type descriptor for SwiftUI._OverlayModifier
+protocol conformance descriptor for SwiftUI._OverlayModifier<A> : SwiftUI.ViewModifier in SwiftUI
+SwiftUI.EnvironmentValues.lineLimit.getter : Swift.Int?
+property descriptor for SwiftUI.EnvironmentValues.lineLimit : Swift.Int?
+SwiftUI.EnvironmentValues.lineLimit.setter : Swift.Int?
+SwiftUI.EnvironmentValues.tintColor.getter : SwiftUI.Color?
+property descriptor for SwiftUI.EnvironmentValues.tintColor : SwiftUI.Color?
+SwiftUI.EnvironmentValues.tintColor.setter : SwiftUI.Color?
+SwiftUI.LocalizedStringKey.StringInterpolation.appendInterpolation<A where A: SwiftUI._FormatSpecifiable>(_: A, specifier: Swift.String) -> ()
+SwiftUI.LocalizedStringKey.StringInterpolation.appendLiteral(Swift.String) -> ()
+SwiftUI.LocalizedStringKey.StringInterpolation.init(literalCapacity: Swift.Int, interpolationCount: Swift.Int) -> SwiftUI.LocalizedStringKey.StringInterpolation
+type metadata accessor for SwiftUI.LocalizedStringKey.StringInterpolation
+SwiftUI.LocalizedStringKey.init(stringInterpolation: SwiftUI.LocalizedStringKey.StringInterpolation) -> SwiftUI.LocalizedStringKey
+nominal type descriptor for SwiftUI._AnimationModifier
+protocol conformance descriptor for SwiftUI._AnimationModifier<A> : SwiftUI.ViewModifier in SwiftUI
+protocol witness table for SwiftUI._AspectRatioLayout : SwiftUI.ViewModifier in SwiftUI
+nominal type descriptor for SwiftUI._AspectRatioLayout
+method descriptor for SwiftUI.NSViewRepresentable.sizeThatFits(_: SwiftUI.ProposedViewSize, nsView: A.NSViewType, context: SwiftUI.NSViewRepresentableContext<A>) -> __C.CGSize?
+method descriptor for static SwiftUI.NSViewRepresentable._layoutOptions(A.NSViewType) -> SwiftUI._PlatformViewRepresentableLayoutOptions
+method descriptor for SwiftUI.NSViewRepresentable._identifiedViewTree(in: A.NSViewType) -> SwiftUI._IdentifiedViewTree
+method descriptor for SwiftUI.NSViewRepresentable._overrideLayoutTraits(_: inout SwiftUI._LayoutTraits, for: A.NSViewType) -> ()
+method descriptor for SwiftUI.NSViewRepresentable._overrideSizeThatFits(_: inout __C.CGSize, in: SwiftUI._ProposedSize, nsView: A.NSViewType) -> ()
+method descriptor for static SwiftUI.NSViewRepresentable._modifyBridgedViewInputs(inout SwiftUI._ViewInputs) -> ()
+method descriptor for static SwiftUI.NSViewRepresentable._invalidatesSizeOnConstraintChanges.getter : Swift.Bool
+(extension in SwiftUI):SwiftUI.NSViewRepresentable.sizeThatFits(_: SwiftUI.ProposedViewSize, nsView: A.NSViewType, context: SwiftUI.NSViewRepresentableContext<A>) -> __C.CGSize?
+static (extension in SwiftUI):SwiftUI.NSViewRepresentable._makeViewList(view: SwiftUI._GraphValue<A>, inputs: SwiftUI._ViewListInputs) -> SwiftUI._ViewListOutputs
+static (extension in SwiftUI):SwiftUI.NSViewRepresentable._layoutOptions(A.NSViewType) -> SwiftUI._PlatformViewRepresentableLayoutOptions
+(extension in SwiftUI):SwiftUI.NSViewRepresentable._identifiedViewTree(in: A.NSViewType) -> SwiftUI._IdentifiedViewTree
+(extension in SwiftUI):SwiftUI.NSViewRepresentable._overrideLayoutTraits(_: inout SwiftUI._LayoutTraits, for: A.NSViewType) -> ()
+(extension in SwiftUI):SwiftUI.NSViewRepresentable._overrideSizeThatFits(_: inout __C.CGSize, in: SwiftUI._ProposedSize, nsView: A.NSViewType) -> ()
+static (extension in SwiftUI):SwiftUI.NSViewRepresentable._modifyBridgedViewInputs(inout SwiftUI._ViewInputs) -> ()
+static (extension in SwiftUI):SwiftUI.NSViewRepresentable._invalidatesSizeOnConstraintChanges.getter : Swift.Bool
+static (extension in SwiftUI):SwiftUI.NSViewRepresentable._makeView(view: SwiftUI._GraphValue<A>, inputs: SwiftUI._ViewInputs) -> SwiftUI._ViewOutputs
+protocol conformance descriptor for SwiftUI.PlainTextFieldStyle : SwiftUI.TextFieldStyle in SwiftUI
+SwiftUI.PlainTextFieldStyle.init() -> SwiftUI.PlainTextFieldStyle
+type metadata accessor for SwiftUI.PlainTextFieldStyle
+nominal type descriptor for SwiftUI.PlainTextFieldStyle
+nominal type descriptor for SwiftUI._BackgroundModifier
+protocol conformance descriptor for SwiftUI._BackgroundModifier<A> : SwiftUI.ViewModifier in SwiftUI
+protocol conformance descriptor for < where A: SwiftUI.View, B: SwiftUI.View> SwiftUI._ConditionalContent<A, B> : SwiftUI.View in SwiftUI
+protocol conformance descriptor for SwiftUI._HoverRegionModifier : SwiftUI.ViewModifier in SwiftUI
+nominal type descriptor for SwiftUI._HoverRegionModifier
+type metadata for SwiftUI._HoverRegionModifier
+nominal type descriptor for SwiftUI._ValueActionModifier
+protocol conformance descriptor for SwiftUI._ValueActionModifier<A> : SwiftUI.ViewModifier in SwiftUI
+nominal type descriptor for SwiftUI._ContentShapeModifier
+protocol conformance descriptor for SwiftUI._ContentShapeModifier<A> : SwiftUI.ViewModifier in SwiftUI
+nominal type descriptor for SwiftUI._TraitWritingModifier
+protocol conformance descriptor for SwiftUI._TraitWritingModifier<A> : SwiftUI.ViewModifier in SwiftUI
+enum case for SwiftUI.PopoverAttachmentAnchor.rect(SwiftUI.PopoverAttachmentAnchor.Type) -> (SwiftUI.Anchor<__C.CGRect>.Source) -> SwiftUI.PopoverAttachmentAnchor
+type metadata accessor for SwiftUI.PopoverAttachmentAnchor
+protocol witness table for SwiftUI.EnabledTextSelectability : SwiftUI.TextSelectability in SwiftUI
+SwiftUI.EnabledTextSelectability.init() -> SwiftUI.EnabledTextSelectability
+type metadata accessor for SwiftUI.EnabledTextSelectability
+nominal type descriptor for SwiftUI.EnabledTextSelectability
+nominal type descriptor for SwiftUI._BackgroundStyleModifier
+protocol conformance descriptor for SwiftUI._BackgroundStyleModifier<A> : SwiftUI.ViewModifier in SwiftUI
+nominal type descriptor for SwiftUI._ForegroundStyleModifier
+protocol conformance descriptor for SwiftUI._ForegroundStyleModifier<A> : SwiftUI.ViewModifier in SwiftUI
+protocol witness table for SwiftUI._AllowsHitTestingModifier : SwiftUI.ViewModifier in SwiftUI
+nominal type descriptor for SwiftUI._AllowsHitTestingModifier
+protocol witness table for SwiftUI._AppearanceActionModifier : SwiftUI.ViewModifier in SwiftUI
+nominal type descriptor for SwiftUI._AppearanceActionModifier
+nominal type descriptor for SwiftUI._SafeAreaRegionsIgnoringLayout
+static SwiftUI.Log.runtimeIssuesLog.getter : __C.OS_os_log
+SwiftUI.Font.monospaced() -> SwiftUI.Font
+static SwiftUI.Font.subheadline.getter : SwiftUI.Font
+enum case for SwiftUI.Font.Design.monospaced(SwiftUI.Font.Design.Type) -> SwiftUI.Font.Design
+enum case for SwiftUI.Font.Design.rounded(SwiftUI.Font.Design.Type) -> SwiftUI.Font.Design
+type metadata accessor for SwiftUI.Font.Design
+nominal type descriptor for SwiftUI.Font.Design
+static SwiftUI.Font.Weight.light.getter : SwiftUI.Font.Weight
+static SwiftUI.Font.Weight.medium.getter : SwiftUI.Font.Weight
+static SwiftUI.Font.Weight.regular.getter : SwiftUI.Font.Weight
+static SwiftUI.Font.Weight.semibold.getter : SwiftUI.Font.Weight
+static SwiftUI.Font.system(size: CoreGraphics.CGFloat, weight: SwiftUI.Font.Weight?, design: SwiftUI.Font.Design?) -> SwiftUI.Font
+static SwiftUI.Font.system(_: SwiftUI.Font.TextStyle, design: SwiftUI.Font.Design?, weight: SwiftUI.Font.Weight?) -> SwiftUI.Font
+SwiftUI.Font.weight(SwiftUI.Font.Weight) -> SwiftUI.Font
+static SwiftUI.Font.callout.getter : SwiftUI.Font
+static SwiftUI.Font.caption2.getter : SwiftUI.Font
+static SwiftUI.Font.headline.getter : SwiftUI.Font
+enum case for SwiftUI.Font.TextStyle.body(SwiftUI.Font.TextStyle.Type) -> SwiftUI.Font.TextStyle
+type metadata accessor for SwiftUI.Font.TextStyle
+SwiftUI.Font.init(__C.CTFontRef) -> SwiftUI.Font
+SwiftUI.Text.fontWeight(SwiftUI.Font.Weight?) -> SwiftUI.Text
+SwiftUI.Text.foregroundColor(SwiftUI.Color?) -> SwiftUI.Text
+SwiftUI.Text.monospacedDigit() -> SwiftUI.Text
+SwiftUI.Text.bold() -> SwiftUI.Text
+SwiftUI.Text.font(SwiftUI.Font?) -> SwiftUI.Text
+method descriptor for static SwiftUI.View._makeView(view: SwiftUI._GraphValue<A>, inputs: SwiftUI._ViewInputs) -> SwiftUI._ViewOutputs
+method descriptor for static SwiftUI.View._makeViewList(view: SwiftUI._GraphValue<A>, inputs: SwiftUI._ViewListInputs) -> SwiftUI._ViewListOutputs
+method descriptor for static SwiftUI.View._viewListCount(inputs: SwiftUI._ViewListCountInputs) -> Swift.Int?
+static (extension in SwiftUI):SwiftUI.View._makeView(view: SwiftUI._GraphValue<A>, inputs: SwiftUI._ViewInputs) -> SwiftUI._ViewOutputs
+static (extension in SwiftUI):SwiftUI.View._makeViewList(view: SwiftUI._GraphValue<A>, inputs: SwiftUI._ViewListInputs) -> SwiftUI._ViewListOutputs
+(extension in SwiftUI):SwiftUI.View.monospaced(Swift.Bool) -> some
+opaque type descriptor for <<opaque return type of (extension in SwiftUI):SwiftUI.View.monospaced(Swift.Bool) -> some>>
+(extension in SwiftUI):SwiftUI.View.contextMenu<A where A1: SwiftUI.View>(menuItems: () -> A1) -> some
+opaque type descriptor for <<opaque return type of (extension in SwiftUI):SwiftUI.View.contextMenu<A where A1: SwiftUI.View>(menuItems: () -> A1) -> some>>
+(extension in SwiftUI):SwiftUI.View.onTapGesture(count: Swift.Int, perform: () -> ()) -> some
+opaque type descriptor for <<opaque return type of (extension in SwiftUI):SwiftUI.View.onTapGesture(count: Swift.Int, perform: () -> ()) -> some>>
+(extension in SwiftUI):SwiftUI.View.onExitCommand(perform: (() -> ())?) -> some
+opaque type descriptor for <<opaque return type of (extension in SwiftUI):SwiftUI.View.onExitCommand(perform: (() -> ())?) -> some>>
+(extension in SwiftUI):SwiftUI.View.onMoveCommand(perform: ((SwiftUI.MoveCommandDirection) -> ())?) -> some
+opaque type descriptor for <<opaque return type of (extension in SwiftUI):SwiftUI.View.onMoveCommand(perform: ((SwiftUI.MoveCommandDirection) -> ())?) -> some>>
+(extension in SwiftUI):SwiftUI.View.textSelection<A where A1: SwiftUI.TextSelectability>(A1) -> some
+opaque type descriptor for <<opaque return type of (extension in SwiftUI):SwiftUI.View.textSelection<A where A1: SwiftUI.TextSelectability>(A1) -> some>>
+static (extension in SwiftUI):SwiftUI.View._viewListCount(inputs: SwiftUI._ViewListCountInputs) -> Swift.Int?
+(extension in SwiftUI):SwiftUI.View.textFieldStyle<A where A1: SwiftUI.TextFieldStyle>(A1) -> some
+opaque type descriptor for <<opaque return type of (extension in SwiftUI):SwiftUI.View.textFieldStyle<A where A1: SwiftUI.TextFieldStyle>(A1) -> some>>
+(extension in SwiftUI):SwiftUI.View.keyboardShortcut(SwiftUI.KeyboardShortcut) -> some
+opaque type descriptor for <<opaque return type of (extension in SwiftUI):SwiftUI.View.keyboardShortcut(SwiftUI.KeyboardShortcut) -> some>>
+(extension in SwiftUI):SwiftUI.View.highPriorityGesture<A where A1: SwiftUI.Gesture>(_: A1, including: SwiftUI.GestureMask) -> some
+opaque type descriptor for <<opaque return type of (extension in SwiftUI):SwiftUI.View.highPriorityGesture<A where A1: SwiftUI.Gesture>(_: A1, including: SwiftUI.GestureMask) -> some>>
+(extension in SwiftUI):SwiftUI.View.help(SwiftUI.LocalizedStringKey) -> some
+opaque type descriptor for <<opaque return type of (extension in SwiftUI):SwiftUI.View.help(SwiftUI.LocalizedStringKey) -> some>>
+(extension in SwiftUI):SwiftUI.View.help<A where A1: Swift.StringProtocol>(A1) -> some
+opaque type descriptor for <<opaque return type of (extension in SwiftUI):SwiftUI.View.help<A where A1: Swift.StringProtocol>(A1) -> some>>
+(extension in SwiftUI):SwiftUI.View.popover<A where A1: SwiftUI.View>(isPresented: SwiftUI.Binding<Swift.Bool>, attachmentAnchor: SwiftUI.PopoverAttachmentAnchor, arrowEdge: SwiftUI.Edge, content: () -> A1) -> some
+opaque type descriptor for <<opaque return type of (extension in SwiftUI):SwiftUI.View.popover<A where A1: SwiftUI.View>(isPresented: SwiftUI.Binding<Swift.Bool>, attachmentAnchor: SwiftUI.PopoverAttachmentAnchor, arrowEdge: SwiftUI.Edge, content: () -> A1) -> some>>
+(extension in SwiftUI):SwiftUI.View.focusable(Swift.Bool) -> some
+opaque type descriptor for <<opaque return type of (extension in SwiftUI):SwiftUI.View.focusable(Swift.Bool) -> some>>
+SwiftUI.Color.init(nsColor: __C.NSColor) -> SwiftUI.Color
+static SwiftUI.Color.accentColor.getter : SwiftUI.Color
+enum case for SwiftUI.Color.RGBColorSpace.sRGBLinear(SwiftUI.Color.RGBColorSpace.Type) -> SwiftUI.Color.RGBColorSpace
+enum case for SwiftUI.Color.RGBColorSpace.sRGB(SwiftUI.Color.RGBColorSpace.Type) -> SwiftUI.Color.RGBColorSpace
+type metadata accessor for SwiftUI.Color.RGBColorSpace
+SwiftUI.Color.init(hue: Swift.Double, saturation: Swift.Double, brightness: Swift.Double, opacity: Swift.Double) -> SwiftUI.Color
+static SwiftUI.Color.cyan.getter : SwiftUI.Color
+static SwiftUI.Color.gray.getter : SwiftUI.Color
+static SwiftUI.Color.clear.getter : SwiftUI.Color
+static SwiftUI.Color.orange.getter : SwiftUI.Color
+static SwiftUI.Color.yellow.getter : SwiftUI.Color
+static SwiftUI.Color.primary.getter : SwiftUI.Color
+static SwiftUI.Color.secondary.getter : SwiftUI.Color
+protocol witness table for SwiftUI.Color : SwiftUI.View in SwiftUI
+SwiftUI.Color.init(_: SwiftUI.Color.RGBColorSpace, red: Swift.Double, green: Swift.Double, blue: Swift.Double, opacity: Swift.Double) -> SwiftUI.Color
+SwiftUI.Color.init(_: SwiftUI.Color.RGBColorSpace, white: Swift.Double, opacity: Swift.Double) -> SwiftUI.Color
+SwiftUI.Color.init(__C.NSColor) -> SwiftUI.Color
+protocol conformance descriptor for <A where A: SwiftUI.View> SwiftUI.Group<A> : SwiftUI.View in SwiftUI
+static (extension in SwiftUI):SwiftUI.Anchor.Source<A where A == __C.CGRect>.bounds.getter : SwiftUI.Anchor<__C.CGRect>.Source
+(extension in SwiftUI):SwiftUI.Button< where A == SwiftUI.Text>.init<A where A1: Swift.StringProtocol>(_: A1, action: () -> ()) -> SwiftUI.Button<SwiftUI.Text>
+nominal type descriptor for SwiftUI.IDView
+protocol conformance descriptor for SwiftUI.IDView<A, B> : SwiftUI.View in SwiftUI
+(extension in SwiftUI):SwiftUI.Toggle< where A == SwiftUI.Text>.init(_: SwiftUI.LocalizedStringKey, isOn: SwiftUI.Binding<Swift.Bool>) -> SwiftUI.Toggle<SwiftUI.Text>
+nominal type descriptor for SwiftUI.Toggle
+SwiftUI.Divider.init() -> SwiftUI.Divider
+type metadata accessor for SwiftUI.Divider
+nominal type descriptor for SwiftUI.Divider
+(extension in SwiftUI):SwiftUI.ForEach< where C: SwiftUI.View>.init(_: A, id: Swift.KeyPath<A.Element, B>, content: (A.Element) -> C) -> SwiftUI.ForEach<A, B, C>
+static SwiftUI.Material.regular.getter : SwiftUI.Material
+static SwiftUI.Material.ultraThin.getter : SwiftUI.Material
+nominal type descriptor for SwiftUI.Material
+SwiftUI.Animation.repeatForever(autoreverses: Swift.Bool) -> SwiftUI.Animation
+static SwiftUI.Animation.spring(response: Swift.Double, dampingFraction: Swift.Double, blendDuration: Swift.Double) -> SwiftUI.Animation
+protocol witness table for Swift.Int : SwiftUI._FormatSpecifiable in SwiftUI
+(extension in SwiftUI):__C.NSColor.init(SwiftUI.Color) -> __C.NSColor
+protocol witness table for Swift.UInt : SwiftUI._FormatSpecifiable in SwiftUI

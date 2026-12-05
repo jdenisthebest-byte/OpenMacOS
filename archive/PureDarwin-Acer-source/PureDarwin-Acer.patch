@@ -1,0 +1,531 @@
+diff --git a/nix/image-contents.nix b/nix/image-contents.nix
+index 499411cb..ac9f2f19 100644
+--- a/nix/image-contents.nix
++++ b/nix/image-contents.nix
+@@ -1114,6 +1114,10 @@ let
+           # eglinfo and peglgears, to tell a gpu GL apart from the compositor on testers machines
+           pd.mesaDemosNox
+       ]);
++      acerTools = pkgs.runCommand "puredarwin-acer-tools" { } ''
++        install -Dm755 ${../tools/acer/pd-app} $out/usr/bin/pd-app
++        install -Dm755 ${../tools/acer/pd-radio-check} $out/usr/bin/pd-radio-check
++      '';
+       imageWaylandBuild = pkgs.callPackage ../image.nix {
+         baseSystem = splitBaseSystemWayland;
+         # the same desktop session as image-wayland-minimal, over the full userland
+@@ -2202,6 +2206,10 @@ EOF
+       opengl-framework-nox = pd.openglFrameworkNox;
+       mesa-demos-nox = pd.mesaDemosNox;
+       image-wayland = imageWaylandBuild;
++      image-acer = imageWaylandBuild.override (old: {
++        extraPackages = old.extraPackages ++ [ acerTools ];
++        imageFileName = "puredarwin-acer-a315-24p.img";
++      });
+       # the same image under the desktop's name
+       image-argon = imageWaylandBuild;
+       # the Argon image with one local account, so it boots to the login screen
+diff --git a/src/Libraries/CoreServices/CoreServices.exports b/src/Libraries/CoreServices/CoreServices.exports
+index 7f1faca1..8984e0b0 100644
+--- a/src/Libraries/CoreServices/CoreServices.exports
++++ b/src/Libraries/CoreServices/CoreServices.exports
+@@ -103,6 +103,7 @@ _kUTTagClassFilenameExtension
+ _kUTTagClassMIMEType
+ _kUTTagClassNSPboardType
+ _kUTTagClassOSType
++_kUTTypeApplication
+ _kUTTypeApplicationBundle
+ _kUTTypeAudio
+ _kUTTypeContent
+diff --git a/src/Libraries/CoreServices/UTType.c b/src/Libraries/CoreServices/UTType.c
+index 3d9c7e7f..7fe2ffd6 100644
+--- a/src/Libraries/CoreServices/UTType.c
++++ b/src/Libraries/CoreServices/UTType.c
+@@ -26,7 +26,8 @@ static const declaration sDeclarations[] = {
+     { "public.volume", "volume", "public.folder", "", "" },
+     { "com.apple.package", "package", "public.directory", "", "" },
+     { "com.apple.bundle", "bundle", "public.directory", "bundle", "" },
+-    { "com.apple.application-bundle", "application", "com.apple.bundle com.apple.package public.executable", "app", "" },
++    { "com.apple.application", "application", "public.executable", "", "" },
++    { "com.apple.application-bundle", "application bundle", "com.apple.application com.apple.bundle com.apple.package", "app", "" },
+     { "public.executable", "executable", "public.item", "", "" },
+     { "public.text", "text", "public.data public.content", "", "text/plain" },
+     { "public.plain-text", "plain text", "public.text", "txt text", "text/plain" },
+@@ -113,6 +114,7 @@ const CFStringRef kUTTypeJPEG = CFSTR("public.jpeg");
+ const CFStringRef kUTTypeGIF = CFSTR("com.compuserve.gif");
+ const CFStringRef kUTTypeTIFF = CFSTR("public.tiff");
+ const CFStringRef kUTTypePDF = CFSTR("com.adobe.pdf");
++const CFStringRef kUTTypeApplication = CFSTR("com.apple.application");
+ const CFStringRef kUTTypeApplicationBundle = CFSTR("com.apple.application-bundle");
+ const CFStringRef kUTTypeAudio = CFSTR("public.audio");
+ const CFStringRef kUTTypeMovie = CFSTR("public.movie");
+diff --git a/src/Libraries/CoreServices/include/CoreServices/UTType.h b/src/Libraries/CoreServices/include/CoreServices/UTType.h
+index 5cf6bb52..6268c2c5 100644
+--- a/src/Libraries/CoreServices/include/CoreServices/UTType.h
++++ b/src/Libraries/CoreServices/include/CoreServices/UTType.h
+@@ -33,6 +33,7 @@ CF_EXPORT const CFStringRef kUTTypeJPEG;
+ CF_EXPORT const CFStringRef kUTTypeGIF;
+ CF_EXPORT const CFStringRef kUTTypeTIFF;
+ CF_EXPORT const CFStringRef kUTTypePDF;
++CF_EXPORT const CFStringRef kUTTypeApplication;
+ CF_EXPORT const CFStringRef kUTTypeApplicationBundle;
+ CF_EXPORT const CFStringRef kUTTypeAudio;
+ CF_EXPORT const CFStringRef kUTTypeMovie;
+diff --git a/src/Userspace/argon-session/argon-session b/src/Userspace/argon-session/argon-session
+index 17396498..5ea96ec8 100644
+--- a/src/Userspace/argon-session/argon-session
++++ b/src/Userspace/argon-session/argon-session
+@@ -55,7 +55,14 @@ keep() {
+ }
+ 
+ # the Dock draws the desktop picture, the menu bar serves every app's menus, both before the first client
+-keep /System/Library/CoreServices/Dock.app/Contents/MacOS/Dock &
++run_dock() {
++    custom=/Applications/InstaDock.app/Contents/MacOS/Dock
++    if [ -x "$custom" ]; then
++        "$custom"
++    fi
++    keep /System/Library/CoreServices/Dock.app/Contents/MacOS/Dock
++}
++run_dock &
+ dock=$!
+ # title bars for windows that ask the compositor to draw them, foot, Qt, SDL and Wine
+ keep /System/Library/CoreServices/pddecor.app/Contents/MacOS/pddecor 2>/dev/console &
+diff --git a/tools/acer/README.md b/tools/acer/README.md
+new file mode 100644
+index 00000000..63adadcd
+--- /dev/null
++++ b/tools/acer/README.md
+@@ -0,0 +1,43 @@
++# PureDarwin for Acer Aspire A315-24P
++
++This preview uses PureDarwin build 834, commit `4edd63a20f65ca941233ee7cd4da01fe5e4f0953`. It boots XNU directly into the Argon desktop. The image uses the upstream Radeon 610M firmware and adds the Acer radio report, an application installer, InstaDock and a port of the pearOS Text Editor. See [PureDarwin's notices](https://github.com/PureDarwin/PureDarwin/blob/4edd63a20f65ca941233ee7cd4da01fe5e4f0953/NOTICE), [InstaDock](https://github.com/hariel1985/pd-instadock/tree/797014a7d859deb5b7dce0dc6b0479cb53433c2e) and [pearOS BSD apps](https://github.com/pearOS-bsd/apps/tree/43eed993e8d45c657ef5d79aaff766c4f1971c52).
++
++## Boot
++
++Check the compressed image with `sha256sum -c PureDarwin-Acer-A315-24P-preview.sha256`. Extract it with `zstd -d PureDarwin-Acer-A315-24P-preview.img.zst`. Write the resulting `.img` to a spare USB drive or external SSD using a disk imager's raw image mode. This writes over the selected drive. Boot that drive in UEFI mode with Secure Boot off. This developer preview opens the desktop as root and stores changes on the boot drive's ext4 partition. An external SSD is preferable for testing desktop responsiveness and app launches.
++
++## Wi-Fi and Bluetooth
++
++Run `pd-radio-check` in Terminal. It reports PCI Wi-Fi and USB Bluetooth separately. It also checks whether PureDarwin's `wifiutil` sees a usable wireless interface, without printing saved Wi-Fi names or addresses.
++
++The Acer's internal Wi-Fi is MediaTek MT7902 `14c3:7902`. This build can report that device but has no driver for Wi-Fi association or DHCP over it. The PureDarwin handbook documents tested WPA2 connectivity with a Realtek RTL8192EU USB adapter. Check the chipset of the specific adapter. The build has no native Bluetooth pairing, audio or controller firmware upload support. Use the USB ID from `pd-radio-check` to identify the Bluetooth controller before writing or selecting a driver. [PureDarwin hardware status](https://puredarwin.org/handbook/status.html)
++
++PureDarwin includes amdgpu and the AMD Mendocino firmware. The emulated USB boot uses its UEFI framebuffer. Radeon acceleration, touchpad behavior, audio and suspend still need a test on the physical laptop.
++
++## macOS apps
++
++Extract a downloaded ZIP if needed. Right-click an empty part of InstaDock and choose **Install macOS App…**. Select the local `.app` and choose **Open App** after installation. The Dock's preferences can pin apps installed to `~/Applications`.
++
++The same installer is available in an Argon Terminal window.
++
++```sh
++pd-app check "/path/to/App.app"
++pd-app install "/path/to/App.app"
++pd-app run "$HOME/Applications/App.app"
++```
++
++Use `--system` with `install` to copy into `/Applications`. The installer checks the app's declared executable and accepts x86_64 Mach-O apps and universal apps with a valid x86_64 slice. It stages copies on the same filesystem and refuses to replace an installed app. It does not execute code during installation. Launch depends on the app's framework and driver requirements. This Ryzen preview has no translation for ARM-only apps and does not install package scripts or mount DMG files.
++
++## Rebuild
++
++Apply the patch to the pinned PureDarwin source and run `nix build .#image-acer` from the checkout for a source build. To reproduce the overlay on the tested upstream binary instead, use Python 3, zstd and e2fsprogs on Linux.
++
++```sh
++python3 tools/acer/build-preview.py \
++  puredarwin-wayland-26.5.20261202.1956.4edd63a-x86_64.img.zst \
++  PureDarwin-Acer-A315-24P-preview.img
++```
++
++The overlay builder verifies the original archive and ext4 filesystem. It writes a new image file. [Upstream image and provenance](https://hydra.lab004.dev/build/834)
++
++Pass `--dock` with the built InstaDock bundle, `--pear-editor` with the built pearOS Text Editor bundle and `--coreservices` with the rebuilt PureDarwin CoreServices executable to include those components. The **Install PureDarwin…** menu opens PureDarwin's system installer when its app is present, such as on a dedicated installer build. The preview is a bootable disk image for external-drive testing.
+diff --git a/tools/acer/build-preview.py b/tools/acer/build-preview.py
+new file mode 100755
+index 00000000..5daf7c5a
+--- /dev/null
++++ b/tools/acer/build-preview.py
+@@ -0,0 +1,145 @@
++#!/usr/bin/env python3
++"""Layer the Acer tools onto a verified PureDarwin developer preview disk."""
++
++import argparse
++import hashlib
++from pathlib import Path
++import shutil
++import struct
++import subprocess
++import tempfile
++import uuid
++import zlib
++
++
++BUILD = "834"
++UPSTREAM = "puredarwin-wayland-26.5.20261202.1956.4edd63a-x86_64.img.zst"
++SHA256 = "2f21364ee08cb2ddeecbc88138fb45272c7ea3c2035beb1bcc07adc100922329"
++SECTOR_SIZE = 512
++CHUNK = 4 * 1024 * 1024
++EXT4_PARTITION = uuid.UUID("0fc63daf-8483-4772-8e79-3d69d8477de4").bytes_le
++TOOLS = ("pd-app", "pd-radio-check")
++
++
++def root_partition(disk):
++    disk.seek(SECTOR_SIZE)
++    header = disk.read(SECTOR_SIZE)
++    if header[:8] != b"EFI PART":
++        raise ValueError("The image is missing its GPT header.")
++    table_sector, count, entry_size, crc = struct.unpack_from("<QIII", header, 72)
++    if not 1 <= count <= 128 or entry_size != 128:
++        raise ValueError("Unexpected GPT entry format.")
++    disk.seek(table_sector * SECTOR_SIZE)
++    table = disk.read(count * entry_size)
++    if zlib.crc32(table) != crc:
++        raise ValueError("The image partition table failed its CRC.")
++    for entry_offset in range(0, len(table), entry_size):
++        entry = table[entry_offset:entry_offset + entry_size]
++        if entry[:16] == EXT4_PARTITION and entry[56:].decode("utf-16-le").rstrip("\0") == "Darwin ext4 Root":
++            first, last = struct.unpack_from("<QQ", entry, 32)
++            size = (last - first + 1) * SECTOR_SIZE
++            disk_size = disk.seek(0, 2)
++            if not 34 <= first <= last < disk_size // SECTOR_SIZE - 33:
++                raise ValueError("The root partition extends outside the disk.")
++            return first * SECTOR_SIZE, size
++    raise ValueError("Could not find the PureDarwin ext4 root partition.")
++
++
++def extract_partition(disk, offset, length, output):
++    disk.seek(offset)
++    with output.open("wb") as partition:
++        while length:
++            data = disk.read(min(length, CHUNK))
++            if not data:
++                raise ValueError("The disk ended within its root partition.")
++            if data.count(0) == len(data):
++                partition.seek(len(data), 1)
++            else:
++                partition.write(data)
++            length -= len(data)
++        partition.truncate()
++
++
++def copy_file_into_image(source, target, mode, work, replace=False):
++    for name in ("incoming", "verified"):
++        (work / name).unlink(missing_ok=True)
++    shutil.copyfile(source, work / "incoming")
++    commands = [f"write incoming {target}", f"set_inode_field {target} mode {mode}",
++                f"dump {target} verified"]
++    if replace:
++        commands.insert(0, f"rm {target}")
++    for command in commands:
++        subprocess.run(["debugfs", "-w", "-R", command, "root.ext4"], cwd=work, check=True)
++    if (work / "verified").read_bytes() != (work / "incoming").read_bytes():
++        raise ValueError(f"Failed to write {target}.")
++
++
++def include_app(bundle, target, executable, locales, work):
++    root = f'"/Applications/{target}.app'
++    directories = ("", "/Contents", "/Contents/MacOS", "/Contents/Resources")
++    for directory in (*directories, *(f"/Contents/Resources/{locale}.lproj" for locale in locales)):
++        subprocess.run(["debugfs", "-w", "-R", f'mkdir {root}{directory}"', "root.ext4"],
++                       cwd=work, check=True)
++    paths = ("Contents/Info.plist", f"Contents/MacOS/{executable}", "Contents/Resources/LICENSE", *(
++        f"Contents/Resources/{locale}.lproj/Localizable.strings" for locale in locales
++    ))
++    for path in paths:
++        mode = "0100755" if path == f"Contents/MacOS/{executable}" else "0100644"
++        copy_file_into_image(bundle / path, f'{root}/{path}"', mode, work)
++
++
++def build(source, output, work, dock, pear_editor, coreservices):
++    with source.open("rb") as archive:
++        if hashlib.file_digest(archive, "sha256").hexdigest() != SHA256:
++            raise ValueError(f"Expected Hydra build {BUILD} with SHA-256 {SHA256}.")
++    subprocess.run(["zstd", "-dq", "--sparse", str(source), "-o", "preview.img"], cwd=work, check=True)
++    image = work / "preview.img"
++    partition = work / "root.ext4"
++    with image.open("rb+") as disk:
++        offset, length = root_partition(disk)
++        extract_partition(disk, offset, length, partition)
++        for name in TOOLS:
++            copy_file_into_image(Path(__file__).with_name(name), "/usr/bin/" + name, "0100755", work)
++        if dock:
++            include_app(dock, "InstaDock", "Dock", ("de", "en", "hu"), work)
++            session = Path(__file__).resolve().parents[2] / "src/Userspace/argon-session/argon-session"
++            copy_file_into_image(session, "/usr/libexec/argon-session", "0100755", work, replace=True)
++        if pear_editor:
++            include_app(pear_editor, "pearOS Text Editor", "PearTextEdit", (), work)
++        if coreservices:
++            path = "/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices"
++            copy_file_into_image(coreservices, path, "0100755", work, replace=True)
++        subprocess.run(["e2fsck", "-fn", "root.ext4"], cwd=work, check=True)
++        disk.seek(offset)
++        with partition.open("rb") as filesystem:
++            while True:
++                block = filesystem.read(CHUNK)
++                if not block:
++                    break
++                if block.count(0) == len(block):
++                    # Fully zeroed regions in this image and its source are already sparse.
++                    old = disk.read(len(block))
++                    if old.count(0) == len(block):
++                        continue
++                    disk.seek(-len(block), 1)
++                disk.write(block)
++    shutil.move(image, output)
++
++
++if __name__ == "__main__":
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("archive", type=Path, help=f"upstream {UPSTREAM}")
++    parser.add_argument("output", type=Path, help="new raw disk image")
++    parser.add_argument("--dock", type=Path, help="built InstaDock application bundle")
++    parser.add_argument("--pear-editor", type=Path, help="built pearOS Text Editor application bundle")
++    parser.add_argument("--coreservices", type=Path, help="rebuilt PureDarwin CoreServices framework executable")
++    arguments = parser.parse_args()
++    output = arguments.output.resolve()
++    if arguments.output.is_symlink() or output.exists():
++        parser.error("the output path must be new")
++    try:
++        with tempfile.TemporaryDirectory(prefix=".acer-preview-", dir=output.parent) as directory:
++            build(arguments.archive.resolve(strict=True), output, Path(directory),
++                  arguments.dock, arguments.pear_editor, arguments.coreservices)
++    except (OSError, ValueError, subprocess.SubprocessError) as error:
++        parser.exit(1, f"build-preview: {error}\n")
+diff --git a/tools/acer/pd-app b/tools/acer/pd-app
+new file mode 100755
+index 00000000..9cdb72e3
+--- /dev/null
++++ b/tools/acer/pd-app
+@@ -0,0 +1,132 @@
++#!/usr/bin/python3
++"""Check, install, or launch a local macOS application bundle."""
++
++import argparse
++import fcntl
++import os
++from pathlib import Path
++import plistlib
++import shutil
++import struct
++import tempfile
++
++
++X86_64 = 0x01000007
++THIN = {b"\xcf\xfa\xed\xfe": "<", b"\xfe\xed\xfa\xcf": ">"}
++FAT = {
++    b"\xca\xfe\xba\xbe": (">", 20, "I"),
++    b"\xca\xfe\xba\xbf": (">", 32, "Q"),
++    b"\xbe\xba\xfe\xca": ("<", 20, "I"),
++    b"\xbf\xba\xfe\xca": ("<", 32, "Q"),
++}
++
++
++def x86_executable(path):
++    size = path.stat().st_size
++    with path.open("rb") as executable:
++        magic = executable.read(4)
++        if magic in FAT:
++            endian, entry_size, width = FAT[magic]
++            count_bytes = executable.read(4)
++            if len(count_bytes) != 4:
++                return False
++            count = struct.unpack(endian + "I", count_bytes)[0]
++            if not 1 <= count <= 64:
++                return False
++            headers = executable.read(count * entry_size)
++            if len(headers) != count * entry_size:
++                return False
++            for offset in range(0, len(headers), entry_size):
++                cpu, _, start, length = struct.unpack_from(endian + "II" + width * 2, headers, offset)
++                if cpu == X86_64 and 8 + len(headers) <= start and 32 <= length <= size - start:
++                    executable.seek(start)
++                    break
++            else:
++                return False
++            magic = executable.read(4)
++        if magic not in THIN:
++            return False
++        header = executable.read(28)
++        if len(header) != 28:
++            return False
++        cpu, _, file_type = struct.unpack_from(THIN[magic] + "III", header)
++        return cpu == X86_64 and file_type == 2
++
++
++def bundle_executable(bundle):
++    if bundle.suffix.lower() != ".app" or not bundle.is_dir():
++        raise ValueError("Choose a local .app directory.")
++    info = bundle / "Contents/Info.plist"
++    if not info.resolve().is_relative_to(bundle) or not info.is_file():
++        raise ValueError("The bundle is missing its Contents/Info.plist.")
++    with info.open("rb") as stream:
++        metadata = plistlib.load(stream)
++    name = metadata.get("CFBundleExecutable") if isinstance(metadata, dict) else None
++    if not isinstance(name, str) or not name or name in (".", "..") or "/" in name:
++        raise ValueError("The bundle has no valid CFBundleExecutable.")
++    executable = (bundle / "Contents/MacOS" / name).resolve(strict=True)
++    if not executable.is_relative_to(bundle) or not executable.is_file() or not os.access(executable, os.X_OK):
++        raise ValueError("The bundle needs a runnable executable inside Contents/MacOS.")
++    if not x86_executable(executable):
++        raise ValueError("The bundle needs an x86_64 Mach-O executable, as a thin or universal app.")
++    return executable
++
++
++def copy_file(source, destination):
++    path = Path(source)
++    if not path.is_file():
++        raise ValueError(f"Unexpected non-regular file in bundle: {path.name}")
++    shutil.copyfile(source, destination)
++    Path(destination).chmod(path.stat().st_mode & 0o755)
++
++
++def install_app(bundle, destination):
++    destination.mkdir(mode=0o755, parents=True, exist_ok=True)
++    descriptor = os.open(destination, os.O_DIRECTORY | os.O_RDONLY)
++    try:
++        fcntl.flock(descriptor, fcntl.LOCK_EX)
++        target = destination / bundle.name
++        if target.exists() or target.is_symlink():
++            raise ValueError(f"An item already exists at {target}.")
++        for root, directories, files in os.walk(bundle):
++            for name in directories + files:
++                path = Path(root, name)
++                if path.is_symlink() and (
++                    os.path.isabs(os.readlink(path)) or not path.resolve().is_relative_to(bundle)
++                ):
++                    raise ValueError(f"Bundle symlink points outside the app: {path.name}")
++        with tempfile.TemporaryDirectory(prefix=".pd-app-", dir=destination) as staging:
++            copy = Path(staging) / bundle.name
++            shutil.copytree(bundle, copy, symlinks=True, copy_function=copy_file)
++            copy.rename(target)
++        return target
++    finally:
++        os.close(descriptor)
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("action", choices=("check", "install", "run"))
++    parser.add_argument("bundle", type=Path)
++    parser.add_argument("--system", action="store_true", help="install in /Applications")
++    arguments = parser.parse_args()
++    if arguments.system and arguments.action != "install":
++        parser.error("--system is for install")
++    try:
++        bundle = arguments.bundle.expanduser().resolve(strict=True)
++        executable = bundle_executable(bundle)
++        if arguments.action == "check":
++            print(f"x86_64 executable: {executable}")
++        elif arguments.action == "install":
++            applications = Path("/Applications") if arguments.system else Path.home() / "Applications"
++            if applications.resolve().is_relative_to(bundle):
++                raise ValueError("The installation directory must be outside the source bundle.")
++            print(f"Installed {install_app(bundle, applications)}")
++        else:
++            os.execv(executable, [str(executable)])
++    except (OSError, ValueError, RuntimeError, plistlib.InvalidFileException) as error:
++        parser.exit(1, f"pd-app: {error}\n")
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/tools/acer/pd-radio-check b/tools/acer/pd-radio-check
+new file mode 100755
+index 00000000..5f1c204b
+--- /dev/null
++++ b/tools/acer/pd-radio-check
+@@ -0,0 +1,95 @@
++#!/usr/bin/python3
++"""Report the Acer's PCI Wi-Fi and USB Bluetooth hardware from IOKit."""
++
++import re
++import subprocess
++import sys
++
++
++PROPERTY = re.compile(r'^\s*\|*\s*"([^"]+)"\s*=\s*(.*)$')
++
++
++def registry(device_class):
++    result = subprocess.run(
++        ["/usr/sbin/ioreg", "-r", "-l", "-d", "1", "-w", "0", "-c", device_class],
++        capture_output=True, text=True, check=True, timeout=20,
++    )
++    device = {}
++    for line in result.stdout.splitlines():
++        if "+-o " in line:
++            if device:
++                yield device
++            device = {}
++        match = PROPERTY.match(line)
++        if match:
++            device[match[1]] = match[2]
++    if device:
++        yield device
++
++
++def number(entry, key):
++    value = entry.get(key, "")
++    try:
++        if value.startswith("<") and value.endswith(">"):
++            return int.from_bytes(bytes.fromhex(value[1:-1]), "little")
++        return int(value, 0)
++    except ValueError:
++        return -1
++
++
++def wireless():
++    seen = False
++    for device in registry("IOPCIDevice"):
++        if number(device, "class-code") >> 8 != 0x0280:
++            continue
++        seen = True
++        vendor = number(device, "vendor-id")
++        product = number(device, "device-id")
++        hardware = " MediaTek MT7902" if (vendor, product) == (0x14c3, 0x7902) else ""
++        print(f"PCI wireless {vendor:04x}:{product:04x}{hardware}")
++    if not seen:
++        print("No PCI wireless controller found.")
++    result = subprocess.run(["/usr/sbin/wifiutil", "info"], capture_output=True, text=True, timeout=12)
++    if result.returncode:
++        print("No Wi-Fi interface is available to wifiutil.")
++    else:
++        for line in result.stdout.splitlines():
++            if line.startswith(("interface:", "power:", "state:")):
++                print(line)
++
++
++def bluetooth():
++    devices = {}
++    for device in list(registry("IOUSBHostDevice")) + list(registry("IOUSBDevice")):
++        ids = (number(device, "idVendor"), number(device, "idProduct"))
++        name = (device.get("USB Product Name") or device.get("kUSBProductString") or "").strip('"')
++        if min(ids) >= 0:
++            devices[ids] = name, (number(device, "bDeviceClass"), number(device, "bDeviceSubClass"),
++                                  number(device, "bDeviceProtocol")) == (0xe0, 1, 1)
++
++    matches = {ids for ids, (name, is_bluetooth) in devices.items()
++               if is_bluetooth or "bluetooth" in name.casefold()}
++    for interface in registry("IOUSBInterface"):
++        if (number(interface, "bInterfaceClass"), number(interface, "bInterfaceSubClass"),
++                number(interface, "bInterfaceProtocol")) == (0xe0, 1, 1):
++            ids = (number(interface, "idVendor"), number(interface, "idProduct"))
++            if min(ids) >= 0:
++                matches.add(ids)
++
++    for vendor, product in sorted(matches):
++        name, _ = devices.get((vendor, product), ("", False))
++        print(f"USB Bluetooth {vendor:04x}:{product:04x} {name}".rstrip())
++    if not matches:
++        print("No USB Bluetooth controller identified.")
++    print("This build has no native Bluetooth pairing or audio transport.")
++
++
++if __name__ == "__main__":
++    status = 0
++    for report in (wireless, bluetooth):
++        try:
++            report()
++        except (OSError, subprocess.SubprocessError) as error:
++            print(f"{report.__name__}: {error}", file=sys.stderr)
++            status = 1
++    sys.exit(status)

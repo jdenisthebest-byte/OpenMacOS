@@ -1,0 +1,30 @@
+{
+  "package": "Ghostty 1.4.0",
+  "file": "Contents/Resources/Metadata.appintents/extract.actionsdata",
+  "sha256": "6b842aafaac7c76e46b4aa66fb5a4df80f18a4bfa438825c58426ef54070310e",
+  "metadata_tools_version": "27A9275",
+  "metadata_format": "3.0",
+  "action_names": [
+    "CloseTerminalIntent",
+    "CommandPaletteIntent",
+    "FocusTerminalIntent",
+    "GetTerminalDetailsIntent",
+    "InputTextIntent",
+    "KeyEventIntent",
+    "KeybindIntent",
+    "MouseButtonIntent",
+    "MousePosIntent",
+    "MouseScrollIntent",
+    "NewTerminalIntent",
+    "QuickTerminalIntent"
+  ],
+  "entity_names": [
+    "CommandEntity",
+    "TerminalEntity"
+  ],
+  "query_names": [
+    "CommandQuery",
+    "TerminalQuery"
+  ],
+  "comparison": "The local PDAppIntents fixture does not load or publish this metadata or register user-visible Apple Shortcuts."
+}

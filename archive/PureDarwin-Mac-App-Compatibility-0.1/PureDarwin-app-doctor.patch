@@ -1,0 +1,286 @@
+diff --git a/nix/image-contents.nix b/nix/image-contents.nix
+index ac9f2f1..4317ffe 100644
+--- a/nix/image-contents.nix
++++ b/nix/image-contents.nix
+@@ -1116,6 +1116,7 @@ let
+       ]);
+       acerTools = pkgs.runCommand "puredarwin-acer-tools" { } ''
+         install -Dm755 ${../tools/acer/pd-app} $out/usr/bin/pd-app
++        install -Dm755 ${../tools/acer/pd-app-doctor} $out/usr/bin/pd-app-doctor
+         install -Dm755 ${../tools/acer/pd-radio-check} $out/usr/bin/pd-radio-check
+       '';
+       imageWaylandBuild = pkgs.callPackage ../image.nix {
+diff --git a/tools/acer/build-preview.py b/tools/acer/build-preview.py
+index 5daf7c5..83d5243 100755
+--- a/tools/acer/build-preview.py
++++ b/tools/acer/build-preview.py
+@@ -18,7 +18,7 @@ SHA256 = "2f21364ee08cb2ddeecbc88138fb45272c7ea3c2035beb1bcc07adc100922329"
+ SECTOR_SIZE = 512
+ CHUNK = 4 * 1024 * 1024
+ EXT4_PARTITION = uuid.UUID("0fc63daf-8483-4772-8e79-3d69d8477de4").bytes_le
+-TOOLS = ("pd-app", "pd-radio-check")
++TOOLS = ("pd-app", "pd-app-doctor", "pd-radio-check")
+ 
+ 
+ def root_partition(disk):
+diff --git a/tools/acer/pd-app b/tools/acer/pd-app
+index 9cdb72e..c11cf51 100755
+--- a/tools/acer/pd-app
++++ b/tools/acer/pd-app
+@@ -8,6 +8,7 @@ from pathlib import Path
+ import plistlib
+ import shutil
+ import struct
++import sys
+ import tempfile
+ 
+ 
+@@ -105,6 +106,12 @@ def install_app(bundle, destination):
+ 
+ 
+ def main():
++    if len(sys.argv) > 1 and sys.argv[1] == "doctor":
++        doctor = Path(__file__).resolve().with_name("pd-app-doctor")
++        try:
++            os.execv(doctor, [str(doctor), *sys.argv[2:]])
++        except OSError as error:
++            sys.exit(f"pd-app doctor: {error}")
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument("action", choices=("check", "install", "run"))
+     parser.add_argument("bundle", type=Path)
+diff --git a/tools/acer/pd-app-doctor b/tools/acer/pd-app-doctor
+new file mode 100755
+index 0000000..8d6f440
+--- /dev/null
++++ b/tools/acer/pd-app-doctor
+@@ -0,0 +1,230 @@
++#!/usr/bin/python3
++"""Inspect an Intel macOS app's direct loader dependencies without running it."""
++
++import argparse
++from collections import deque
++import json
++from pathlib import Path
++import plistlib
++import struct
++
++INTEL = 0x1000007
++THIN = {b"\xcf\xfa\xed\xfe": "<", b"\xfe\xed\xfa\xcf": ">"}
++FAT = {
++    b"\xca\xfe\xba\xbe": (">", "IIIII"),
++    b"\xca\xfe\xba\xbf": (">", "IIQQII"),
++    b"\xbe\xba\xfe\xca": ("<", "IIIII"),
++    b"\xbf\xba\xfe\xca": ("<", "IIQQII"),
++}
++LINKS = {
++    0xc: "required", 0xe: "loader", 0x80000018: "weak",
++    0x8000001f: "reexport", 0x20: "lazy", 0x80000023: "upward",
++}
++
++
++def read_at(stream, start, length):
++    stream.seek(start)
++    data = stream.read(length)
++    if len(data) != length:
++        raise ValueError("truncated Mach-O")
++    return data
++
++
++def mach(executable):
++    size = executable.stat().st_size
++    with executable.open("rb") as stream:
++        magic = read_at(stream, 0, 4)
++        slices = [(0, size)]
++        if magic in FAT:
++            order, pattern = FAT[magic]
++            count, = struct.unpack(order + "I", read_at(stream, 4, 4))
++            entry = struct.Struct(order + pattern)
++            end = 8 + count * entry.size
++            if not 1 <= count <= 64 or end > size:
++                raise ValueError("invalid universal table")
++            slices = []
++            for row in entry.iter_unpack(read_at(stream, 8, end - 8)):
++                cpu, subtype, start, length = row[:4]
++                if cpu != INTEL:
++                    continue
++                if start < end or length < 32 or length > size - start:
++                    raise ValueError("Intel slice is outside the executable")
++                if subtype & 0xffffff == 3:
++                    slices.insert(0, (start, length))
++                else:
++                    slices.append((start, length))
++        if not slices:
++            raise ValueError("no Intel x86_64 slice")
++        start, length = slices[0]
++        header = read_at(stream, start, 32)
++        endian = THIN.get(header[:4])
++        if endian is None:
++            raise ValueError("not a 64-bit Mach-O executable")
++        cpu, subtype, kind, count, nbytes = struct.unpack_from(endian + "IIIII", header, 4)
++        if cpu != INTEL or kind != 2:
++            raise ValueError("not an Intel Mach-O main executable")
++        if nbytes > min(length - 32, 16 * 1024 * 1024) or count > nbytes // 8:
++            raise ValueError("invalid Mach-O load-command table")
++        cmds = read_at(stream, start + 32, nbytes)
++    cursor = 0
++    links, rpaths = [], []
++    target = None
++    for _ in range(count):
++        if cursor + 8 > len(cmds):
++            raise ValueError("truncated load command")
++        cmd, n = struct.unpack_from(endian + "II", cmds, cursor)
++        end = cursor + n
++        if n < 8 or n % 8 or end > len(cmds):
++            raise ValueError("invalid load-command size")
++        if cmd in LINKS or cmd == 0x8000001c:
++            floor = 12 if cmd in (0xe, 0x8000001c) else 24
++            if n <= floor:
++                raise ValueError("truncated path command")
++            off, = struct.unpack_from(endian + "I", cmds, cursor + 8)
++            if not floor <= off < n:
++                raise ValueError("invalid path offset")
++            nul = cmds.find(b"\0", cursor + off, end)
++            if nul <= cursor + off:
++                raise ValueError("empty or unterminated load path")
++            value = cmds[cursor + off:nul].decode("utf-8")
++            if cmd == 0x8000001c:
++                rpaths.append(value)
++            else:
++                links.append((LINKS[cmd], value))
++        elif cmd in (0x32, 0x24):  # LC_BUILD_VERSION or LC_VERSION_MIN_MACOSX
++            floor = 24 if cmd == 0x32 else 16
++            if n < floor:
++                raise ValueError("truncated deployment command")
++            platform = struct.unpack_from(endian + "I", cmds, cursor + 8)[0] if cmd == 0x32 else 1
++            value, = struct.unpack_from(endian + "I", cmds, cursor + (12 if cmd == 0x32 else 8))
++            target = {"platform": platform, "minimum": f"{value >> 16}.{(value >> 8) & 255}.{value & 255}"}
++        cursor = end
++    if cursor != nbytes:
++        raise ValueError("load-command table size mismatch")
++    return {"architecture": "x86_64h" if subtype & 0xffffff == 8 else "x86_64",
++            "target": target, "rpaths": rpaths, "links": links}
++
++
++def bundle_info(bundle):
++    if bundle.suffix.lower() != ".app" or not bundle.is_dir():
++        raise ValueError("select an extracted .app directory")
++    plist = (bundle / "Contents/Info.plist").resolve(strict=True)
++    if not plist.is_relative_to(bundle) or not plist.is_file():
++        raise ValueError("Info.plist points outside the bundle")
++    with plist.open("rb") as stream:
++        info = plistlib.load(stream)
++    name = info.get("CFBundleExecutable") if isinstance(info, dict) else None
++    if not isinstance(name, str) or not name or name in (".", "..") or "/" in name or "\0" in name:
++        raise ValueError("invalid CFBundleExecutable")
++    entry = bundle / "Contents/MacOS" / name
++    resolved = entry.resolve(strict=True)
++    if not resolved.is_relative_to(bundle) or not resolved.is_file():
++        raise ValueError("main executable points outside the bundle")
++    return info, entry, resolved
++
++
++def root_file(guest_path, query):
++    """Follow image symlinks as guest paths, not absolute paths on the host."""
++    todo = deque(guest_path.split("/"))
++    parts = []
++    links = 0
++    while todo:
++        part = todo.popleft()
++        if not part or part == ".":
++            continue
++        if part == "..":
++            if parts:
++                parts.pop()
++            continue
++        path = "/" + "/".join([*parts, part])
++        kind, target = query(path)
++        if kind == "link":
++            links += 1
++            if links > 40:
++                return False
++            if target.startswith("/"):
++                parts.clear()
++            todo.extendleft(reversed(target.split("/")))
++        else:
++            if kind is None or (any(x not in ("", ".") for x in todo) and kind != "dir"):
++                return False
++            parts.append(part)
++    return query("/" + "/".join(parts))[0] == "file"
++
++
++def filesystem_query(root):
++    def query(path):
++        candidate = root / path.lstrip("/")
++        if candidate.is_symlink():
++            return "link", str(candidate.readlink())
++        if candidate.is_file():
++            return "file", ""
++        if candidate.is_dir():
++            return "dir", ""
++        return None, ""
++    return query
++
++
++def inspect(bundle, query):
++    info, entry, resolved = bundle_info(bundle)
++    meta = mach(resolved)
++    dependencies = []
++    def resolve(path):
++        for prefix in ("@loader_path/", "@executable_path/"):
++            if path.startswith(prefix):
++                local = (entry.parent / path.removeprefix(prefix)).resolve()
++                if local.is_relative_to(bundle) and local.is_file():
++                    return "bundled", "@bundle/" + str(local.relative_to(bundle))
++                return None
++        if path.startswith("/") and root_file(path, query):
++            return "system-file", path
++        return None
++
++    for kind, path in meta.pop("links"):
++        if path.startswith("@rpath/"):
++            tail = path.removeprefix("@rpath/")
++            candidates = [p.rstrip("/") + "/" + tail for p in meta["rpaths"]]
++        else:
++            candidates = [path]
++        found = next((result for candidate in candidates if (result := resolve(candidate))), None)
++        status, location = found or ("not-found-on-disk", None)
++        if not found and not any(c.startswith(("/", "@loader_path/", "@executable_path/")) for c in candidates):
++            status = "not-resolved"
++        dependencies.append(dict(kind=kind, path=path, status=status, location=location))
++    return dict(bundle=bundle.name, identifier=info.get("CFBundleIdentifier"),
++                version=info.get("CFBundleShortVersionString"), **meta,
++                dependencies=dependencies, launch_verified=False)
++
++
++def main():
++    p = argparse.ArgumentParser(description=__doc__)
++    p.add_argument("bundle", type=Path)
++    root = p.add_mutually_exclusive_group()
++    root.add_argument("--root", type=Path, default=Path("/"), help="mounted PureDarwin filesystem (default: current system)")
++    root.add_argument("--inventory", type=Path, help="offline JSON mapping of guest paths to [type, symlink target]")
++    p.add_argument("--json", action="store_true")
++    args = p.parse_args()
++    try:
++        if args.inventory:
++            entries = json.loads(args.inventory.read_text())
++            query = lambda path: entries.get(path, (None, ""))
++        else:
++            if not args.root.is_dir():
++                raise ValueError("root is not a directory")
++            query = filesystem_query(args.root.resolve())
++        report = inspect(args.bundle.resolve(strict=True), query)
++        if args.json:
++            print(json.dumps(report, indent=2))
++        else:
++            print(f'{report["bundle"]} {report["version"] or ""} ({report["architecture"]})')
++            for d in report["dependencies"]:
++                print(f'{d["status"]:20} {d["kind"]:9} {d["path"]}')
++            print("Static file check only. Symbols, cache-only libraries, transitive dependencies and launch are not verified.")
++        return 2 if any(d["kind"] != "weak" and d["status"] in ("not-found-on-disk", "not-resolved")
++                        for d in report["dependencies"]) else 0
++    except (OSError, ValueError, RuntimeError, TypeError, struct.error, plistlib.InvalidFileException) as error:
++        p.exit(1, f"pd-app-doctor: {error}\n")
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())

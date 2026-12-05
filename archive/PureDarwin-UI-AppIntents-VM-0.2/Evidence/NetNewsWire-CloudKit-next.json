@@ -1,0 +1,61 @@
+{
+  "provider": "CloudKit",
+  "imports_by_consumer": {
+    "pd-candidate/NetNewsWire.app/Contents/MacOS/NetNewsWire": [
+      "_CKErrorDomain"
+    ],
+    "pd-candidate/NetNewsWire.app/Contents/Frameworks/Account.framework/Versions/A/Account": [
+      "_CKAccountChangedNotification",
+      "_CKCurrentUserDefaultName",
+      "_CKErrorDomain",
+      "_CKErrorRetryAfterKey",
+      "_CKPartialErrorsByItemIDKey",
+      "_CKQueryOperationMaximumResults",
+      "_OBJC_CLASS_$_CKContainer",
+      "_OBJC_CLASS_$_CKFetchRecordZoneChangesConfiguration",
+      "_OBJC_CLASS_$_CKFetchRecordZoneChangesOperation",
+      "_OBJC_CLASS_$_CKModifyRecordsOperation",
+      "_OBJC_CLASS_$_CKNotificationInfo",
+      "_OBJC_CLASS_$_CKQuery",
+      "_OBJC_CLASS_$_CKQueryOperation",
+      "_OBJC_CLASS_$_CKRecord",
+      "_OBJC_CLASS_$_CKRecordID",
+      "_OBJC_CLASS_$_CKRecordZone",
+      "_OBJC_CLASS_$_CKRecordZoneID",
+      "_OBJC_CLASS_$_CKRecordZoneNotification",
+      "_OBJC_CLASS_$_CKRecordZoneSubscription",
+      "_OBJC_CLASS_$_CKReference",
+      "_OBJC_CLASS_$_CKServerChangeToken",
+      "_OBJC_CLASS_$_CKSubscription"
+    ]
+  },
+  "unique_import_count": 22,
+  "candidate_checked": true,
+  "matched": [
+    "_CKAccountChangedNotification",
+    "_CKCurrentUserDefaultName",
+    "_CKErrorDomain",
+    "_CKErrorRetryAfterKey",
+    "_CKPartialErrorsByItemIDKey",
+    "_CKQueryOperationMaximumResults",
+    "_OBJC_CLASS_$_CKContainer",
+    "_OBJC_CLASS_$_CKFetchRecordZoneChangesConfiguration",
+    "_OBJC_CLASS_$_CKNotificationInfo",
+    "_OBJC_CLASS_$_CKQuery",
+    "_OBJC_CLASS_$_CKRecord",
+    "_OBJC_CLASS_$_CKRecordID",
+    "_OBJC_CLASS_$_CKRecordZone",
+    "_OBJC_CLASS_$_CKRecordZoneID",
+    "_OBJC_CLASS_$_CKRecordZoneSubscription",
+    "_OBJC_CLASS_$_CKReference",
+    "_OBJC_CLASS_$_CKSubscription"
+  ],
+  "unmatched": [
+    "_OBJC_CLASS_$_CKFetchRecordZoneChangesOperation",
+    "_OBJC_CLASS_$_CKModifyRecordsOperation",
+    "_OBJC_CLASS_$_CKQueryOperation",
+    "_OBJC_CLASS_$_CKRecordZoneNotification",
+    "_OBJC_CLASS_$_CKServerChangeToken"
+  ],
+  "scope": "Direct Intel symbol names only. Matching names are not ABI or launch proof."
+}

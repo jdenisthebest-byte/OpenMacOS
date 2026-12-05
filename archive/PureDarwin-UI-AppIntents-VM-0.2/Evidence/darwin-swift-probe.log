@@ -1,0 +1,2 @@
+warning: Could not read SDKSettings.json for SDK at: [PureDarwin test sysroot]
+<unknown>:0: error: unable to load standard library for target 'x86_64-apple-macosx26.5'

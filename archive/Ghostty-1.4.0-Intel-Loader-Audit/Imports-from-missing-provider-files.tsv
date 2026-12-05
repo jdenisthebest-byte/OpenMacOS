@@ -1,0 +1,43 @@
+provider	import strength	exact Mach-O spelling	demangled signature	reason
+libswiftSystem	strong	_$s6System8FilePathV6stringSSvg	System.FilePath.string.getter : Swift.String	provider file missing
+libswiftSystem	strong	_$s6System8FilePathVMa	type metadata accessor for System.FilePath	provider file missing
+libswiftSystem	strong	_$s6System8FilePathVyACSScfC	System.FilePath.init(Swift.String) -> System.FilePath	provider file missing
+libswiftUniformTypeIdentifiers	strong	_$s10Foundation17URLResourceValuesV22UniformTypeIdentifiersE07contentE0AD6UTTypeVSgvg	(extension in UniformTypeIdentifiers):Foundation.URLResourceValues.contentType.getter : UniformTypeIdentifiers.UTType?	provider file missing
+libswiftUniformTypeIdentifiers	strong	_$s22UniformTypeIdentifiers6UTTypeV04mimeB012conformingToACSgSS_ACtcfC	UniformTypeIdentifiers.UTType.init(mimeType: Swift.String, conformingTo: UniformTypeIdentifiers.UTType) -> UniformTypeIdentifiers.UTType?	provider file missing
+libswiftUniformTypeIdentifiers	strong	_$s22UniformTypeIdentifiers6UTTypeV10executableACvgZ	static UniformTypeIdentifiers.UTType.executable.getter : UniformTypeIdentifiers.UTType	provider file missing
+libswiftUniformTypeIdentifiers	strong	_$s22UniformTypeIdentifiers6UTTypeV10exportedAs12conformingToACSS_ACSgtcfC	UniformTypeIdentifiers.UTType.init(exportedAs: Swift.String, conformingTo: UniformTypeIdentifiers.UTType?) -> UniformTypeIdentifiers.UTType	provider file missing
+libswiftUniformTypeIdentifiers	strong	_$s22UniformTypeIdentifiers6UTTypeV10identifierSSvg	UniformTypeIdentifiers.UTType.identifier.getter : Swift.String	provider file missing
+libswiftUniformTypeIdentifiers	strong	_$s22UniformTypeIdentifiers6UTTypeV11applicationACvgZ	static UniformTypeIdentifiers.UTType.application.getter : UniformTypeIdentifiers.UTType	provider file missing
+libswiftUniformTypeIdentifiers	strong	_$s22UniformTypeIdentifiers6UTTypeV14unixExecutableACvgZ	static UniformTypeIdentifiers.UTType.unixExecutable.getter : UniformTypeIdentifiers.UTType	provider file missing
+libswiftUniformTypeIdentifiers	strong	_$s22UniformTypeIdentifiers6UTTypeV17filenameExtension12conformingToACSgSS_ACtcfC	UniformTypeIdentifiers.UTType.init(filenameExtension: Swift.String, conformingTo: UniformTypeIdentifiers.UTType) -> UniformTypeIdentifiers.UTType?	provider file missing
+libswiftUniformTypeIdentifiers	strong	_$s22UniformTypeIdentifiers6UTTypeV17preferredMIMETypeSSSgvg	UniformTypeIdentifiers.UTType.preferredMIMEType.getter : Swift.String?	provider file missing
+libswiftUniformTypeIdentifiers	strong	_$s22UniformTypeIdentifiers6UTTypeV19_bridgeToObjectiveCSoABCyF	UniformTypeIdentifiers.UTType._bridgeToObjectiveC() -> __C.UTType	provider file missing
+libswiftUniformTypeIdentifiers	strong	_$s22UniformTypeIdentifiers6UTTypeV4dataACvgZ	static UniformTypeIdentifiers.UTType.data.getter : UniformTypeIdentifiers.UTType	provider file missing
+libswiftUniformTypeIdentifiers	strong	_$s22UniformTypeIdentifiers6UTTypeV6folderACvgZ	static UniformTypeIdentifiers.UTType.folder.getter : UniformTypeIdentifiers.UTType	provider file missing
+libswiftUniformTypeIdentifiers	strong	_$s22UniformTypeIdentifiers6UTTypeV6scriptACvgZ	static UniformTypeIdentifiers.UTType.script.getter : UniformTypeIdentifiers.UTType	provider file missing
+libswiftUniformTypeIdentifiers	strong	_$s22UniformTypeIdentifiers6UTTypeV8conforms2toSbAC_tF	UniformTypeIdentifiers.UTType.conforms(to: UniformTypeIdentifiers.UTType) -> Swift.Bool	provider file missing
+libswiftUniformTypeIdentifiers	strong	_$s22UniformTypeIdentifiers6UTTypeV9plainTextACvgZ	static UniformTypeIdentifiers.UTType.plainText.getter : UniformTypeIdentifiers.UTType	provider file missing
+libswiftUniformTypeIdentifiers	strong	_$s22UniformTypeIdentifiers6UTTypeVMa	type metadata accessor for UniformTypeIdentifiers.UTType	provider file missing
+libswiftUniformTypeIdentifiers	strong	_$s22UniformTypeIdentifiers6UTTypeVMn	nominal type descriptor for UniformTypeIdentifiers.UTType	provider file missing
+libswiftUniformTypeIdentifiers	strong	_$s22UniformTypeIdentifiers6UTTypeVyACSgSScfC	UniformTypeIdentifiers.UTType.init(Swift.String) -> UniformTypeIdentifiers.UTType?	provider file missing
+libswift_StringProcessing	strong	_$s17_StringProcessing5RegexV06_regexA07versionACyxGSS_SitcfC	_StringProcessing.Regex.init(_regexString: Swift.String, version: Swift.Int) -> _StringProcessing.Regex<A>	provider file missing
+libswift_StringProcessing	strong	_$s17_StringProcessing5RegexVMn	nominal type descriptor for _StringProcessing.Regex	provider file missing
+libswift_StringProcessing	strong	_$s17_StringProcessing5RegexVyxGAA0C9ComponentAAMc	protocol conformance descriptor for _StringProcessing.Regex<A> : _StringProcessing.RegexComponent in _StringProcessing	provider file missing
+libswift_StringProcessing	strong	_$sSK17_StringProcessingSs11SubSequenceRtzrlE8containsySbqd__AA14RegexComponentRd__lF	(extension in _StringProcessing):Swift.BidirectionalCollection< where A.SubSequence == Swift.Substring>.contains<A where A1: _StringProcessing.RegexComponent>(A1) -> Swift.Bool	provider file missing
+libswiftos	strong	_$s2os0A4_log_3dso0B0__ySo0a1_B7_type_ta_SVSo03OS_a1_B0Cs12StaticStringVs7CVarArg_pdtF	os.os_log(_: __C.os_log_type_t, dso: Swift.UnsafeRawPointer, log: __C.OS_os_log, _: Swift.StaticString, _: Swift.CVarArg...) -> ()	provider file missing
+libswiftos	strong	_$s2os6LoggerV9logObjectSo03OS_a1_C0Cvg	os.Logger.logObject.getter : __C.OS_os_log	provider file missing
+libswiftos	strong	_$s2os6LoggerV9subsystem8categoryACSS_SStcfC	os.Logger.init(subsystem: Swift.String, category: Swift.String) -> os.Logger	provider file missing
+libswiftos	strong	_$s2os6LoggerVMa	type metadata accessor for os.Logger	provider file missing
+libswiftos	strong	_$sSo13os_log_type_ta0A0E4infoABvgZ	static (extension in os):__C.os_log_type_t.info.getter : __C.os_log_type_t	provider file missing
+libswiftos	strong	_$sSo13os_log_type_ta0A0E5debugABvgZ	static (extension in os):__C.os_log_type_t.debug.getter : __C.os_log_type_t	provider file missing
+libswiftos	strong	_$sSo13os_log_type_ta0A0E5errorABvgZ	static (extension in os):__C.os_log_type_t.error.getter : __C.os_log_type_t	provider file missing
+libswiftos	strong	_$sSo13os_log_type_ta0A0E5faultABvgZ	static (extension in os):__C.os_log_type_t.fault.getter : __C.os_log_type_t	provider file missing
+libswiftAppKit	strong	_$s6AppKit17NSApplicationMainys5Int32VAD_SpySpys4Int8VGSgGtF	AppKit.NSApplicationMain(Swift.Int32, Swift.UnsafeMutablePointer<Swift.UnsafeMutablePointer<Swift.Int8>?>) -> Swift.Int32	provider file missing
+libswiftAppKit	strong	_$sSo7NSSoundC6AppKitE4beepyyFZ	static (extension in AppKit):__C.NSSound.beep() -> ()	provider file missing
+libswiftCoreGraphics	strong	_$sSo10CGColorRefa12CoreGraphicsE5clearABvgZ	static (extension in CoreGraphics):__C.CGColorRef.clear.getter : __C.CGColorRef	provider file missing
+libswiftCoreGraphics	strong	_$sSo12CGContextRefa12CoreGraphicsE4draw_2in8byTilingySo07CGImageB0a_So6CGRectVSbtF	(extension in CoreGraphics):__C.CGContextRef.draw(_: __C.CGImageRef, in: __C.CGRect, byTiling: Swift.Bool) -> ()	provider file missing
+libswiftCoreGraphics	strong	_$sSo6CGRectVSE12CoreGraphicsMc	protocol conformance descriptor for __C.CGRect : Swift.Encodable in CoreGraphics	provider file missing
+libswiftCoreGraphics	strong	_$sSo6CGRectVSe12CoreGraphicsMc	protocol conformance descriptor for __C.CGRect : Swift.Decodable in CoreGraphics	provider file missing
+libswiftCoreGraphics	strong	_$sSo6CGSizeVSE12CoreGraphicsMc	protocol conformance descriptor for __C.CGSize : Swift.Encodable in CoreGraphics	provider file missing
+libswiftCoreGraphics	strong	_$sSo6CGSizeVSQ12CoreGraphicsMc	protocol conformance descriptor for __C.CGSize : Swift.Equatable in CoreGraphics	provider file missing
+libswiftCoreGraphics	strong	_$sSo6CGSizeVSe12CoreGraphicsMc	protocol conformance descriptor for __C.CGSize : Swift.Decodable in CoreGraphics	provider file missing

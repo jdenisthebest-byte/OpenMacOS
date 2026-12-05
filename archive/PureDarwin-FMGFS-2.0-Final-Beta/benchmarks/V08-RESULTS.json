@@ -1,0 +1,62 @@
+{
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "runtime": "/usr/lib/chromium",
+  "version": "Chromium 144.0.7559.96",
+  "payload_bytes": 352489189,
+  "regular_files": 19,
+  "runs": 5,
+  "formats": {
+    "deb6": {
+      "label": "DEB zstd6",
+      "bytes": 126258138,
+      "pack_ms": 5783.539,
+      "extract_ms": [
+        1415.872,
+        1127.324,
+        921.463,
+        759.694,
+        1213.803
+      ],
+      "compression_level": 6,
+      "block_mib": 0,
+      "packing_workers": 1,
+      "sha256_all_files_match": true,
+      "extract_median_ms": 1127.324
+    },
+    "v07": {
+      "label": "FMG v0.7 zstd15/4 MiB",
+      "bytes": 122822257,
+      "pack_ms": 19736.898,
+      "extract_ms": [
+        279.058,
+        158.889,
+        187.887,
+        188.029,
+        172.567
+      ],
+      "compression_level": 15,
+      "block_mib": 4,
+      "packing_workers": 4,
+      "sha256_all_files_match": true,
+      "extract_median_ms": 187.887
+    },
+    "compact": {
+      "label": "FMG v0.8 zstd17/16 MiB",
+      "bytes": 114220888,
+      "pack_ms": 70145.076,
+      "extract_ms": [
+        330.725,
+        284.107,
+        287.721,
+        321.584,
+        327.78
+      ],
+      "compression_level": 17,
+      "block_mib": 16,
+      "packing_workers": 2,
+      "sha256_all_files_match": true,
+      "extract_median_ms": 321.584
+    }
+  },
+  "method": "Fresh extraction directories, rotated order, warm OS cache, all files and executable bits audited after every extraction outside timing. FMG includes CRC checks; DEB extraction does not do equivalent per-file CRC checks. DEB is locally built from identical files, not an official Chromium package. Pack times include archive creation only, excluding staging the DEB input. Four FMG extraction workers; dpkg-deb default extraction. Not a browser startup or page benchmark, no XNU test."
+}

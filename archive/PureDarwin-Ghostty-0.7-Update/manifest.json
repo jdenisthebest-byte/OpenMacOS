@@ -1,0 +1,61 @@
+{
+  "format": 1,
+  "base_sha256": "bd92c9cc2d405998615d742afafd6196aecdc12e2334021895c0fd197b1ec3ce",
+  "files": [
+    {
+      "target": "/usr/lib/swift/libswiftCoreFoundation.dylib",
+      "previous": "d597a69d086131c999cbc6239fdd174670809d71fe638b0bbd4c243bab8ffa14",
+      "sha256": "90215f3a83d2f9b81880175622e181f21819558140a9a35b3f075a86b5ec5dcb",
+      "source": "/usr/lib/swift/libswiftCoreFoundation.dylib",
+      "source_sha256": "d597a69d086131c999cbc6239fdd174670809d71fe638b0bbd4c243bab8ffa14",
+      "edits": [
+        [
+          16,
+          "16"
+        ],
+        [
+          20,
+          "0009"
+        ],
+        [
+          26,
+          "00"
+        ],
+        [
+          2264,
+          "1f"
+        ],
+        [
+          2267,
+          "8048"
+        ],
+        [
+          2272,
+          "18"
+        ],
+        [
+          2282,
+          "01"
+        ],
+        [
+          2286,
+          "01"
+        ],
+        [
+          2288,
+          "2f7573722f6c69622f73776966742f6c69627377696674436f726547726170686963732e64796c6962"
+        ]
+      ]
+    },
+    {
+      "target": "/usr/lib/swift/libswiftCoreGraphics.dylib",
+      "previous": "12feb8e6c46f94687a089927732db0ba4d6cc42db20a94d4a73dbc73ead80b34",
+      "sha256": "52f013a636807cba2be3f86fa744a49fa92e0b226e4db80e95a20992124e609d"
+    },
+    {
+      "target": "/System/Library/Frameworks/SwiftUI.framework/Versions/A/SwiftUI",
+      "previous": "b3362399f8fb31e97a9b478ccd5e0dfa94e8c588783365d71e8258d782371455",
+      "sha256": "d5549284880c7976590556b55273f6630d826d4714b114101ba8c8297007494a"
+    }
+  ]
+}

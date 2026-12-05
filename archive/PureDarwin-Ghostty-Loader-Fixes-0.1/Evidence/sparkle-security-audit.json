@@ -1,0 +1,48 @@
+{
+  "provider": "Security",
+  "imports_by_consumer": {
+    "pd-candidate/Ghostty.app/Contents/Frameworks/Sparkle.framework/Versions/B/Sparkle": [
+      "_AuthorizationCopyRights",
+      "_AuthorizationCreate",
+      "_AuthorizationFree",
+      "_AuthorizationRightGet",
+      "_AuthorizationRightSet",
+      "_SecCodeCopyDesignatedRequirement",
+      "_SecDigestTransformCreate",
+      "_SecItemImport",
+      "_SecStaticCodeCreateWithPath",
+      "_SecTransformConnectTransforms",
+      "_SecTransformCreateGroupTransform",
+      "_SecTransformCreateReadTransformWithReadStream",
+      "_SecTransformExecute",
+      "_SecVerifyTransformCreate",
+      "_kSecDigestSHA1",
+      "_kSecTransformInputAttributeName",
+      "_kSecTransformOutputAttributeName"
+    ]
+  },
+  "unique_import_count": 17,
+  "candidate_checked": true,
+  "matched": [
+    "_AuthorizationCopyRights",
+    "_AuthorizationCreate",
+    "_AuthorizationFree",
+    "_AuthorizationRightGet",
+    "_AuthorizationRightSet",
+    "_SecCodeCopyDesignatedRequirement",
+    "_SecStaticCodeCreateWithPath"
+  ],
+  "unmatched": [
+    "_SecDigestTransformCreate",
+    "_SecItemImport",
+    "_SecTransformConnectTransforms",
+    "_SecTransformCreateGroupTransform",
+    "_SecTransformCreateReadTransformWithReadStream",
+    "_SecTransformExecute",
+    "_SecVerifyTransformCreate",
+    "_kSecDigestSHA1",
+    "_kSecTransformInputAttributeName",
+    "_kSecTransformOutputAttributeName"
+  ],
+  "scope": "Direct Intel symbol names only. Matching names are not ABI or launch proof."
+}

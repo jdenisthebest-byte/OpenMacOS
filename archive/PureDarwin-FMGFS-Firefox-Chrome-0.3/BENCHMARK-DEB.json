@@ -1,0 +1,86 @@
+{
+  "benchmark": "same Chromium 144.0.7559.96 runtime payload, FMGFS v1 vs locally generated zstd-compressed .deb",
+  "deb_compression": "zstd level 3 (dpkg-deb)",
+  "host_only": true,
+  "official_debian_package": false,
+  "source": "/usr/lib/chromium",
+  "repeats": 3,
+  "payload": {
+    "sha256": "3d6c04164c97f20abf15e12699f76ed3cb9c4199d0d9d4403734be8ec8b492cf",
+    "entries": 20,
+    "file_bytes": 352489189
+  },
+  "package": {
+    "fmg_bytes": 352490231,
+    "deb_zstd3_bytes": 135430454,
+    "fmg_to_deb_size_ratio": 2.603,
+    "deb_size_reduction_pct": 61.58
+  },
+  "creation_ms": {
+    "fmg_pack": 326.37,
+    "dpkg_deb_build_zstd3": 1322.29,
+    "fmg_pack_speedup_vs_deb_build": 4.05
+  },
+  "extract_ms": {
+    "fmg": [
+      202.4,
+      161.61,
+      257.43
+    ],
+    "fmg_median": 202.4,
+    "deb": [
+      855.17,
+      784.9,
+      817.55
+    ],
+    "deb_median": 817.55,
+    "fmg_unpack_speedup_vs_deb_extract": 4.04
+  },
+  "tree_sha256_verify_ms": {
+    "fmg": [
+      246.84,
+      237.16,
+      231.19
+    ],
+    "fmg_median": 237.16,
+    "deb": [
+      245.69,
+      248.53,
+      244.98
+    ],
+    "deb_median": 245.69
+  },
+  "tree_contents_match_source": true,
+  "browser_version": {
+    "source": {
+      "exit_code": 0,
+      "version": "Chromium 144.0.7559.96",
+      "stderr": ""
+    },
+    "fmg_extracted": {
+      "exit_code": 0,
+      "version": "Chromium 144.0.7559.96",
+      "stderr": ""
+    },
+    "deb_extracted": {
+      "exit_code": 0,
+      "version": "Chromium 144.0.7559.96",
+      "stderr": ""
+    }
+  },
+  "browser_page_render": {
+    "status": "blocked_by_managed_policy",
+    "policy_file": "/etc/chromium/policies/managed/000_policy_merge.json",
+    "URLBlocklist": [
+      "*"
+    ],
+    "observed_error": "net::ERR_BLOCKED_BY_ADMINISTRATOR",
+    "observed_targets": [
+      "file:// local page",
+      "http://127.0.0.1 loopback page",
+      "chrome://version"
+    ],
+    "note": "Page navigation was not bypassed; rendering needs an administrator-approved test origin."
+  },
+  "interpretation": "FMG is uncompressed; the .deb uses zstd level 3. FMG is faster to pack and extract in this test but 2.6x larger. These are host-side package measurements, not a PureDarwin/XNU filesystem benchmark."
+}

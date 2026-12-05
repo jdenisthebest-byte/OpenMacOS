@@ -1,0 +1,52 @@
+{
+  "provider": "libswiftUniformTypeIdentifiers",
+  "imports_by_consumer": {
+    "pd-candidate/Ghostty.app/Contents/MacOS/ghostty": [
+      "_$s10Foundation17URLResourceValuesV22UniformTypeIdentifiersE07contentE0AD6UTTypeVSgvg",
+      "_$s22UniformTypeIdentifiers6UTTypeV04mimeB012conformingToACSgSS_ACtcfC",
+      "_$s22UniformTypeIdentifiers6UTTypeV10executableACvgZ",
+      "_$s22UniformTypeIdentifiers6UTTypeV10exportedAs12conformingToACSS_ACSgtcfC",
+      "_$s22UniformTypeIdentifiers6UTTypeV10identifierSSvg",
+      "_$s22UniformTypeIdentifiers6UTTypeV11applicationACvgZ",
+      "_$s22UniformTypeIdentifiers6UTTypeV14unixExecutableACvgZ",
+      "_$s22UniformTypeIdentifiers6UTTypeV17filenameExtension12conformingToACSgSS_ACtcfC",
+      "_$s22UniformTypeIdentifiers6UTTypeV17preferredMIMETypeSSSgvg",
+      "_$s22UniformTypeIdentifiers6UTTypeV19_bridgeToObjectiveCSoABCyF",
+      "_$s22UniformTypeIdentifiers6UTTypeV4dataACvgZ",
+      "_$s22UniformTypeIdentifiers6UTTypeV6folderACvgZ",
+      "_$s22UniformTypeIdentifiers6UTTypeV6scriptACvgZ",
+      "_$s22UniformTypeIdentifiers6UTTypeV8conforms2toSbAC_tF",
+      "_$s22UniformTypeIdentifiers6UTTypeV9plainTextACvgZ",
+      "_$s22UniformTypeIdentifiers6UTTypeVMa",
+      "_$s22UniformTypeIdentifiers6UTTypeVMn",
+      "_$s22UniformTypeIdentifiers6UTTypeVyACSgSScfC",
+      "__swift_FORCE_LOAD_$_swiftUniformTypeIdentifiers"
+    ]
+  },
+  "unique_import_count": 19,
+  "candidate_checked": true,
+  "matched": [
+    "_$s22UniformTypeIdentifiers6UTTypeV04mimeB012conformingToACSgSS_ACtcfC",
+    "_$s22UniformTypeIdentifiers6UTTypeV10executableACvgZ",
+    "_$s22UniformTypeIdentifiers6UTTypeV10exportedAs12conformingToACSS_ACSgtcfC",
+    "_$s22UniformTypeIdentifiers6UTTypeV10identifierSSvg",
+    "_$s22UniformTypeIdentifiers6UTTypeV11applicationACvgZ",
+    "_$s22UniformTypeIdentifiers6UTTypeV14unixExecutableACvgZ",
+    "_$s22UniformTypeIdentifiers6UTTypeV17filenameExtension12conformingToACSgSS_ACtcfC",
+    "_$s22UniformTypeIdentifiers6UTTypeV17preferredMIMETypeSSSgvg",
+    "_$s22UniformTypeIdentifiers6UTTypeV19_bridgeToObjectiveCSoABCyF",
+    "_$s22UniformTypeIdentifiers6UTTypeV4dataACvgZ",
+    "_$s22UniformTypeIdentifiers6UTTypeV6folderACvgZ",
+    "_$s22UniformTypeIdentifiers6UTTypeV6scriptACvgZ",
+    "_$s22UniformTypeIdentifiers6UTTypeV8conforms2toSbAC_tF",
+    "_$s22UniformTypeIdentifiers6UTTypeV9plainTextACvgZ",
+    "_$s22UniformTypeIdentifiers6UTTypeVMa",
+    "_$s22UniformTypeIdentifiers6UTTypeVMn",
+    "_$s22UniformTypeIdentifiers6UTTypeVyACSgSScfC"
+  ],
+  "unmatched": [
+    "_$s10Foundation17URLResourceValuesV22UniformTypeIdentifiersE07contentE0AD6UTTypeVSgvg",
+    "__swift_FORCE_LOAD_$_swiftUniformTypeIdentifiers"
+  ],
+  "scope": "Direct Intel symbol names only. Matching names are not ABI or launch proof."
+}

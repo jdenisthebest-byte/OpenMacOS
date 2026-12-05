@@ -1,0 +1,11 @@
+cc  -O2 -std=c11 -Wall -Wextra -Werror -Iinclude -c src/PDAppIntents.c -o build/PDAppIntents.o
+ar rcs build/libPDAppIntents.a build/PDAppIntents.o
+cc  -O2 -std=c11 -Wall -Wextra -Werror -Iinclude tests/local_intents_probe.c build/libPDAppIntents.a   -o build/local_intents_probe
+"build/local_intents_probe"
+PD_APPINTENTS_REJECTION_OK
+PD_APPINTENTS_STATE_OK
+PD_APPINTENTS_FIXTURE_PASS
+swiftc -swift-version 6 -warnings-as-errors -module-cache-path "build/swift-module-cache" \
+  -I include tests/local_intents_interop.swift -L "build" -lPDAppIntents -o "build/swift_interop"
+"build/swift_interop"
+PD_APPINTENTS_SWIFT_INTEROP_PASS

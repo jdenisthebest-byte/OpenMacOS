@@ -1,0 +1,98 @@
+PD_SWIFT_APPINTENTS_VM_BEGIN
+ProductName:	PureDarwin
+ProductVersion:	26.5
+BuildVersion:	25F74
+=== NativeSwiftUI ===
+PD_NATIVE_SWIFTUI_VM_PASS window-visible binding-unicode swift-state appkit-button conditional-foreach programmatic-rerender
+EXIT 0
+=== FoundationDurationUUID ===
+Foundation fixture entered
+PD_DURATION_EN 1 hr, 1 min, 1 sec
+PD_DURATION_FR 1,5s
+PD_FOUNDATION_JSON {"counts":[1,2,3],"data":"QUJD","message":"cafC)"}
+PD_FOUNDATION_NOTIFICATION_PASS native NSNotification bridging
+PD_FOUNDATION_DATA_JSON_MEASUREMENT_PASS Swift storage COW Codable native data URL file round-trip duration conversion
+Start attributed graphemes
+Start CommonMark
+CommonMark links ["https://example.invalid/sub/page"]
+Start resource values
+URL path /a%20b; decoded /a b
+Start date formatting
+PD_FOUNDATION_URL_DATE_PASS file attributes; encoded URL path; localized date
+PD_FOUNDATION_ATTRIBUTED_PASS Unicode graphemes, mutable runs, copy isolation, CommonMark style/link/header
+PD_FOUNDATION_ERROR_BRIDGE_PASS NSError identity and localized error
+PD_FOUNDATION_STRING_BRIDGE_PASS UTF-8 data, embedded NUL, formatting, UTF-16 ranges
+Start NSDictionary bridge
+Start NSSet bridge
+Start NSNumber exact integer bridge
+PD_FOUNDATION_OBJECT_BRIDGE_PASS NSDictionary/NSSet Unicode round-trip, NSNumber bounds and incompatible keys
+Start native undo
+PD_FOUNDATION_UNDO_PASS native stack, Swift callback, remove actions by original target
+Start Foundation keyed Codable archive
+PD_FOUNDATION_KEYED_ARCHIVE_PASS actual bplist, nested Codable, invalid data, wrong value type, missing key
+PD_SECURE_ARCHIVE_RESULT 0
+PD_SECURE_ARCHIVE_PASS stock permission records, exact class, strict booleans, rejected wrong and nested objects
+KVO callbacks [(Optional(0), Optional(2)), (Optional(2), Optional(4))]
+PD_FOUNDATION_KVO_PASS explicit Objective-C old/new observation and idempotent invalidation
+PD_FOUNDATION_NOTIFICATION_PUBLISHER_PASS
+PD_FOUNDATION_TIMER_PUBLISHER_PASS
+PD_FOUNDATION_DURATION_UUID_PASS localized units rounding UUID round-trip
+EXIT 0
+=== SpawnFchdir ===
+positive spawn returned 9
+EXIT 8
+=== VectorIO ===
+PD_POSIX_VECTOR_PASS read/write, preserved file offset, short EOF, EBADF
+EXIT 0
+Ghostty is tested unchanged; later missing frameworks may mask unresolved imports.
+=== OriginalGhostty ===
+dyld: throwf: Symbol not found: _$s10AppIntents0A6IntentP5title10Foundation23LocalizedStringResourceVvgZTq
+  Referenced from: /opt/pd-probe/Ghostty.app/Contents/MacOS/ghostty
+  Expected in: /System/Library/Frameworks/AppIntents.framework/Versions/A/AppIntents
+
+dyld: dyld cache load error: shared cache file open() failed
+dyld: Symbol not found: _$s10AppIntents0A6IntentP5title10Foundation23LocalizedStringResourceVvgZTq
+  Referenced from: /opt/pd-probe/Ghostty.app/Contents/MacOS/ghostty
+  Expected in: /System/Library/Frameworks/AppIntents.framework/Versions/A/AppIntents
+
+/opt/pd-probe/run-probe: line 12:    90 Abort trap: 6              "$@"
+EXIT 134
+=== CloudKitLocal ===
+CK TRACE: main before autorelease pool
+CK TRACE: pool pushed
+CK TRACE: begin / make zone
+CK TRACE: first zone allocated
+CK TRACE: second zone allocated
+CK TRACE: first record id allocated
+CK TRACE: second record id allocated; test equality/hash/copy
+CK TRACE: id equality/hash/copy passed
+CK TRACE: record allocated
+CK TRACE: field get/set passed
+CK TRACE: field removed
+CK TRACE: reference passed
+CK TRACE: container allocated
+CK TRACE: container and dispatch_once passed
+CK TRACE: subscription allocated
+CK TRACE: notification allocated/copied
+CK TRACE: configuration copy passed; create semaphores
+CK TRACE: semaphores created; enqueue account callback
+CK TRACE: account enqueued; enqueue record write
+CK TRACE: record write enqueued; enqueue subscription write
+CK TRACE: subscription write enqueued; wait for callbacks
+CK TRACE: callbacks passed
+CloudKit: PASS (record/ID/reference values, notification/configuration copies, async no-account and write rejection)
+EXIT 0
+=== SQLiteDylib ===
+PD_SQLITE_DYLIB_PASS 3.51.2 persisted, reopened and rolled back a real file
+EXIT 0
+=== SwiftObservation ===
+PD_SWIFT_OBSERVATION_PASS tracked mutation, distinct keys, one-shot, nested tracking
+EXIT 0
+=== OriginalNetNewsWire ===
+dyld: dyld cache load error: shared cache file open() failed
+dyld: Library not loaded: /System/Library/Frameworks/CoreSpotlight.framework/Versions/A/CoreSpotlight
+  Referenced from: /opt/pd-probe/NetNewsWire.app/Contents/MacOS/NetNewsWire
+  Reason: image not found
+/opt/pd-probe/run-probe: line 12:   109 Abort trap: 6              "$@"
+EXIT 134
+PD_SWIFT_APPINTENTS_VM_END

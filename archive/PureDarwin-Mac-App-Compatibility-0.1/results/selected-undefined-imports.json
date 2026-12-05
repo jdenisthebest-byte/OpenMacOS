@@ -1,0 +1,86 @@
+{
+  "Ghostty": {
+    "MacOS/ghostty": {
+      "AppIntents": {
+        "count": 191,
+        "examples": [
+          "_$s10AppIntents09_SupportsA12DependenciesMp",
+          "_$s10AppIntents0A4EnumMp",
+          "_$s10AppIntents0A4EnumP8RawValueSY_s25LosslessStringConvertibleTn",
+          "_$s10AppIntents0A4EnumPAA0A5ValueTb",
+          "_$s10AppIntents0A4EnumPAA26StaticDisplayRepresentableTb"
+        ]
+      },
+      "Combine": {
+        "count": 92,
+        "examples": [
+          "_$s25ObjectWillChangePublisher7Combine010ObservableA0PTl",
+          "_$s7Combine10PublishersO0A6LatestVMn",
+          "_$s7Combine10PublishersO0A6LatestVy_xq_GAA9PublisherAAMc",
+          "_$s7Combine10PublishersO10CompactMapVMn",
+          "_$s7Combine10PublishersO10CompactMapVy_xq_GAA9PublisherAAMc"
+        ]
+      },
+      "CoreTransferable": {
+        "count": 10,
+        "examples": [
+          "_$s14Representation16CoreTransferable0C0PTl",
+          "_$s16CoreTransferable0B0Mp",
+          "_$s16CoreTransferable0B0P14RepresentationAC_AA08TransferC0Tn",
+          "_$s16CoreTransferable0B0P22transferRepresentation0D0QzvgZTq",
+          "_$s16CoreTransferable18DataRepresentationV11contentType9exporting9importingACyxG07UniformF11Identifiers6UTTypeV_10Foundation0C0VxYaYbKcxAMYaYbKctcfC"
+        ]
+      },
+      "SwiftUI": {
+        "count": 716,
+        "examples": [
+          "_$s10Foundation15AttributeScopesO7SwiftUIE0D12UIAttributesV015ForegroundColorB0OAA19AttributedStringKeyADMc",
+          "_$s10Foundation15AttributeScopesO7SwiftUIE0D12UIAttributesV015ForegroundColorB0ON",
+          "_$s10Foundation15AttributeScopesO7SwiftUIE0D12UIAttributesV04FontB0OAA19AttributedStringKeyADMc",
+          "_$s10Foundation15AttributeScopesO7SwiftUIE0D12UIAttributesV04FontB0ON",
+          "_$s10NSViewType7SwiftUI0A13RepresentablePTl"
+        ]
+      }
+    }
+  },
+  "NetNewsWire": {
+    "MacOS/NetNewsWire": {
+      "CloudKit": {
+        "count": 1,
+        "examples": [
+          "_CKErrorDomain"
+        ]
+      },
+      "CoreSpotlight": {
+        "count": 3,
+        "examples": [
+          "_OBJC_CLASS_$_CSSearchableIndex",
+          "_OBJC_CLASS_$_CSSearchableItem",
+          "_OBJC_CLASS_$_CSSearchableItemAttributeSet"
+        ]
+      },
+      "SwiftUI": {
+        "count": 163,
+        "examples": [
+          "_$s4Body7SwiftUI4ViewPTl",
+          "_$s7SwiftUI10EdgeInsetsV4_allAC12CoreGraphics7CGFloatV_tcfC",
+          "_$s7SwiftUI10GridLayoutVMn",
+          "_$s7SwiftUI12_FrameLayoutV5width6height9alignmentAC12CoreGraphics7CGFloatVSg_AjA9AlignmentVtcfC",
+          "_$s7SwiftUI12_FrameLayoutVAA12ViewModifierAAWP"
+        ]
+      }
+    },
+    "Frameworks/Account.framework/Versions/A/Account": {
+      "CloudKit": {
+        "count": 22,
+        "examples": [
+          "_CKAccountChangedNotification",
+          "_CKCurrentUserDefaultName",
+          "_CKErrorDomain",
+          "_CKErrorRetryAfterKey",
+          "_CKPartialErrorsByItemIDKey"
+        ]
+      }
+    }
+  }
+}

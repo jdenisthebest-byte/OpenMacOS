@@ -1,0 +1,18 @@
+PureDarwin 26.5 (25F74), x86-64 OVMF/QEMU, offline.
+The staging changes from prior checkpoints were not installed
+on the physical machine. The VM's Ghostty executable matched the prior original
+publisher extraction; no changes to Ghostty or its Sparkle binary were made.
+
+All ten missing Sparkle Security import names have actual linked implementations
+or constants; seven existing names are delegated to stock Security. The staged
+overlay accepted the valid legacy DSA/SHA-1 fixture. It rejected a modified
+payload, a wrong key, malformed DER, an unrecognized digest, and repeat
+execution of a verification group. The fixture also called an original Security
+function successfully. This does not establish the behavior of all of Sparkle
+or a signed app update. No update request or code-signature bypass occurred.
+
+The original Ghostty now gets past the Sparkle Security loader error.
+The next fatal error reported by dyld is _OBJC_CLASS_$_WKContentRuleListStore,
+from bundled Sparkle, expected in WebKit.framework. Ghostty exited 134 without
+opening a terminal window. The one unresolved Sparkle WebKit name is listed in
+the staged export audit. No WebKit changes were made.

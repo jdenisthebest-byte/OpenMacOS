@@ -1,0 +1,17 @@
+{
+  "test": "real Linux Chromium packaged and extracted through FMG; not XNU or Google Chrome",
+  "image_bytes": 352490231,
+  "pack_ms": 774.96,
+  "unpack_ms": 218.09,
+  "tree_audit_passed": true,
+  "version_exit_code": 0,
+  "version": "Chromium 144.0.7559.96",
+  "version_stderr": "",
+  "sandboxed_headless": {
+    "exit_code": -9,
+    "timed_out": true,
+    "local_html_rendered": false,
+    "stderr_tail": "Owner: object_path= /org/freedesktop/DBus: unknown error type: \n[1651:1651:1204/143856.033816:ERROR:ui/gl/angle_platform_impl.cc:42] DisplayVkXcb.cpp:62 (initialize): xcb_connect() failed, error 1\nERR: DisplayVkXcb.cpp:62 (initialize): xcb_connect() failed, error 1\n[1651:1651:1204/143856.033907:ERROR:ui/gl/angle_platform_impl.cc:42] Display.cpp:1097 (initialize): ANGLE Display::initialize error 0: Not initialized.\nERR: Display.cpp:1097 (initialize): ANGLE Display::initialize error 0: Not initialized.\n[1651:1651:1204/143856.033963:ERROR:ui/gl/egl_util.cc:92] EGL Driver message (Critical) eglInitialize: Not initialized.\n[1651:1651:1204/143856.033996:ERROR:ui/gl/gl_display.cc:639] eglInitialize SwANGLE failed with error EGL_NOT_INITIALIZED\n[1651:1651:1204/143856.034026:ERROR:ui/gl/gl_display.cc:674] Initialization of all EGL display types failed.\n[1651:1651:1204/143856.034055:ERROR:ui/ozone/common/gl_ozone_egl.cc:26] GLDisplayEGL::Initialize failed.\n[1651:1651:1204/143856.035555:ERROR:ui/gl/angle_platform_impl.cc:42] DisplayVkXcb.cpp:62 (initialize): xcb_connect() failed, error 1\nERR: DisplayVkXcb.cpp:62 (initialize): xcb_connect() failed, error 1\n[1651:1651:1204/143856.035663:ERROR:ui/gl/angle_platform_impl.cc:42] Display.cpp:1097 (initialize): ANGLE Display::initialize error 0: Not initialized.\nERR: Display.cpp:1097 (initialize): ANGLE Display::initialize error 0: Not initialized.\n[1651:1651:1204/143856.035718:ERROR:ui/gl/egl_util.cc:92] EGL Driver message (Critical) eglInitialize: Not initialized.\n[1651:1651:1204/143856.035823:ERROR:ui/gl/gl_display.cc:639] eglInitialize SwANGLE failed with error EGL_NOT_INITIALIZED\n[1651:1651:1204/143856.035861:ERROR:ui/gl/gl_display.cc:674] Initialization of all EGL display types failed.\n[1651:1651:1204/143856.035888:ERROR:ui/ozone/common/gl_ozone_egl.cc:26] GLDisplayEGL::Initialize failed.\n[1651:1651:1204/143856.037781:ERROR:components/viz/service/main/viz_main_impl.cc:189] Exiting GPU process due to errors during initialization\n"
+  },
+  "reassessment": "This older smoke test navigated to a file:// URL. Follow-up CDP tests established that managed Chromium policy URLBlocklist [\"*\"] blocks all navigation; the URL policy is the page failure cause. EGL messages were incidental diagnostics and do not establish the cause."
+}

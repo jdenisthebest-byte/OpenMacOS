@@ -1,0 +1,51 @@
+OPENMAC_PROBE_START
+OPENMAC_SYSTEM Darwin 25.5.0 x86_64
+OPENMAC_VOLUME_MOUNTED
+OPENMAC_TEST bzip2 version
+OPENMAC_RESULT bzip2 version 0
+OPENMAC_TEST bzip2 roundtrip
+OPENMAC_RESULT bzip2 roundtrip 0
+OPENMAC_TEST gzip version
+OPENMAC_RESULT gzip version 1
+OPENMAC_TEST gzip roundtrip
+OPENMAC_RESULT gzip roundtrip 0
+OPENMAC_TEST curl version
+OPENMAC_RESULT curl version 0
+OPENMAC_TEST curl local-file
+OPENMAC_RESULT curl local-file 0
+OPENMAC_ABSENT hdiutil
+OPENMAC_ABSENT sudo
+OPENMAC_TEST tar version
+OPENMAC_RESULT tar version 1
+OPENMAC_TEST tar roundtrip
+OPENMAC_RESULT tar roundtrip 0
+OPENMAC_TEST network-cmds loopback
+OPENMAC_RESULT network-cmds loopback 0
+OPENMAC_TEST ifconfig loopback-interface
+OPENMAC_RESULT ifconfig loopback-interface 0
+OPENMAC_TEST ping loopback-icmp
+OPENMAC_RESULT ping loopback-icmp 0
+OPENMAC_TEST netstat routing-table
+OPENMAC_RESULT netstat routing-table 0
+OPENMAC_TEST route route-lookup
+OPENMAC_RESULT route route-lookup 0
+OPENMAC_TEST arp neighbor-table
+OPENMAC_RESULT arp neighbor-table 0
+OPENMAC_ABSENT bun
+OPENMAC_TEST deno version
+OPENMAC_RESULT deno version 0
+OPENMAC_TEST deno javascript
+OPENMAC_RESULT deno javascript 0
+OPENMAC_ABSENT fd
+OPENMAC_ABSENT gh
+OPENMAC_ABSENT go
+OPENMAC_ABSENT jq
+OPENMAC_ABSENT node
+OPENMAC_ABSENT ripgrep
+OPENMAC_ABSENT codex
+OPENMAC_ABSENT claude-code
+OPENMAC_ABSENT opencode
+OPENMAC_ABSENT homebrew
+OPENMAC_ABSENT tailscale
+OPENMAC_PROBE_COMPLETE
+qemu-system-x86_64: terminating on signal 15 from pid 231 (bash)

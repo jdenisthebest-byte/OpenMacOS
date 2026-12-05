@@ -1,0 +1,2093 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x2,0x0)
+BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x2,0x0)
+SERIAL TEST COM1 (xnu-loader)
+boot-args.txt: using "-v debug=0x218 -nogzalloc_mode keepsyms=1 serial=3 gopconsole=1 gen9_debug=1 ahci_debug=1 csr-active-config=0x23 dtrace_kernel_symbol_mode=1 pdnouveau=1"
+boot-args.txt: using "-v debug=0x218 -nogzalloc_mode keepsyms=1 serial=3 gopconsole=1 gen9_debug=1 ahci_debug=1 csr-active-config=0x23 dtrace_kernel_symbol_mode=1 pdnouveau=1"
+XNU EFI loader start
+XNU EFI loader start
+loader image base=0x7E2B1000 size=0x3D000
+loader image base=0x7E2B1000 size=0x3D000
+kernel size: 36098048 bytes
+kernel size: 36098048 bytes
+Mach-O 64-bit
+Mach-O 64-bit
+  ncmds: 84
+  ncmds: 84
+  sizeofcmds: 8848
+  sizeofcmds: 8848
+  flags: 0x80200001
+  flags: 0x80200001
+segment           __TEXT vm=0xFFFFFF8000200000 vmsz=0xA00000 fileoff=0x0 filesz=0xA00000
+segment           __TEXT vm=0xFFFFFF8000200000 vmsz=0xA00000 fileoff=0x0 filesz=0xA00000
+segment           __DATA vm=0xFFFFFF8000C00000 vmsz=0x2C9000 fileoff=0xA00000 filesz=0x2C9000
+segment           __DATA vm=0xFFFFFF8000C00000 vmsz=0x2C9000 fileoff=0xA00000 filesz=0x2C9000
+segment     __DATA_CONST vm=0xFFFFFF8000EC9000 vmsz=0x111000 fileoff=0xCC9000 filesz=0xD4000
+segment     __DATA_CONST vm=0xFFFFFF8000EC9000 vmsz=0x111000 fileoff=0xCC9000 filesz=0xD4000
+segment        __KLDDATA vm=0xFFFFFF8000F9D000 vmsz=0x39000 fileoff=0xD9D000 filesz=0x39000
+segment        __KLDDATA vm=0xFFFFFF8000F9D000 vmsz=0x39000 fileoff=0xD9D000 filesz=0x39000
+segment            __HIB vm=0xFFFFFF8000100000 vmsz=0xB3000 fileoff=0xDD6000 filesz=0xB3000
+segment            __HIB vm=0xFFFFFF8000100000 vmsz=0xB3000 fileoff=0xDD6000 filesz=0xB3000
+segment        __VECTORS vm=0xFFFFFF8000FD6000 vmsz=0x1000 fileoff=0xE89000 filesz=0x1000
+segment        __VECTORS vm=0xFFFFFF8000FD6000 vmsz=0x1000 fileoff=0xE89000 filesz=0x1000
+segment            __KLD vm=0xFFFFFF8000FD7000 vmsz=0x2000 fileoff=0xE8A000 filesz=0x2000
+segment            __KLD vm=0xFFFFFF8000FD7000 vmsz=0x2000 fileoff=0xE8A000 filesz=0x2000
+segment __LASTDATA_CONST vm=0xFFFFFF8000FD9000 vmsz=0x1000 fileoff=0xE8C000 filesz=0x1000
+segment __LASTDATA_CONST vm=0xFFFFFF8000FD9000 vmsz=0x1000 fileoff=0xE8C000 filesz=0x1000
+segment           __LAST vm=0xFFFFFF8000FDA000 vmsz=0x0 fileoff=0xE8D000 filesz=0x0
+segment           __LAST vm=0xFFFFFF8000FDA000 vmsz=0x0 fileoff=0xE8D000 filesz=0x0
+segment   __PRELINK_TEXT vm=0xFFFFFF8001200000 vmsz=0x1192000 fileoff=0x10AF000 filesz=0x1192000
+segment   __PRELINK_TEXT vm=0xFFFFFF8001200000 vmsz=0x1192000 fileoff=0x10AF000 filesz=0x1192000
+segment   __PRELINK_INFO vm=0xFFFFFF8002394000 vmsz=0x2C000 fileoff=0x2241000 filesz=0x2B94B
+segment   __PRELINK_INFO vm=0xFFFFFF8002394000 vmsz=0x2C000 fileoff=0x2241000 filesz=0x2B94B
+segment       __LINKEDIT vm=0xFFFFFF80023C0000 vmsz=0x13DF94B fileoff=0xE8D000 filesz=0x13DF94B
+segment       __LINKEDIT vm=0xFFFFFF80023C0000 vmsz=0x13DF94B fileoff=0xE8D000 filesz=0x13DF94B
+segment   __PRELINK_DATA vm=0xFFFFFF8002393000 vmsz=0x1000 fileoff=0x0 filesz=0x0
+segment   __PRELINK_DATA vm=0xFFFFFF8002393000 vmsz=0x1000 fileoff=0x0 filesz=0x0
+KASLR: disabled, kslide=0
+KASLR: disabled, kslide=0
+phys_base=0x100000 kslide=0x0 span=0x369F94B
+phys_base=0x100000 kslide=0x0 span=0x369F94B
+boot-info guard: reserved 0x4000000 - 0x4020000
+boot-info guard: reserved 0x4000000 - 0x4020000
+kernel staging: 0x7889C000 - 0x7BF3C000 (13984 pages)
+kernel staging: 0x7889C000 - 0x7BF3C000 (13984 pages)
+loaded            __TEXT vm=0xFFFFFF8000200000 phys=0x7899C000 pages=2560
+loaded            __TEXT vm=0xFFFFFF8000200000 phys=0x7899C000 pages=2560
+loaded            __DATA vm=0xFFFFFF8000C00000 phys=0x7939C000 pages=713
+loaded            __DATA vm=0xFFFFFF8000C00000 phys=0x7939C000 pages=713
+loaded      __DATA_CONST vm=0xFFFFFF8000EC9000 phys=0x79665000 pages=273
+loaded      __DATA_CONST vm=0xFFFFFF8000EC9000 phys=0x79665000 pages=273
+loaded         __KLDDATA vm=0xFFFFFF8000F9D000 phys=0x79739000 pages=57
+loaded         __KLDDATA vm=0xFFFFFF8000F9D000 phys=0x79739000 pages=57
+loaded             __HIB vm=0xFFFFFF8000100000 phys=0x7889C000 pages=179
+loaded             __HIB vm=0xFFFFFF8000100000 phys=0x7889C000 pages=179
+loaded         __VECTORS vm=0xFFFFFF8000FD6000 phys=0x79772000 pages=1
+loaded         __VECTORS vm=0xFFFFFF8000FD6000 phys=0x79772000 pages=1
+loaded             __KLD vm=0xFFFFFF8000FD7000 phys=0x79773000 pages=2
+loaded             __KLD vm=0xFFFFFF8000FD7000 phys=0x79773000 pages=2
+loaded  __LASTDATA_CONST vm=0xFFFFFF8000FD9000 phys=0x79775000 pages=1
+loaded  __LASTDATA_CONST vm=0xFFFFFF8000FD9000 phys=0x79775000 pages=1
+loaded    __PRELINK_TEXT vm=0xFFFFFF8001200000 phys=0x7999C000 pages=4498
+loaded    __PRELINK_TEXT vm=0xFFFFFF8001200000 phys=0x7999C000 pages=4498
+loaded    __PRELINK_INFO vm=0xFFFFFF8002394000 phys=0x7AB30000 pages=44
+loaded    __PRELINK_INFO vm=0xFFFFFF8002394000 phys=0x7AB30000 pages=44
+loaded        __LINKEDIT vm=0xFFFFFF80023C0000 phys=0x7AB5C000 pages=5088
+loaded        __LINKEDIT vm=0xFFFFFF80023C0000 phys=0x7AB5C000 pages=5088
+loaded    __PRELINK_DATA vm=0xFFFFFF8002393000 phys=0x7AB2F000 pages=1
+loaded    __PRELINK_DATA vm=0xFFFFFF8002393000 phys=0x7AB2F000 pages=1
+loaded image phys_base=0x7889C000 vm_low=0xFFFFFF8000100000 span=0x369F94B segments=12
+loaded image phys_base=0x7889C000 vm_low=0xFFFFFF8000100000 span=0x369F94B segments=12
+entry vm=0xFFFFFF8000101000 -> host=0x7889D000
+entry vm=0xFFFFFF8000101000 -> host=0x7889D000
+no ramdisk.img found (Not Found); continuing without RAMDisk
+no ramdisk.img found (Not Found); continuing without RAMDisk
+boot-info guard: released for boot_build_args
+boot-info guard: released for boot_build_args
+EFI config table: 10 entries copied to 0x4001400
+EFI config table: 10 entries copied to 0x4001400
+EFI_SYSTEM_TABLE CRC32 recomputed: 0x63EC2B34
+EFI_SYSTEM_TABLE CRC32 recomputed: 0x63EC2B34
+EFI tables copied to 0x4001000 (st) / 0x4001200 (rt)
+EFI tables copied to 0x4001000 (st) / 0x4001200 (rt)
+DT: found ext4 boot UUID E25C9860-FD9C-4EC9-98EC-CBCDEB2C4ABC at GPT LBA 133120
+DT: found ext4 boot UUID E25C9860-FD9C-4EC9-98EC-CBCDEB2C4ABC at GPT LBA 133120
+DT: ext4 root found on boot disk
+DT: ext4 root found on boot disk
+TSC: initial=0x170B2C396 estimated frequency=2601300000 Hz
+TSC: initial=0x170B2C396 estimated frequency=2601300000 Hz
+DT: config-table loop (10 entries)
+DT: config-table loop (10 entries)
+DT: config-table done
+DT: config-table done
+DT: flattening into 32768-byte buffer
+DT: flattening into 32768-byte buffer
+DT: built 13212 bytes
+DT: built 13212 bytes
+MCFG: PCI base=0xE0000000 bus=0-255
+MCFG: PCI base=0xE0000000 bus=0-255
+[EBS] attempt 0 (irqs enabled)
+[EBS] ExitBootServices returned SUCCESS
+[EBS] SVAM va_base    0x3200000
+[EBS] SVAM va_cursor  0x3945000
+[EBS] SVAM new_kend   0x4200000
+[EBS] SVAM ksize      0x4100000
+[EBS] calling SetVirtualAddressMap
+[EBS] SetVirtualAddressMap returned  0x0
+[EBS] exit_boot_services returned
+[EBS] mmap src    0x7E327000
+[EBS] mmap dst    0x4010000
+[EBS] mmap bytes  0x1A10
+[EBS] mmap dsz    0x30
+[EBS] mmap in     0x8B
+[EBS] mmap out    0x19
+[EBS] boot_args   0x4000000
+[EBS] entry       0x101000
+[EBS] stack_top   0x7E320FF0
+[EBS] firmware sp 0x7FE595E8
+[EBS] copy src    0x7889C000
+[EBS] copy dst    0x100000
+[EBS] copy end    0x379F94B
+[EBS] loader sp   0x7E320FC8
+[EBS] copy verified
+[EBS] jumping to kernel
+kprintf initialized
+Serial mode specified: 00000003
+version_variant = 0
+version         = Darwin Kernel Version 25.5.0: Tue Dec  1 15:55:09 UTC 2026; nixbld:xnu-12377.121.6~1/RELEASE_X86_64
+KASLR slide: 0x0000000000000000 static and ignored
+Hiding local relocations
+WARNING: ignoring first page in [0x0:0x9f]
+mem_actual: 0xfff1c000
+ legacy sane_size: 0x100000000
+Physical memory 4095 MB
+avail_remaining = 0xfbe99
+PMAP: Supervisor Mode Execute Protection enabled
+PMAP: Supervisor Mode Access Protection enabled
+Kernel virtual space from 0xffffff8000000000 to 0xffffffffffffefff.
+Available physical space from 0x4406000 to 0x17ffff000
+[processor_init] processor 0 belongs to processor set 0 of type 0
+Darwin Kernel Version 25.5.0: Tue Dec  1 15:55:09 UTC 2026; nixbld:xnu-12377.121.6~1/RELEASE_X86_64
+pmap_startup() delaying init/free of page nums > 0x200000
+pmap_startup() init/release time: 258578 microsec
+pmap_startup() delayed init/release of 0 pages
+vm_page_bootstrap: 1006511 free pages, 33645 wired pages, (up to 0 of which are delayed free)
+VM bootstrap: 73 maps, 128 entries and 16 nodes available
+Maximum number of VM swap files: 100
+kext submap [0x<ptr> - 0x<ptr>], kernel text [0x<ptr> - 0x<ptr>]
+vm: "vm_compressor_mode" is 4
+VM bootstrap done: 69 maps, 105 entries and 10 nodes left
+IOKit IOMD setownership ENABLED
+ATM subsystem is initialized
+standard timeslicing quantum is 10000 us
+standard background quantum is 2500 us
+Scheduler: Default of dualq
+Setting scheduler priority decay band limit 18
+Firehose disabled: Logging disabled by ATM
+Long logs support disabled: Logging disabled by ATM
+OSLog stream disabled: Logging disabled by ATM
+Log queues disabled: Logging disabled by ATM
+[trap_telemetry] trap_telemetry_init
+mig_table_max_displ = 90 mach_kobj_count = 384
+BANK subsystem is initialized
+IPC_PTHREAD_PRIORITY subsystem is initialized
+Reallocated master cpu data: 0xffffff8000c1a3c0, interrupt stack: 0xffffff96078dd000, fault stack: 0xffffff8000168800
+CPU identification: AMD EPYC-Rome Processor
+CPU features: FPU DE PSE TSC MSR PAE MCE CX8 APIC SEP MTRR PGE MCA CMOV PAT PSE36 CLFSH MMX FXSR SSE SSE2 HTT SSE3 PCLMULQDQ MON SSSE3 FMA CX16 SSE4.1 SSE4.2 MOVBE POPCNT AES VMM XSAVE AVX1.0 RDRAND F16C RDWRFSGS BMI1 AVX2 SMEP BMI2 RDSEED ADX SMAP CLFSOPT CLWB SHA UMIP RDPID
+  HTT: 4 cores per package; 4 logical cpus per package
+CPU extended features: SYSCALL XD 1GBPAGE EM64T LAHF LZCNT PREFETCHW RDTSCP TSCI
+Initializing EFI runtime services
+MSR_IA32_APIC_BASE 0xfee00000 enabled legacy mode BSP
+ID: 0x0 LDR: 0x0
+Boot cpu local APIC id 0x0
+TSC sync margin disabled
+fpu_state: AVX, state_size: 832
+VAR -- BASE -------------- MASK -------------- SIZE
+ 00    0x0000000080000000  0x000000ff80000800  0x80000000
+ 01    0x000000c000000000  0x000000e000000800  0x1000000000
+ 02    0x0000000000000000  0x0000000000000000  0x1000000000
+ 03    0x0000000000000000  0x0000000000000000  0x1000000000
+ 04    0x0000000000000000  0x0000000000000000  0x1000000000
+ 05    0x0000000000000000  0x0000000000000000  0x1000000000
+ 06    0x0000000000000000  0x0000000000000000  0x1000000000
+ 07    0x0000000000000000  0x0000000000000000  0x1000000000
+
+FIX64K_00000: 0x0606060606060606
+FIX16K_80000: 0x0606060606060606
+FIX16K_A0000: 0x0000000000000000
+ FIX4K_C0000: 0x0000000000000000
+ FIX4K_C8000: 0x0000000000000000
+ FIX4K_D0000: 0x0000000000000000
+ FIX4K_D8000: 0x0000000000000000
+ FIX4K_E0000: 0x0000000000000000
+ FIX4K_E8000: 0x0000000000000000
+ FIX4K_F0000: 0x0000000000000000
+ FIX4K_F8000: 0x0000000000000000
+
+MTRRcap = 0x508 MTRRdefType = 0xc06
+CPU0 PAT: was 0x0007040600070406
+CPU0 PAT: was 0x0007040600070406
+CPU0 PAT: is  0x0001040600070406
+CPU0: mtrr_update_action
+Kernel text is 2MB aligned and will be mapped with 2M pages
+Kernel text 0xffffff8000200000-0xffffff8000c00000 to be write-protected
+Marking (0xffffff8000ec9000, 0xffffff8000fda000) as rwx
+Marking (0xffffff8000f9d000, 0xffffff8000fd6000) as rwx
+Marking (0xffffff8000fd6000, 0xffffff8000fd7000) as rwx
+Marking (0xffffff8000fd7000, 0xffffff8000fd9000) as rwx
+Marking (0xffffff8000fd9000, 0xffffff8000fda000) as rwx
+Marking (0xffffff8000fda000, 0xffffff8000fda000) as rwx
+Marking (0xffffff8001200000, 0xffffff8002392000) as rwx
+Marking (0xffffff8002394000, 0xffffff80023c0000) as rwx
+Marking (0xffffff80023c0000, 0xffffff80037a0000) as rwx
+Marking (0xffffff8002393000, 0xffffff8002394000) as rwx
+[RTCLOCK] frequency 2600000000 (2600000000)
+maxDec: 21474836470
+suspend_cluster_powerdown_locked>calling sched_update_powered_cores to suspend powerdown
+kdp_core zlib memory 0x7000
+Registered coredump handler for kernel
+[    0.005921]: Longterm timer threshold: 1000 ms
+[    0.011634]: mem_actual: 0xfff1c000
+ legacy sane_size: 0x100000000
+[    0.014463]: PMAP: Supervisor Mode Execute Protection enabled
+[    0.017144]: PMAP: Supervisor Mode Access Protection enabled
+[    0.021782]: Darwin Kernel Version 25.5.0: Tue Dec  1 15:55:09 UTC 2026; nixbld:xnu-12377.121.6~1/RELEASE_X86_64
+[    0.042183]: pmap_startup() delaying init/free of page nums > 0x200000
+[    0.300501]: pmap_startup() init/release time: 258578 microsec
+[    0.301316]: pmap_startup() delayed init/release of 0 pages
+[    0.301944]: vm_page_bootstrap: 1006511 free pages, 33645 wired pages, (up to 0 of which are delayed free)
+[    0.307587]: VM bootstrap: 73 maps, 128 entries and 16 nodes available
+[    0.311615]: Maximum number of VM swap files: 100
+[    0.316500]: kext submap [0x<ptr> - 0x<ptr>], kernel text [0x<ptr> - 0x<ptr>]
+[    0.462115]: vm: "vm_compressor_mode" is 4
+[    0.468332]: VM bootstrap done: 69 maps, 105 entries and 10 nodes left
+[    0.492220]: standard timeslicing quantum is 10000 us
+[    0.492447]: standard background quantum is 2500 us
+[    0.494079]: Firehose disabled: Logging disabled by ATM
+[    0.494391]: Long logs support disabled: Logging disabled by ATM
+[    0.494637]: OSLog stream disabled: Logging disabled by ATM
+[    0.495054]: Log queues disabled: Logging disabled by ATM
+[    0.495407]: [trap_telemetry] trap_telemetry_init
+[    0.497149]: mig_table_max_displ = 90 mach_kobj_count = 384
+[    0.633836]: kdp_core zlib memory 0x7000
+Kernel boot args: '-v debug=0x218 -nogzalloc_mode keepsyms=1 serial=3 gopconsole=1 gen9_debug=1 ahci_debug=1 csr-active-config=0x23 dtrace_kernel_symbol_mode=1 pdnouveau=1'
+PD-IOK 10 IOLibInit
+PD-IOK 11 OSlibkernInit
+PD-IOK 20 IOCPUInitialize
+PD-IOK 21 IOPlatformActionsInitialize
+PD-IOK 22 IORegistryEntry::initialize
+PD-IOK 23 IOService::initialize
+PD-IOK 24 IOCatalogue::initialize
+PD-IOK 25 IOStatistics::initialize
+PD-IOK 26 OSKext::initialize
+PD-IOK 27 IOUserClient::initialize
+PD-IOK 28 IOMemoryDescriptor::initialize
+PD-IOK 29 IORootParent::initialize
+PD-IOK 30 IOReporter::initialize
+PD-IOK 31 IOPMinformeeList lock
+PD-IOK 12 IOMachPortInitialize
+PD-IOK 13 interruptAccountingInit
+PD-IOK 14 new IOPlatformExpertDevice
+PD-IOK 15 gRootNub->init
+PD-IOK 16 attach
+PD-IOK 17 record_startup_extensions
+corecrypto: neo-corecrypto (pd interim) loading
+CCPOST: BEGINNING PREFLIGHT TESTS.
+CCPOST: ccpost_aes_ecb_validate BEGIN
+CCPOST [ccpost_aes_ecb_validate_encrypt]: AES-128 encrypt
+CCPOST [ccpost_aes_ecb_validate_encrypt]: AES-192 encrypt validation
+CCPOST [ccpost_aes_ecb_validate_encrypt]: AES-256 encrypt validation
+CCPOST [ccpost_aes_ecb_validate_decrypt]: AES-128 decrypt validation
+CCPOST [ccpost_aes_ecb_validate_decrypt]: AES-192 decrypt validation
+CCPOST [ccpost_aes_ecb_validate_decrypt]: AES-256 decrypt validation
+CCPOST: ccpost_aes_ecb_validate PASS (in 7 ms)
+CCPOST: ccpost_aes_cbc_validate BEGIN
+CCPOST [ccpost_aes_cbc_validate_encrypt]: AES-128 encrypt validation
+CCPOST [ccpost_aes_cbc_validate_encrypt]: AES-192 encrypt validation
+CCPOST [ccpost_aes_cbc_validate_encrypt]: AES-256 encrypt validation
+CCPOST [ccpost_aes_cbc_validate_decrypt]: AES-128 decrypt validation
+CCPOST [ccpost_aes_cbc_validate_decrypt]: AES-192 decrypt validation
+CCPOST [ccpost_aes_cbc_validate_decrypt]: AES-256 decrypt validation
+CCPOST: ccpost_aes_cbc_validate PASS (in 20 ms)
+CCPOST: ccpost_aes_ctr_validate BEGIN
+CCPOST [ccpost_aes_ctr_validate_encrypt]: AES-128 encrypt validation
+CCPOST [ccpost_aes_ctr_validate_encrypt]: AES-192 encrypt validation
+CCPOST [ccpost_aes_ctr_validate_encrypt]: AES-256 encrypt validation
+CCPOST [ccpost_aes_ctr_validate_decrypt]: AES-128 decrypt validation
+CCPOST [ccpost_aes_ctr_validate_decrypt]: AES-192 decrypt validation
+CCPOST [ccpost_aes_ctr_validate_decrypt]: AES-256 decrypt validation
+CCPOST: ccpost_aes_ctr_validate PASS (in 6 ms)
+CCPOST: ccpost_ctr_drbg_validate BEGIN
+CCPOST [ccpost_ctr_drbg_validate_no_df_no_pr]: state size 1288
+CCPOST [ccpost_ctr_drbg_validate_no_df_no_pr]: ccdrbg_init
+CCPOST [ccpost_ctr_drbg_validate_no_df_no_pr]: ccdrbg_generate 1
+CCPOST [ccpost_ctr_drbg_validate_no_df_no_pr]: ccdrbg_generate 2
+CCPOST [ccpost_ctr_drbg_validate_no_df_no_pr]: ccdrbg_done
+CCPOST [ccpost_ctr_drbg_validate_no_df_no_pr]: passed lmao.
+CCPOST [ccpost_ctr_drbg_validate_no_df_pr]: state size 1288
+CCPOST [ccpost_ctr_drbg_validate_no_df_pr]: ccdrbg_init
+CCPOST [ccpost_ctr_drbg_validate_no_df_pr]: ccdrbg_reseed 1
+CCPOST [ccpost_ctr_drbg_validate_no_df_pr]: ccdrbg_generate 1
+CCPOST [ccpost_ctr_drbg_validate_no_df_pr]: ccdrbg_reseed 2
+CCPOST [ccpost_ctr_drbg_validate_no_df_pr]: ccdrbg_generate 2
+CCPOST [ccpost_ctr_drbg_validate_no_df_pr]: ccdrbg_done
+CCPOST [ccpost_ctr_drbg_validate_no_df_pr]: passed lmao.
+CCPOST [ccpost_ctr_drbg_validate_df_pr]: state size 1288
+CCPOST [ccpost_ctr_drbg_validate_df_pr]: ccdrbg_init
+CCPOST [ccpost_ctr_drbg_validate_df_pr]: ccdrbg_reseed 1
+CCPOST [ccpost_ctr_drbg_validate_df_pr]: ccdrbg_generate 1
+CCPOST [ccpost_ctr_drbg_validate_df_pr]: ccdrbg_reseed 2
+CCPOST [ccpost_ctr_drbg_validate_df_pr]: ccdrbg_generate 2
+CCPOST [ccpost_ctr_drbg_validate_df_pr]: ccdrbg_done
+CCPOST: ccpost_ctr_drbg_validate PASS (in 16 ms)
+CCPOST: ccpost_rsa_verify_validate BEGIN
+CCPOST [ccpost_rsa_verify_validate]: RSA-2048 make_pub
+CCPOST [ccpost_rsa_verify_validate]: RSA-2048 SHA-256 PKCS#1 v1.5 verify
+CCPOST: ccpost_rsa_verify_validate PASS (in 16 ms)
+CCPOST: ALL TESTS PASS
+corecrypto: self tests passed
+corecrypto: kernel prng registered
+calling mpo_policy_init for AMFI
+Security policy loaded: PureDarwin Apple Mobile File Integrity (AMFI)
+calling mpo_policy_init for Quarantine
+Security policy loaded: PureDarwin Quarantine (nothing quarantined) (Quarantine)
+amfi: permissive stub registered
+ulock_initialize>thread_max=10240, ull_hash_buckets=4096
+vm: creating swapout thread
+vm: creating swapfile creation thread
+vm: creating swapfile GC thread
+00001100 [IOG]::IOGraphicsFamilyModuleStart iogdebg=0xffffffffffffffef builtin=0x1ff
+IOG flags 0x3 (0x51)
+00001102 [IOG]::IOGraphicsFamilyModuleStart notify timeout 90s
+IOMediaBSDClient: devsw major=1
+IOServicePH::kIOMessageSystemCapabilityChange: will 0xf->0xf
+IOServicePH::systemPowerChange to 0x30
+IOServicePH::kIOMessageSystemCapabilityChange: did 0xf->0xf
+00001187 [W]::setPowerState (4), pwr 1 open 0
+>>>   registered nub 'bios'
+>>>   registered nub 'io-apic'
+AppleAPIC::start()
+AppleAPIC: got destAPICID=0, reading phys addr
+AppleAPIC: apicMemory created, preparing+mapping phys=0xfec00000
+>>>   registered nub 'ps2controller'
+PCI Ver=2.10 BusCount=1 Features=[ CM1 ]
+>>>   registered nub 'pci'
+PDACPIPlatformExpert: published IOPlatformUUID E25C9860-FD9C-4EC9-98EC-CBCDEB2C4ABC
+AppleAPIC: map done, map=0xffffff8221db6cc0
+AppleAPIC: VER raw=0x170020
+IOAPIC: Version 0x20 Vectors 48:71
+pci (build 00:00:00 Jan  1 1980), flags 0x20c3080
+pci (build 00:00:00 Jan  1 1980), flags 0x20c3080
+[ PCI configuration begin ]
+kPEDisableScreen -1
+PDACPIPlatformExpert: ACPI power off via PM1a 0x604 (PM1b 0x0), S5 type 0/0
+PDACPIPlatform: bss canary 0 0 0 0 (want all 0)
+PDACPIPlatform[info]: starting uACPI, version 7.0.0
+PDACPIPlatform[info]: RSDP 0x000000007FB7E014 00000024 v02 (BOCHS )
+PDACPIPlatform[info]: XSDT 0x000000007FB7D0E8 00000054 v01 (BOCHS  BXPC    )
+PDACPIPlatform[info]: DSDT 0x000000007FB7A000 00002219 v01 (BOCHS  BXPC    )
+PDACPIPlatform[info]: FACP 0x000000007FB79000 000000F4 v03 (BOCHS  BXPC    )
+PDACPIPlatform[info]: APIC 0x000000007FB78000 00000090 v03 (BOCHS  BXPC    )
+PDACPIPlatform[info]: HPET 0x000000007FB77000 00000038 v01 (BOCHS  BXPC    )
+PDACPIPlatform[info]: MCFG 0x000000007FB76000 0000003C v01 (BOCHS  BXPC    )
+PDACPIPlatform[info]: WAET 0x000000007FB75000 00000028 v01 (BOCHS  BXPC    )
+PDACPIPlatform[info]: BGRT 0x000000007FB74000 00000038 v01 (INTEL  EDK2    )
+PDACPIPlatform: ACPI tables available
+PDACPIPlatform:   FACP revision 3, 244 bytes, OEM 'BOCHS '
+kPEEnableScreen -1
+console relocaPDACPIPlatform:   APIC revision 3, 144 bytes, OEM 'BOCHS '
+PDACPIPlatform:   MCFG revision 1, 60 bytes, OEM 'BOCHS '
+PDACPIPlatform:   HPET revision 1, 56 bytes, OEM 'BOCHS '
+PDACPIPlatform: MADT cpu type 0 uid 0 apic id 0 flags 0x1
+PDACPIPlatform: MADT cpu type 0 uid 1 apic id 1 flags 0x1
+PDACPIPlatform: MADT cpu type 0 uid 2 apic id 2 flags 0x1
+PDACPIPlatform: MADT cpu type 0 uid 3 apic id 3 flags 0x1
+PDACPIPlatform: MADT reports 4 enabled processors (boot LAPIC 0)
+Marking const DATA read-only
+ted to 0x80000001
+calling mpo_policy_init for Sandbox
+Security policy loaded: PureDarwin Sandbox (Sandbox)
+Sandbox: policy registered (label slot 0)
+trust cache: image4/AMFI unavailable; disabled
+trust cache: no image4/AMFI provider; skipping static trust cache
+Copyright (c) 1982, 1986, 1989, 1991, 1993
+	The Regents of the University of California. All rights reserved.
+
+MAC Framework successfully initialized
+using 16384 buffer headers and 10240 cluster IO buffer headers
+[ PCI configuration end, bridges 1, devices 7 ]
+cpu_data_alloc(1) 0xffffff8000c1ba00 desc_table: 0xffffff8000188320 ldt: 0xffffffb4cbb73000 int_stack: 0xffffffa4e7c12000-0xffffffa4e7c16000
+cpu_data_alloc(2) 0xffffff8000c1d040 desc_table: 0xffffff8000188640 ldt: 0xffffffb4cbb83000 int_stack: 0xffffffa4e7c0c000-0xffffffa4e7c10000
+cpu_data_alloc(3) 0xffffff8000c1e680 desc_table: 0xffffff8000188960 ldt: 0xffffffb4cbb93000 int_stack: 0xffffffa4e7c06000-0xffffffa4e7c0a000
+[processor_init] processor 1 belongs to processor set 0 of type 0
+[processor_init] processor 2 belongs to processor set 0 of type 0
+[processor_init] processor 3 belongs to processor set 0 of type 0
+CPU1: mtrr_update_cpu
+VAR -- BASE -------------- MASK -------------- SIZE
+ 00    0x0000000000000000  0x0000000000000000  0x1000000000
+ 01    0x0000000000000000  0x0000000000000000  0x1000000000
+ 02    0x0000000000000000  0x0000000000000000  0x1000000000
+ 03    0x0000000000000000  0x0000000000000000  0x1000000000
+ 04    0x0000000000000000  0x0000000000000000  0x1000000000
+ 05    0x0000000000000000  0x0000000000000000  0x1000000000
+ 06    0x0000000000000000  0x0000000000000000  0x1000000000
+ 07    0x0000000000000000  0x0000000000000000  0x1000000000
+
+FIX64K_00000: 0x0000000000000000
+FIX16K_80000: 0x0000000000000000
+FIX16K_A0000: 0x0000000000000000
+ FIX4K_C0000: 0x0000000000000000
+ FIX4K_C8000: 0x0000000000000000
+ FIX4K_D0000: 0x0000000000000000
+ FIX4K_D8000: 0x0000000000000000
+ FIX4K_E0000: 0x0000000000000000
+ FIX4K_E8000: 0x0000000000000000
+ FIX4K_F0000: 0x0000000000000000
+ FIX4K_F8000: 0x0000000000000000
+
+MTRRcap = 0x508 MTRRdefType = 0x0
+mtrr_update_cpu() setting MTRR for cpu 1
+CPU1: mtrr_update_action
+VAR -- BASE -------------- MASK -------------- SIZE
+ 00    0x0000000080000000  0x000000ff80000800  0x80000000
+ 01    0x000000c000000000  0x000000e000000800  0x1000000000
+ 02    0x0000000000000000  0x0000000000000000  0x1000000000
+ 03    0x0000000000000000  0x0000000000000000  0x1000000000
+ 04    0x0000000000000000  0x0000000000000000  0x1000000000
+ 05    0x0000000000000000  0x0000000000000000  0x1000000000
+ 06    0x0000000000000000  0x0000000000000000  0x1000000000
+ 07    0x0000000000000000  0x0000000000000000  0x1000000000
+
+FIX64K_00000: 0x0606060606060606
+FIX16K_80000: 0x0606060606060606
+FIX16K_A0000: 0x0000000000000000
+ FIX4K_C0000: 0x0000000000000000
+ FIX4K_C8000: 0x0000000000000000
+ FIX4K_D0000: 0x0000000000000000
+ FIX4K_D8000: 0x0000000000000000
+ FIX4K_E0000: 0x0000000000000000
+ FIX4K_E8000: 0x0000000000000000
+ FIX4K_F0000: 0x0000000000000000
+ FIX4K_F8000: 0x0000000000000000
+
+MTRRcap = 0x508 MTRRdefType = 0xc06
+CPU1 PAT: was 0x0007040600070406
+CPU1 PAT: was 0x0007040600070406
+CPU1 PAT: is  0x0001040600070406
+CPU1: mtrr_update_action
+Started cpu 1 (lapic id 00000001)
+CPU2: mtrr_update_cpu
+VAR -- BASE -------------- MASK -------------- SIZE
+ 00    0x0000000000000000  0x0000000000000000  0x1000000000
+ 01    0x0000000000000000  0x0000000000000000  0x1000000000
+ 02    0x0000000000000000  0x0000000000000000  0x1000000000
+ 03    0x0000000000000000  0x0000000000000000  0x1000000000
+ 04    0x0000000000000000  0x0000000000000000  0x1000000000
+ 05    0x0000000000000000  0x0000000000000000  0x1000000000
+ 06    0x0000000000000000  0x0000000000000000  0x1000000000
+ 07    0x0000000000000000  0x0000000000000000  0x1000000000
+
+FIX64K_00000: 0x0000000000000000
+FIX16K_80000: 0x0000000000000000
+FIX16K_A0000: 0x0000000000000000
+ FIX4K_C0000: 0x0000000000000000
+ FIX4K_C8000: 0x0000000000000000
+ FIX4K_D0000: 0x0000000000000000
+ FIX4K_D8000: 0x0000000000000000
+ FIX4K_E0000: 0x0000000000000000
+ FIX4K_E8000: 0x0000000000000000
+ FIX4K_F0000: 0x0000000000000000
+ FIX4K_F8000: 0x0000000000000000
+
+MTRRcap = 0x508 MTRRdefType = 0x0
+mtrr_update_cpu() setting MTRR for cpu 2
+CPU2: mtrr_update_action
+VAR -- BASE -------------- MASK -------------- SIZE
+ 00    0x0000000080000000  0x000000ff80000800  0x80000000
+ 01    0x000000c000000000  0x000000e000000800  0x1000000000
+ 02    0x0000000000000000  0x0000000000000000  0x1000000000
+ 03    0x0000000000000000  0x0000000000000000  0x1000000000
+ 04    0x0000000000000000  0x0000000000000000  0x1000000000
+ 05    0x0000000000000000  0x0000000000000000  0x1000000000
+ 06    0x0000000000000000  0x0000000000000000  0x1000000000
+ 07    0x0000000000000000  0x0000000000000000  0x1000000000
+
+FIX64K_00000: 0x0606060606060606
+FIX16K_80000: 0x0606060606060606
+FIX16K_A0000: 0x0000000000000000
+ FIX4K_C0000: 0x0000000000000000
+ FIX4K_C8000: 0x0000000000000000
+ FIX4K_D0000: 0x0000000000000000
+ FIX4K_D8000: 0x0000000000000000
+ FIX4K_E0000: 0x0000000000000000
+ FIX4K_E8000: 0x0000000000000000
+ FIX4K_F0000: 0x0000000000000000
+ FIX4K_F8000: 0x0000000000000000
+
+MTRRcap = 0x508 MTRRdefType = 0xc06
+CPU2 PAT: was 0x0007040600070406
+CPU2 PAT: was 0x0007040600070406
+CPU2 PAT: is  0x0001040600070406
+CPU2: mtrr_update_action
+Started cpu 2 (lapic id 00000002)
+CPU3: mtrr_update_cpu
+VAR -- BASE -------------- MASK -------------- SIZE
+ 00    0x0000000000000000  0x0000000000000000  0x1000000000
+ 01    0x0000000000000000  0x0000000000000000  0x1000000000
+ 02    0x0000000000000000  0x0000000000000000  0x1000000000
+ 03    0x0000000000000000  0x0000000000000000  0x1000000000
+ 04    0x0000000000000000  0x0000000000000000  0x1000000000
+ 05    0x0000000000000000  0x0000000000000000  0x1000000000
+ 06    0x0000000000000000  0x0000000000000000  0x1000000000
+ 07    0x0000000000000000  0x0000000000000000  0x1000000000
+
+FIX64K_00000: 0x0000000000000000
+FIX16K_80000: 0x0000000000000000
+FIX16K_A0000: 0x0000000000000000
+ FIX4K_C0000: 0x0000000000000000
+ FIX4K_C8000: 0x0000000000000000
+ FIX4K_D0000: 0x0000000000000000
+ FIX4K_D8000: 0x0000000000000000
+ FIX4K_E0000: 0x0000000000000000
+ FIX4K_E8000: 0x0000000000000000
+ FIX4K_F0000: 0x0000000000000000
+ FIX4K_F8000: 0x0000000000000000
+
+MTRRcap = 0x508 MTRRdefType = 0x0
+mtrr_update_cpu() setting MTRR for cpu 3
+CPU3: mtrr_update_action
+VAR -- BASE -------------- MASK -------------- SIZE
+ 00    0x0000000080000000  0x000000ff80000800  0x80000000
+ 01    0x000000c000000000  0x000000e000000800  0x1000000000
+ 02    0x0000000000000000  0x0000000000000000  0x1000000000
+ 03    0x0000000000000000  0x0000000000000000  0x1000000000
+ 04    0x0000000000000000  0x0000000000000000  0x1000000000
+ 05    0x0000000000000000  0x0000000000000000  0x1000000000
+ 06    0x0000000000000000  0x0000000000000000  0x1000000000
+ 07    0x0000000000000000  0x0000000000000000  0x1000000000
+
+FIX64K_00000: 0x0606060606060606
+FIX16K_80000: 0x0606060606060606
+FIX16K_A0000: 0x0000000000000000
+ FIX4K_C0000: 0x0000000000000000
+ FIX4K_C8000: 0x0000000000000000
+ FIX4K_D0000: 0x0000000000000000
+ FIX4K_D8000: 0x0000000000000000
+ FIX4K_E0000: 0x0000000000000000
+ FIX4K_E8000: 0x0000000000000000
+ FIX4K_F0000: 0x0000000000000000
+ FIX4K_F8000: 0x0000000000000000
+
+MTRRcap = 0x508 MTRRdefType = 0xc06
+CPU3 PAT: was 0x0007040600070406
+CPU3 PAT: was 0x0007040600070406
+CPU3 PAT: is  0x0001040600070406
+CPU3: mtrr_update_action
+Started cpu 3 (lapic id 00000003)
+PDACPIPlatformExpert: MSI msg vector=0x70 addr=0xfee00000 data=0x70
+resume_cluster_powerdown_locked>calling sched_update_powered_cores to resume powerdown
+PDACPIPlatformExpert: MSI msg vector=0x71 addr=0xfee00000 data=0x71
+PDACPIPlatformExpert: MSI msg vector=0x72 addr=0xfee00000 data=0x72
+ApplePS2Mouse: started ps2mouse0 (4-byte packets)
+ApplePS2Keyboard: started (set-1 scancodes -> HID usages)
+ApplePS2Keyboard: set LEDs 0x00
+[System Event] [1730118386] [INFO] [Subsystem: nvram] [Event: write] boot-args as string to 
+00001738 [IOFB?]::start 10000014d Starting no depID
+PDACPIPlatform[info]: FACS 0x000000007FBDD000 00000040
+IOVirtIOTransport: vendor cap #1 at off=0x84 type=5 bar=0 regoff=0x0 len=0x0
+IOVirtIOTransport: vendor cap #1 at off=0x84 type=5 bar=0 regoff=0x0 len=0x0
+IOVirtIOTransport: vendor cap #2 at off=0x70 type=2 bar=4 regoff=0x3000 len=0x1000
+IOVirtIOTransport: vendor cap #3 at off=0x60 type=4 bar=4 regoff=0x2000 len=0x1000
+IOVirtIOTransport: vendor cap #4 at off=0x50 type=3 bar=4 regoff=0x1000 len=0x1000
+IOVirtIOTransport: vendor cap #5 at off=0x40 type=1 bar=4 regoff=0x0 len=0x1000
+IOVirtIOTransport: 5 vendor caps, common=1 notify=1 isr=1 device=1 shm=0
+lockdown_mode: lockdown mode in nvram is off
+[RavynAHCIPort] start provider=0xffffff84d5226300
+[RavynAHCIPort] start provider=0xffffff84d5226300 pci8086,2922 pciclass,010601
+[RavynAHCIPort] PCI CMD=0007 BAR4=00006141 BAR5=81010000
+[RavynAHCIPort] BAR5 IODeviceMemory phys=0x81010000 len=4096 tag=8200fa24
+IOVirtIOTransport: vendor cap #2 at off=0x70 type=2 bar=4 regoff=0x3000 len=0x1000
+IOVirtIOTransport: vendor cap #3 at off=0x60 type=4 bar=4 regoff=0x2000 len=0x1000
+[RavynAHCIPort] using MSI interrupt (source 0)
+[RavynAHCIPort] Port 0  SSTS=00000000 SIG=ffff0101 TFD=00000050  DET=0 (no device)
+IOVirtIOBlock: 12718080 blocks of 512 bytes (6210 MB), flush, interrupt driven
+[RavynAHCIPort] Port 1  SSTS=00000000 SIG=ffff0101 TFD=00000050  DET=0 (no device)
+[RavynAHCIPort] Port 2  SSTS=00000113 SIG=eb140101 TFD=00000050  DET=3 <<DEVICE PRESENT>>
+[RavynAHCIPort] Port 3  SSTS=00000000 SIG=ffff0101 TFD=00000050  DET=0 (no device)
+[RavynAHCIPort] Port 4  SSTS=00000000 SIG=ffff0101 TFD=00000050  DET=0 (no device)
+[RavynAHCIPort] Port 5  SSTS=00000000 SIG=ffff0101 TFD=00000050  DET=0 (no device)
+[RavynAHCIPort] No usable SATA disk found on any port
+IOVirtIOTransport: vendor cap #4 at off=0x50 type=3 bar=4 regoff=0x1000 len=0x1000
+IOVirtIOTransport: vendor cap #5 at off=0x40 type=1 bar=4 regoff=0x0 len=0x1000
+IOVirtIOTransport: 5 vendor caps, common=1 notify=1 isr=1 device=1 shm=0
+IOVirtIOBlock: 9484288 blocks of 512 bytes (4631 MB), read-only, flush, interrupt driven
+IOFDiskPartitionScheme: bad signature 0x0000 at block 0
+GPTSCHEME: created partition 1 name='EFI System Partition' UUID=D48D82CA-1FE2-466D-9228-458FDCD818E1 hint='C12A7328-F81F-11D2-BA4B-00A0C93EC93B'
+GPTSCHEME: created partition 2 name='Darwin ext4 Root' UUID=9BC1FBE0-F2C5-4D4E-81BE-E724DD879708 hint='IOMed0FiC63DAF-8483-4772-8E79-3D69D8477DE4'a
+BSDClient: start media=VirtIO Block Device Media whole=1 size=4855955456 block=512
+IOMediaBSDClient: media=VirtIO Block Device Media -> disk0 major=1 minor=0
+IOMediaBSDClient: devfs not ready, scheduling node retry for media=VirtIO Block Device Media
+ApfsFileSystemDriver: VirtIO Block Device Media: no NXSB magic
+IOFDiskPartitionScheme: scan found 1 partition(s)
+IOMediaBSDClient: start media=VirtIO Block Device Media whole=1 size=6511656960 block=512
+IOMediaBSDClient: media=VirtIO Block Device Media -> disk1 major=1 minor=1
+IOMediaBSDClient: devfs not ready, scheduling node retry for media=VirtIO Block Device Media
+IOMediaBSDClient: start media=EFI System Partition whole=0 size=67108864 block=512
+IOMediaBSDClient: media=EFI System Partition -> disk1s1 major=1 minor=2
+IOMediaBSDClient: devfs not ready, scheduling node retry for media=EFI System Partition
+IOMediaBSDClient: start media=Darwin ext4 Root whole=0 size=6442450944 block=512
+IOMediaBSDClient: media=Darwin ext4 Root -> disk1s2 major=1 minor=3
+IOMediaBSDClient: devfs not ready, scheduling node retry for media=Darwin ext4 Root
+PDACPIPlatform[info]: successfully loaded 1 AML blob, 1729 ops in 74ms (avg 23301/s)
+PDACPIPlatform: no embedded controller
+PDACPIPlatform[info]: namespace initialization done in 25ms: 40 devices, 0 thermal zones
+PDACPIPlatform: fixed power button no error
+PDACPIPlatform: pm1a evt 0x600 len 4 (sts 0x0001 en 0x0120) cnt 0x604 (0x0001) smi_cmd 0xb2 enable 0x2
+PDACPIPlatform: fadt rev 3 x_pm1a_evt space 1 width 32 offset 0 access 0 addr 0x600
+PDACPIPlatform[info]: enabled 2 GPEs in block _GPE@[0->64]
+PDACPIPlatform: acpi namespace up
+PDACPIPlatform: sci gsi 9 override flags 0xd
+PDACPIPlatform: sci on gsi 9, flags 0x5: 0x0
+IOKitInitializeTime: still busy after 2 s: ACPI (IOPlatformExpertDevice) busy 1
+ktriage_register_subsystem_strings: set subsystem 8 strings
+mbinit: done [64 MB total pool size, (42/21) split]
+New aio workqueue implementation selected
+SK: netagent is enabled by default for this platform
+IOMediaBSDClient: published /dev/disk0 and /dev/rdisk0
+IOMediaBSDClient: published /dev/disk1 and /dev/rdisk1
+dlil_init: Waiting for all the create dlil kernel threads to get scheduled at least once.
+dlil_init: All the created dlil kernel threads have been scheduled at least once. Proceeding.
+IOMediaBSDClient: published /dev/disk1s1 and /dev/rdisk1s1
+IOMediaBSDClient: published /dev/disk1s2 and /dev/rdisk1s2
+tcp_init: MPKL logging unavailable; continuing without TCP packet logging
+esp_init: MPKL logging unavailable; continuing without ESP packet logging
+bsd_autoconf: calling kminit
+PDHIDEventQueue: published /dev/usb_hid_mouse
+PDHIDEventQueue: published /dev/ps2_mouse
+PDHIDEventQueue: published /dev/usb_hid_kbd
+PDHIDEventQueue: published /dev/ps2_kbd
+ifnet_attach: All kernel threads created for interface lo0 have been scheduled at least once. Proceeding.
+ifnet_attach: Waiting for all kernel threads created for interface gif0 to get scheduled at least once.
+ifnet_attach: All kernel threads created for interface gif0 have been scheduled at least once. Proceeding.
+skip attaching fsw to lo0 using legacy TX model
+ifnet_attach: Waiting for all kernel threads created for interface stf0 to get scheduled at least once.
+ifnet_attach: All kernel threads created for interface stf0 have been scheduled at least once. Proceeding.
+ext4: registered ext4 filesystem
+cd9660: hello world
+apfs: registered apfs filesystem
+PDEventFD: /dev/eventfd, major 21
+rooting via boot-uuid from /chosen: E25C9860-FD9C-4EC9-98EC-CBCDEB2C4ABC
+Waiting on <dict ID="0"><key>IOProviderClass</key><string ID="1">IOResources</string><key>IOResourceMatch</key><array ID="2"><string ID="3">IOBSD</string><string ID="4">boot-uuid-media</string></array></dict>
+AppleFileSystemDriver[0xffffff84d524c3c0]::start
+AppleFileSystemDriver provider is 'IOResources'
+AppleFileSystemDriver: got UUID string 'E25C9860-FD9C-4EC9-98EC-CBCDEB2C4ABC'
+AppleFileSystemDriver[0xffffff84d524c3c0]::start finishes TRUE
+Ext4FileSystemDriver: s_uuid matched on volume Darwin ext4 Root
+Ext4FileSystemDriver: publishing boot-uuid-media 'Darwin ext4 Root'
+Ext4FileSystemDriver: watching for ext4 boot volume (boot-uuid E25C9860-FD9C-4EC9-98EC-CBCDEB2C4ABC)
+Got boot device = IOService:/PDACPIPlatformExpert/pci/AppleI386PCI/scsi@2/IOVirtIOBlock/virtio-blk0@0/IOBlockStorageDriver/VirtIO Block Device Media/IOGUIDPartitionScheme/Darwin ext4 Root@2
+BSD root: disk1s2, major 1, minor 3
+spec_open : si_devbsdunit initialized to (1), throttle_mask is (0x2), isssd is (0)
+ext4: mounted: bs=4096 ipg=8192 bpg=32768 isize=256 groups=48 incompat=0x22c2 ro_compat=0x46b csum=1 blocks=1572864
+ext4: journal: ino=8 len=16384 first=1 seq=1 features=0x0 csum3=0
+ext4: mount ok, dev 0x1000003
+Serial keyboard started
+resume_cluster_powerdown_locked>calling sched_update_powered_cores to resume powerdown
+load_init_program: attempting to load /sbin/launchd
+vm: initializing swap
+vm: starting swapout thread
+vm: starting swapfile creation thread
+vm: starting swapfile GC thread
+VM Swap Subsystem is ON
+dyld: setting comm page to 0x800000000
+com.apple.launchd                1        com.apple.launchd                                                1         *** launchd[1] has started up. ***
+com.apple.launchd                1        com.apple.launchd                                                1         *** Verbose boot, will log to /dev/console. ***
+com.apple.launchd                1        com.apple.launchd                                                1         *** Shutdown logging is enabled. ***
+skip attaching fsw to lo0 using legacy TX model
+pd-console-login: start
+pd-console-login: setsid ok
+pd-console-login: open ok
+pd-console-login: CLOCAL set
+pd-console-login: TIOCSCTTY ok
+pd-console-login: exec /bin/zsh
+pdpowerd: watching the power button
+KextLog: Loading FileSet KC(s)
+KextLog: Loading Aux KC from file /Library/KernelCollections/AuxiliaryKernelExtensions.kc
+pdaccountsd: listening on /var/run/pdaccountsd.sock
+KextLog: Collection UUID matches with loaded KCs.
+IONetworkStackUserClient::initWithTask entry
+IONetworkStackUserClient::initWithTask checking privilege
+IONetworkStackUserClient::initWithTask ok
+IONetworkStackUserClient::start entry
+IONetworkStackUserClient::start opening provider
+IONetworkStackUserClient::start opened
+vnode_create_internal: alias vnode (vid = 422407034) is in state of change (start) v_flags = 0x820 v_numoutput = 0
+vnode_create_internal: alias vnode (vid = 422407034), is in state of change (end) v_flags = 0x820 v_numoutput = 0
+prime_notifications: no keys
+PDSerialHID: listening for SOH lines on the serial console
+HID: Legacy shim 2
+Network configuration not updated
+<array ID="0"></array>
+pdkext: loaded /Library/KernelCollections/AuxiliaryKernelExtensions.kc
+spec_open : si_devbsdunit initialized to (0), throttle_mask is (0x1), isssd is (0)
+ext4: mounted: bs=4096 ipg=7984 bpg=32768 isize=256 groups=37 incompat=0x22c2 ro_compat=0x46b csum=1 blocks=1185536
+ext4: journal: ino=8 len=16384 first=1 seq=1 features=0x0 csum3=0
+disk0: privilege violation.
+ext4: mount ok, dev 0x1000000
+
+OPENMAC_PROBE_START
+OPENMAC_SYSTEM Darwin 25.5.0 x86_64
+
+OPENMAC_TEST window-metadata behavior
+OPENMAC_PID window-metadata behavior 61
+00019410 [IOFB?]::waitQuietController time left 15, status 0, regId 0x10000014d
+00019416 [PWR]::systemPowerChange(e0000340)
+00019417 [DARK]::systemPowerChange  0x0->0xf
+00019419 [FB]::initializegIOFBSetPreviewImage: true
+00019421 [S]::readClamshellState 0
+kPEDisableScreen -1
+IOFB: console disabled, notifying DisplayModeWillChange
+IOFB: notified, calling enableController
+IOFB: enableController returned 0x0
+00019427 [display-A]::assignGLIndex openGLIndex 1 assigned 0x00000000 0x00000001
+00019428 [display-A]::open this 0x6cf14e2e0dc2c6db "IOGOPFramebuffer" "display"
+00019429 [display-A]::open singleth 0, this 0x6cf14e2e0dc2c6db controller 0x6cf14e2e0dfbe7db
+00019429 [display-A]::open init time now 19429853097 start 19426403597
+00019431 [display-A]::updateOnlinekConnectionCheckEnable == -536730056288, status: 0xe00002c7, time: 0 ms
+00019432 [display-A]::updateOnline invalidating aliasMode 0xffffffff, currentDepth 0
+00019438 [display-A]::addFramebufferNotificationWithOptions added notification: 0xffffff84d56d7800 (AppleDisplay) (0x1, 0, 0x993) to group 1(1)
+00019441 [display-A]::displaysOnlinemakeDisplayConnects time: 8 ms
+00019444 [display-A]::open opened 1, started 0, gl 0x00000001
+00019444 [display-A]::open 0
+00019445 [IOGfbUC]::withTask
+00019445 [display-A-UC]::start
+neuswc: IOGOPFramebuffer opened (0x0)
+neuswc: drawing to IOGOPFramebuffer
+00019460 [display-A]::extGetCurrentDisplayMode displayMode 0x00000001, depth 0, aliasMode 0xffffffff
+00019467 [display-A-UC]::clientMemoryForType
+00019469 [display-A]::waitQuietController already waited
+display-A: newUserClient failed: 0 0xe00002c2 0x10000014d IOGOPFramebuffer
+neuswc: no presenter, copying into the mapped framebuffer
+00019502 [display-A]::extGetCurrentDisplayMode displayMode 0x00000001, depth 0, aliasMode 0xffffffff
+OPENMAC_WINDOW_TAB_PASS
+
+OPENMAC_RESULT window-metadata behavior 0
+
+OPENMAC_TEST weak-map behavior
+OPENMAC_PID weak-map behavior 67
+PD_WEAK_MAP_ZEROING_PASS
+
+OPENMAC_RESULT weak-map behavior 0
+
+OPENMAC_TEST sandbox-fixture behavior
+OPENMAC_PID sandbox-fixture behavior 72
+Sandbox: sandbox-fixture(72) deny file-read-data /private/tmp/openmac-protected.yP1HbA
+OPENMAC_SANDBOX_ENFORCEMENT_PASS
+
+OPENMAC_RESULT sandbox-fixture behavior 0
+
+OPENMAC_TEST avfaudio-fixture behavior
+OPENMAC_PID avfaudio-fixture behavior 78
+OPENMAC_AVFAUDIO_UTTERANCE_PASS
+
+OPENMAC_RESULT avfaudio-fixture behavior 0
+
+OPENMAC_TEST directory-fixture behavior
+OPENMAC_PID directory-fixture behavior 88
+OPENMAC_DIRECTORY_LOOKUP_PASS
+
+OPENMAC_RESULT directory-fixture behavior 0
+
+OPENMAC_TEST menu-fixture behavior
+OPENMAC_PID menu-fixture behavior 93
+OPENMAC_MENU_PREFERENCES_PASS
+
+OPENMAC_RESULT menu-fixture behavior 0
+
+OPENMAC_TEST quartz-fixture behavior
+OPENMAC_PID quartz-fixture behavior 103
+OPENMAC_PDFKIT_RENDER_PASS
+
+OPENMAC_RESULT quartz-fixture behavior 0
+[1m[7m#[27m[1m[0m(B                                                                                                    [0m(B[27m[24m[J[32mroot@localhost[39m [1m[34m/[39m[0m(B # [K[?2004h
+OPENMAC_TEST ghostty terminal
+OPENMAC_PID ghostty terminal 130
+
+OPENMAC_WORKFLOW ghostty shell-attached /dev/ttys001
+objc[130]: Class _TtC10Foundation21NSKeyValueObservation is implemented in both /usr/lib/libPDFoundationLegacy.dylib (0x111c99530) and /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (0x10e3d4308). One of the two will be used. Which one is undefined.
+info: ghostty version=1.4.0
+info: ghostty build optimize=fast
+info: runtime=.none
+info: font_backend=.coretext
+info: renderer=renderer.generic.Renderer(renderer.Metal)
+info: libxev default backend=kqueue
+info(os_locale): detected system locale=en_US.UTF-8
+info(os_locale): setlocale from env result=C
+PD_NIB_GHOSTTY_DELEGATE_READY
+PD_GHOSTTY_NIB_CODER type=PDNibArchiveUnarchiver archive=NSNibArchiveUnarchiver
+info(config): creating template config file: path=/var/root/Library/Application Support/com.mitchellh.ghostty/config.ghostty
+info(config): default shell src=passwd value=/bin/sh
+AIRJITD: static LLVM backend (0 static constructors suppressed)
+PD_GHOSTTY_NIB_REAL_DELEGATE_INITIALIZED
+PD_GHOSTTY_APPKIT_BEFORE_RUN delegate=Ghostty.AppDelegate
+PD_GHOSTTY_APPKIT_FINISH_ENTER
+[ERROR] (null).(null)(0x10cb68000): unknown action action=43
+AIRJITD: instance extension VK_KHR_xcb_surface unavailable, skipped
+AIRJITD: instance extension VK_KHR_xlib_surface unavailable, skipped
+indium-pd: no Vulkan to present with: no Vulkan GPU (only CPU or layered devices, AIRJITD_BACKEND=vk uses them)
+AIRJITD: vulkan backend unavailable: no Vulkan GPU (only CPU or layered devices, AIRJITD_BACKEND=vk uses them)
+AIRJITD: OpenGL renderer llvmpipe (LLVM 21.1.8, 256 bits) (software)
+AIRJITD: opengl backend unavailable: software OpenGL renderer refused (validation only: AIRJITD_GL_ALLOW_SOFTWARE=1)
+AIRJITD: cpu backend
+info(io_exec): found Ghostty resources dir: /Applications/Ghostty.app/Contents/Resources/ghostty
+info(io_exec): shell integration disabled by configuration
+[ERROR] (null).(null)(0x10cb68000): unknown action action=22
+info(generic_renderer): created display link
+info(io_exec): started subcommand path=/usr/bin/login pid=146
+OPENMAC_EXIT_TRACE status=1
+OPENMAC_EXIT_FRAME /Volumes/OpenMacLab/ghostty-exit-trace.dylib+0x756 trace
+OPENMAC_EXIT_FRAME /Volumes/OpenMacLab/ghostty-exit-trace.dylib+0x70d traceImmediateExit
+OPENMAC_EXIT_FRAME /Applications/Ghostty.app/Contents/MacOS/ghostty+0x50387b _ZN15google_breakpad16ExceptionHandler26WriteMinidumpWithExceptionEiiiP17__darwin_ucontextjbb
+OPENMAC_EXIT_FRAME /Applications/Ghostty.app/Contents/MacOS/ghostty+0x503b5c _ZN15google_breakpad16ExceptionHandler14WaitForMessageEPv
+OPENMAC_EXIT_FRAME /usr/lib/libSystem.B.dylib+0xcd64c _pthread_start
+
+OPENMAC_RESULT ghostty terminal 1
+
+OPENMAC_TEST word launch
+OPENMAC_PID word launch 153
+Failed to send exception EXC_CORPSE_NOTIFY. error code: 5 for pid 153 proc=? etype=10 subcode=0x600000001
+/opt/openmac-compat/guest-probe.sh: line 45:   153 Abort trap: 6              "$@" > "$work/result" 2>&1
+dyld: dyld cache load error: shared cache file open() failed
+dyld: Library not loaded: /System/Library/Frameworks/CallKit.framework/Versions/A/CallKit
+  Referenced from: /Volumes/OpenMacLab/apps/word/Microsoft Word.app/Contents/MacOS/Microsoft Word
+  Reason: image not found
+
+OPENMAC_RESULT word launch 134
+
+OPENMAC_TEST claude version
+OPENMAC_PID claude version 156
+2.1.330 (Claude Code)
+
+OPENMAC_RESULT claude version 0
+
+OPENMAC_TEST claude local-file-read
+OPENMAC_PID claude local-file-read 163
+fsevents: watcher claude (pid: 169) - Using /dev/fsevents directly is unsupported.  Migrate to FSEventsFramework
+fsevents: watcher claude (pid: 169) - Using /dev/fsevents directly is unsupported.  Migrate to FSEventsFramework
+fsevents: watcher claude (pid: 169) - Using /dev/fsevents directly is unsupported.  Migrate to FSEventsFramework
+fsevents: watcher claude (pid: 169) - Using /dev/fsevents directly is unsupported.  Migrate to FSEventsFramework
+fsevents: watcher claude (pid: 169) - Using /dev/fsevents directly is unsupported.  Migrate to FSEventsFramework
+fsevents: watcher claude (pid: 169) - Using /dev/fsevents directly is unsupported.  Migrate to FSEventsFramework
+OPENMAC_WORKFLOW claude local-file-read simulated-api
+
+OPENMAC_RESULT claude local-file-read 0
+
+OPENMAC_TEST chromium version
+OPENMAC_PID chromium version 200
+Failed to send exception EXC_CORPSE_NOTIFY. error code: 5 for pid 200 proc=? etype=10 subcode=0x600000001
+/opt/openmac-compat/guest-probe.sh: line 45:   200 Abort trap: 6              "$@" > "$work/result" 2>&1
+dyld: dyld cache load error: shared cache file open() failed
+dyld: Library not loaded: /System/Library/Frameworks/CryptoTokenKit.framework/Versions/A/CryptoTokenKit
+  Referenced from: /Volumes/OpenMacLab/apps/chromium/Chromium.app/Contents/Frameworks/Chromium Framework.framework/Versions/161.0.8202.0/Chromium Framework
+  Reason: image not found
+
+OPENMAC_RESULT chromium version 134
+
+OPENMAC_TEST chromium render
+OPENMAC_PID chromium render 203
+Failed to send exception EXC_CORPSE_NOTIFY. error code: 5 for pid 203 proc=? etype=10 subcode=0x600000001
+/opt/openmac-compat/guest-probe.sh: line 45:   203 Abort trap: 6              "$@" > "$work/result" 2>&1
+dyld: dyld cache load error: shared cache file open() failed
+dyld: Library not loaded: /System/Library/Frameworks/CryptoTokenKit.framework/Versions/A/CryptoTokenKit
+  Referenced from: /Volumes/OpenMacLab/apps/chromium/Chromium.app/Contents/Frameworks/Chromium Framework.framework/Versions/161.0.8202.0/Chromium Framework
+  Reason: image not found
+
+OPENMAC_RESULT chromium render 134
+
+OPENMAC_TEST firefox version
+OPENMAC_PID firefox version 207
+objc[207]: Class _TtC10Foundation21NSKeyValueObservation is implemented in both /usr/lib/libPDFoundationLegacy.dylib (0x128e83530) and /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (0x113148308). One of the two will be used. Which one is undefined.
+Mozilla Firefox 161.0
+
+OPENMAC_RESULT firefox version 0
+
+OPENMAC_TEST firefox window
+OPENMAC_PID firefox window 214
+ERROR: [firefox:214] EXC_GUARD AST: type=0x1 flavor=0x40000 target=0x1a03 code=0x2004000000001a03 subcode=0x100000000000013
+ERROR: [firefox:214] EXC_GUARD AST: type=0x1 flavor=0x40000 target=0x1a03 code=0x2004000000001a03 subcode=0x100000000000013
+ERROR: [firefox:214] EXC_GUARD AST: type=0x1 flavor=0x40000 target=0x1a03 code=0x2004000000001a03 subcode=0x100000000000013
+ERROR: [firefox:214] EXC_GUARD AST: type=0x1 flavor=0x40000 target=0x1a03 code=0x2004000000001a03 subcode=0x100000000000013
+ERROR: [firefox:214] EXC_GUARD AST: type=0x1 flavor=0x40000 target=0x1a03 code=0x2004000000001a03 subcode=0x100000000000013
+ERROR: [firefox:214] EXC_GUARD AST: type=0x1 flavor=0x40000 target=0x1a03 code=0x2004000000001a03 subcode=0x100000000000013
+Failed to send exception EXC_CORPSE_NOTIFY. error code: 5 for pid 232 proc=? etype=10 subcode=0x20000000b
+Sandbox: plugin-container(244) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(244) deny file-read-data /etc/passwd
+Sandbox: plugin-container(244) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(244) deny file-read-data /etc/passwd
+Sandbox: plugin-container(244) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(244) deny file-read-data /etc/passwd
+Sandbox: plugin-container(244) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(244) deny file-read-data /etc/passwd
+Sandbox: plugin-container(244) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(244) deny file-read-data /etc/passwd
+Sandbox: plugin-container(244) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(244) deny file-read-data /etc/passwd
+Sandbox: plugin-container(244) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(244) deny file-read-data /etc/passwd
+Sandbox: plugin-container(244) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(244) deny file-read-data /etc/passwd
+Sandbox: plugin-container(244) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(244) deny file-read-data /etc/passwd
+Sandbox: plugin-container(244) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(244) deny file-read-data /etc/passwd
+Sandbox: plugin-container(244) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(244) deny file-read-data /etc/passwd
+Sandbox: plugin-container(244) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(244) deny file-read-data /etc/passwd
+Sandbox: plugin-container(244) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(244) deny file-read-data /etc/passwd
+Sandbox: plugin-container(244) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(244) deny file-read-data /etc/passwd
+Sandbox: plugin-container(244) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(244) deny file-read-data /etc/passwd
+Sandbox: plugin-container(244) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(244) deny file-read-data /etc/passwd
+Failed to send exception EXC_CORPSE_NOTIFY. error code: 5 for pid 257 proc=? etype=10 subcode=0x20000000b
+Failed to send exception EXC_CORPSE_NOTIFY. error code: 5 for pid 267 proc=? etype=10 subcode=0x20000000b
+Sandbox: plugin-container(244) deny file-read-data /etc/fonts/fonts.conf
+Sandbox: plugin-container(276) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(276) deny file-read-data /etc/passwd
+Sandbox: plugin-container(276) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(276) deny file-read-data /etc/passwd
+Sandbox: plugin-container(276) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(276) deny file-read-data /etc/passwd
+Sandbox: plugin-container(276) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(276) deny file-read-data /etc/passwd
+Sandbox: plugin-container(276) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(276) deny file-read-data /etc/passwd
+Sandbox: plugin-container(276) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(276) deny file-read-data /etc/passwd
+Sandbox: plugin-container(276) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(276) deny file-read-data /etc/passwd
+Sandbox: plugin-container(276) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(276) deny file-read-data /etc/passwd
+Sandbox: plugin-container(276) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(276) deny file-read-data /etc/passwd
+Sandbox: plugin-container(276) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(276) deny file-read-data /etc/passwd
+Sandbox: plugin-container(276) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(276) deny file-read-data /etc/passwd
+Sandbox: plugin-container(276) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(276) deny file-read-data /etc/passwd
+Sandbox: plugin-container(276) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(276) deny file-read-data /etc/passwd
+Sandbox: plugin-container(276) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(276) deny file-read-data /etc/passwd
+Sandbox: plugin-container(276) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(276) deny file-read-data /etc/passwd
+Sandbox: plugin-container(276) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(276) deny file-read-data /etc/passwd
+Sandbox: plugin-container(276) deny file-read-data /Library/Preferences/.GlobalPreferences.plist
+Sandbox: plugin-container(244) deny file-read-data /etc/fonts/fonts.conf
+objc[214]: Class _TtC10Foundation21NSKeyValueObservation is implemented in both /usr/lib/libPDFoundationLegacy.dylib (0x110c33530) and /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (0x11075a308). One of the two will be used. Which one is undefined.
+2026-12-05 21:36:56.817 firefox[214] *** Unknown color catalog Basic; using built-in colours
+objc[232]: Class _TtC10Foundation21NSKeyValueObservation is implemented in both /usr/lib/libPDFoundationLegacy.dylib (0x111dbb530) and /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (0x10e86e308). One of the two will be used. Which one is undefined.
+profile: 
+  (version 1)
+
+  (define shouldLog (param "SHOULD_LOG"))
+  (define appPath (param "APP_PATH"))
+  (define userCacheDir (param "DARWIN_USER_CACHE_DIR"))
+  (define bundleIDCacheDir (param "BUNDLE_ID_CACHE_DIR"))
+  (define homePath (param "HOME_PATH"))
+  (define crashPort (param "CRASH_PORT"))
+  (define macosVersion (string->number (param "MAC_OS_VERSION")))
+  (define isRosettaTranslated (param "IS_ROSETTA_TRANSLATED"))
+  (define allowRemoteAppleImageIO (param "ALLOW_REMOTE_APPLE_IMAGEIO"))
+
+  (define (moz-deny feature)
+    (if (string=? shouldLog "TRUE")
+      (deny feature)
+      (deny feature (with no-log))))
+
+  (moz-deny default)
+  (moz-deny process-info*)
+  (moz-deny nvram*)
+  (moz-deny iokit-get-properties)
+  (moz-deny file-map-executable)
+
+  (allow process-info-pidinfo process-info-setcontrol (target self))
+  (allow user-preference-read)
+  (allow file-read-metadata (subpath "/"))
+  (allow file-map-executable file-read*
+    (subpath "/System")
+    (subpath "/usr/lib")
+    (subpath "/Library/GPUBundles")
+    (subpath appPath))
+
+  (allow signal (target self))
+  (allow file-read*
+    (literal "/dev/random")
+    (literal "/dev/urandom")
+    (subpath "/usr/share/icu"))
+
+  (if (string? crashPort)
+    (allow mach-lookup (global-name crashPort)))
+
+  (allow sysctl-read
+    (sysctl-name-regex #"^sysctl\.")
+    (sysctl-name "kern.ostype")
+    (sysctl-name "kern.osversion")
+    (sysctl-name "kern.osrelease")
+    (sysctl-name "kern.osproductversion")
+    (sysctl-name "kern.version")
+    (sysctl-name "kern.hostname")
+    (sysctl-name "kern.hv_vmm_present")
+    (sysctl-name "hw.machine")
+    (sysctl-name "hw.memsize")
+    (sysctl-name "hw.model")
+    (sysctl-name "hw.ncpu")
+    (sysctl-name "hw.activecpu")
+    (sysctl-name "hw.byteorder")
+    (sysctl-name "hw.pagesize_compat")
+    (sysctl-name "hw.logicalcpu_max")
+    (sysctl-name "hw.physicalcpu_max")
+    (sysctl-name "hw.busfrequency_compat")
+    (sysctl-name "hw.busfrequency_max")
+    (sysctl-name "hw.cpufrequency")
+    (sysctl-name "hw.cpufrequency_compat")
+    (sysctl-name "hw.cpufrequency_max")
+    (sysctl-name "hw.l2cachesize")
+    (sysctl-name "hw.l3cachesize")
+    (sysctl-name "hw.cachelinesize")
+    (sysctl-name "hw.cachelinesize_compat")
+    (sysctl-name "hw.tbfrequency_compat")
+    (sysctl-name "hw.vectorunit")
+    (sysctl-name "hw.optional.sse2")
+    (sysctl-name "hw.optional.sse3")
+    (sysctl-name "hw.optional.sse4_1")
+    (sysctl-name "hw.optional.sse4_2")
+    (sysctl-name "hw.optional.avx1_0")
+    (sysctl-name "hw.optional.avx2_0")
+    (sysctl-name "hw.optional.avx512f")
+    (sysctl-name "hw.optional.avx512bw")
+    (sysctl-name "machdep.cpu.vendor")
+    (sysctl-name "machdep.cpu.family")
+    (sysctl-name "machdep.cpu.model")
+    (sysctl-name "machdep.cpu.stepping")
+    (sysctl-name "machdep.ptrauth_enabled")
+    (sysctl-name "debug.intel.gstLevelGST")
+    (sysctl-name "debug.intel.gstLoaderControl")
+    (sysctl-name "hw.perflevel0.logicalcpu")
+    (sysctl-name "hw.perflevel0.physicalcpu")
+    (sysctl-name "hw.perflevel0.physicalcpu_max")
+    (sysctl-name "hw.perflevel0.logicalcpu")
+    (sysctl-name "hw.perflevel0.logicalcpu_max")
+    (sysctl-name "hw.perflevel0.l1icachesize")
+    (sysctl-name "hw.perflevel0.l1dcachesize")
+    (sysctl-name "hw.perflevel0.l2cachesize")
+    (sysctl-name "hw.perflevel0.cpusperl2")
+    (sysctl-name "hw.perflevel0.name")
+    (sysctl-name "hw.perflevel1.logicalcpu")
+    (sysctl-name "hw.perflevel1.physicalcpu")
+    (sysctl-name "hw.perflevel1.physicalcpu_max")
+    (sysctl-name "hw.perflevel1.logicalcpu")
+    (sysctl-name "hw.perflevel1.logicalcpu_max")
+    (sysctl-name "hw.perflevel1.l1icachesize")
+    (sysctl-name "hw.perflevel1.l1dcachesize")
+    (sysctl-name "hw.perflevel1.l2cachesize")
+    (sysctl-name "hw.perflevel1.cpusperl2")
+    (sysctl-name "hw.perflevel1.name"))
+
+  (allow mach-lookup
+    (global-name "com.apple.system.opendirectoryd.libinfo")
+    (global-name "com.apple.system.opendirectoryd.membership")
+    (global-name "com.apple.CoreServices.coreservicesd")
+    (global-name "com.apple.lsd.mapdb")
+    ; Graphics
+    (global-name "com.apple.CARenderServer")
+    (global-name "com.apple.MTLCompilerService")
+    (global-name "com.apple.CoreDisplay.master")
+    (global-name "com.apple.CoreDisplay.Notification")
+    (global-name "com.apple.cvmsServ"))
+
+  (if (string=? allowRemoteAppleImageIO "TRUE")
+    (allow mach-lookup
+      (global-name "com.apple.ImageIOXPCService")))
+
+  ; Allow access to defaults services
+  (allow mach-lookup
+    (global-name "com.apple.cfprefsd.agent")
+    (global-name "com.apple.cfprefsd.daemon"))
+  (allow ipc-posix-shm-read-data
+    (ipc-posix-name-regex #"^apple\.cfprefs\..*"))
+
+  (define (home-subpath home-relative-subpath)
+    (subpath (string-append homePath home-relative-subpath)))
+
+  (allow file-read*
+    (subpath "/Library/ColorSync/Profiles")
+    (literal "/")
+    (literal "/private/tmp")
+    (literal "/private/var/tmp")
+    (home-subpath "/Library/Colors")
+    (home-subpath "/Library/ColorSync/Profiles"))
+
+  (allow file-read* (subpath "/private/var/db/CVMS"))
+
+  ; Allow creation of the bundle ID cache directory and files within.
+  (allow file-read* file-write*
+    (require-all
+      (require-not (vnode-type SYMLINK))
+      (subpath bundleIDCacheDir)))
+
+  ; Allow issuing sandbox extensions for the MTLCompilerService process
+  ; to be able to read and write files in the bundle ID cache dir in the
+  ; "com.apple.{metalfe,gpuarchiver}" subdirectories. Only observed
+  ; to be needed on macOS 14 and earlier versions.
+  (if (<= macosVersion 1500)
+    (allow file-issue-extension
+      (require-all
+        (extension-class "com.apple.app-sandbox.read-write")
+        (require-not (vnode-type SYMLINK))
+        (require-any
+          (subpath (string-append bundleIDCacheDir "/com.apple.metalfe"))
+          (subpath (string-append bundleIDCacheDir "/com.apple.gpuarchiver"))))))
+
+  (allow iokit-get-properties
+    (iokit-property "board-id")
+    (iokit-property "product-id")
+    (iokit-property "class-code")
+    (iokit-property "vendor-id")
+    (iokit-property "device-id")
+    (iokit-property "IODVDBundleName")
+    (iokit-property "IOGLBundleName")
+    (iokit-property "IOGVACodec")
+    (iokit-property "IOGVAHEVCDecode")
+    (iokit-property "IOAVDHEVCDecodeCapabilities")
+    (iokit-property "IOGVAHEVCEncode")
+    (iokit-property "IOGVAXDecode")
+    (iokit-property "IOAVDAV1DecodeCapabilities")
+    (iokit-property "IOPCITunnelled")
+    (iokit-property "IOVARendererID")
+    (iokit-property "MetalPluginName")
+    (iokit-property "MetalPluginClassName")
+    (iokit-property "gpu-core-count"))
+
+  ; VM compatibility
+  (with-filter (iokit-registry-entry-class "IOPlatformDevice")
+    (allow iokit-get-properties
+      (iokit-property "product-id")
+      (iokit-property "soc-generation")
+      (iokit-property "IORegistryEntryPropertyKeys")
+      (iokit-property "ean-storage-present")))
+  (with-filter (iokit-registry-entry-class "IOService")
+    (allow iokit-get-properties
+      (iokit-property "housing-color")
+      (iokit-property "syscfg-v2-data")))
+
+  (allow iokit-set-properties
+    (require-all
+      (iokit-connection "IODisplay")
+        (require-any
+          (iokit-property "brightness"
+                          "linear-brightness"
+                          "commit"
+                          "rgcs"
+                          "ggcs"
+                          "bgcs"))))
+
+  (allow iokit-open
+    (iokit-connection "IOAccelerator")
+    (iokit-user-client-class "AppleIntelMEUserClient")
+    (iokit-user-client-class "AppleSNBFBUserClient")
+    (iokit-user-client-class "IOAccelerationUserClient")
+    (iokit-user-client-class "IOSurfaceRootUserClient")
+    (iokit-user-client-class "IOSurfaceSendRight")
+    (iokit-user-client-class "IOFramebufferSharedUserClient")
+    (iokit-user-client-class "AGPMClient")
+    (iokit-user-client-class "IOHIDParamUserClient")
+    (iokit-user-client-class "RootDomainUserClient")
+    (iokit-user-client-class "AppleMGPUPowerControlClient")
+    (iokit-user-client-class "AppleGraphicsControlClient")
+    (iokit-user-client-class "AppleGraphicsPolicyClient"))
+
+  ; Fonts
+  (allow file-read*
+    (subpath "/Library/Fonts")
+    (subpath "/Library/Application Support/Apple/Fonts")
+    (home-subpath "/Library/Fonts")
+    ; Allow read access to paths allowed via sandbox extensions.
+    ; This is needed for fonts in non-standard locations normally
+    ; due to third party font managers. The extensions are
+    ; automatically issued by the font server in response to font
+    ; API calls.
+    (extension "com.apple.app-sandbox.read"))
+  ; Fonts may continue to work without explicitly allowing these
+  ; services because, at present, connections are made to the services
+  ; before the sandbox is enabled as a side-effect of some API calls.
+  (allow mach-lookup
+    (global-name "com.apple.fonts")
+    (global-name "com.apple.FontObjectsServer"))
+
+  (if (string=? isRosettaTranslated "TRUE")
+    (allow file-map-executable (subpath "/private/var/db/oah")))
+
+
+  (allow mach-lookup
+    (global-name "com.apple.windowserver.active"))
+
+
+Sandbox error: sandbox_init() failed with error "line 146: require-all with several enforced filters is not supported"
+2026-12-05 21:37:16.461 firefox[214] NSApplication: published 1 menu items for 2 windows to the menu bar
+objc[244]: Class _TtC10Foundation21NSKeyValueObservation is implemented in both /usr/lib/libPDFoundationLegacy.dylib (0x11ccf5530) and /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (0x112989308). One of the two will be used. Which one is undefined.
+[Parent 214, IPC I/O Parent] WARNING: process 232 exited on signal 11: file checkouts/gecko/ipc/chromium/src/chrome/common/process_watcher_posix_sigchld.cc:161
+objc[257]: Class _TtC10Foundation21NSKeyValueObservation is implemented in both /usr/lib/libPDFoundationLegacy.dylib (0x11d900530) and /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (0x115d3d308). One of the two will be used. Which one is undefined.
+profile: 
+  (version 1)
+
+  (define shouldLog (param "SHOULD_LOG"))
+  (define appPath (param "APP_PATH"))
+  (define userCacheDir (param "DARWIN_USER_CACHE_DIR"))
+  (define bundleIDCacheDir (param "BUNDLE_ID_CACHE_DIR"))
+  (define homePath (param "HOME_PATH"))
+  (define crashPort (param "CRASH_PORT"))
+  (define macosVersion (string->number (param "MAC_OS_VERSION")))
+  (define isRosettaTranslated (param "IS_ROSETTA_TRANSLATED"))
+  (define allowRemoteAppleImageIO (param "ALLOW_REMOTE_APPLE_IMAGEIO"))
+
+  (define (moz-deny feature)
+    (if (string=? shouldLog "TRUE")
+      (deny feature)
+      (deny feature (with no-log))))
+
+  (moz-deny default)
+  (moz-deny process-info*)
+  (moz-deny nvram*)
+  (moz-deny iokit-get-properties)
+  (moz-deny file-map-executable)
+
+  (allow process-info-pidinfo process-info-setcontrol (target self))
+  (allow user-preference-read)
+  (allow file-read-metadata (subpath "/"))
+  (allow file-map-executable file-read*
+    (subpath "/System")
+    (subpath "/usr/lib")
+    (subpath "/Library/GPUBundles")
+    (subpath appPath))
+
+  (allow signal (target self))
+  (allow file-read*
+    (literal "/dev/random")
+    (literal "/dev/urandom")
+    (subpath "/usr/share/icu"))
+
+  (if (string? crashPort)
+    (allow mach-lookup (global-name crashPort)))
+
+  (allow sysctl-read
+    (sysctl-name-regex #"^sysctl\.")
+    (sysctl-name "kern.ostype")
+    (sysctl-name "kern.osversion")
+    (sysctl-name "kern.osrelease")
+    (sysctl-name "kern.osproductversion")
+    (sysctl-name "kern.version")
+    (sysctl-name "kern.hostname")
+    (sysctl-name "kern.hv_vmm_present")
+    (sysctl-name "hw.machine")
+    (sysctl-name "hw.memsize")
+    (sysctl-name "hw.model")
+    (sysctl-name "hw.ncpu")
+    (sysctl-name "hw.activecpu")
+    (sysctl-name "hw.byteorder")
+    (sysctl-name "hw.pagesize_compat")
+    (sysctl-name "hw.logicalcpu_max")
+    (sysctl-name "hw.physicalcpu_max")
+    (sysctl-name "hw.busfrequency_compat")
+    (sysctl-name "hw.busfrequency_max")
+    (sysctl-name "hw.cpufrequency")
+    (sysctl-name "hw.cpufrequency_compat")
+    (sysctl-name "hw.cpufrequency_max")
+    (sysctl-name "hw.l2cachesize")
+    (sysctl-name "hw.l3cachesize")
+    (sysctl-name "hw.cachelinesize")
+    (sysctl-name "hw.cachelinesize_compat")
+    (sysctl-name "hw.tbfrequency_compat")
+    (sysctl-name "hw.vectorunit")
+    (sysctl-name "hw.optional.sse2")
+    (sysctl-name "hw.optional.sse3")
+    (sysctl-name "hw.optional.sse4_1")
+    (sysctl-name "hw.optional.sse4_2")
+    (sysctl-name "hw.optional.avx1_0")
+    (sysctl-name "hw.optional.avx2_0")
+    (sysctl-name "hw.optional.avx512f")
+    (sysctl-name "hw.optional.avx512bw")
+    (sysctl-name "machdep.cpu.vendor")
+    (sysctl-name "machdep.cpu.family")
+    (sysctl-name "machdep.cpu.model")
+    (sysctl-name "machdep.cpu.stepping")
+    (sysctl-name "machdep.ptrauth_enabled")
+    (sysctl-name "debug.intel.gstLevelGST")
+    (sysctl-name "debug.intel.gstLoaderControl")
+    (sysctl-name "hw.perflevel0.logicalcpu")
+    (sysctl-name "hw.perflevel0.physicalcpu")
+    (sysctl-name "hw.perflevel0.physicalcpu_max")
+    (sysctl-name "hw.perflevel0.logicalcpu")
+    (sysctl-name "hw.perflevel0.logicalcpu_max")
+    (sysctl-name "hw.perflevel0.l1icachesize")
+    (sysctl-name "hw.perflevel0.l1dcachesize")
+    (sysctl-name "hw.perflevel0.l2cachesize")
+    (sysctl-name "hw.perflevel0.cpusperl2")
+    (sysctl-name "hw.perflevel0.name")
+    (sysctl-name "hw.perflevel1.logicalcpu")
+    (sysctl-name "hw.perflevel1.physicalcpu")
+    (sysctl-name "hw.perflevel1.physicalcpu_max")
+    (sysctl-name "hw.perflevel1.logicalcpu")
+    (sysctl-name "hw.perflevel1.logicalcpu_max")
+    (sysctl-name "hw.perflevel1.l1icachesize")
+    (sysctl-name "hw.perflevel1.l1dcachesize")
+    (sysctl-name "hw.perflevel1.l2cachesize")
+    (sysctl-name "hw.perflevel1.cpusperl2")
+    (sysctl-name "hw.perflevel1.name"))
+
+  (allow mach-lookup
+    (global-name "com.apple.system.opendirectoryd.libinfo")
+    (global-name "com.apple.system.opendirectoryd.membership")
+    (global-name "com.apple.CoreServices.coreservicesd")
+    (global-name "com.apple.lsd.mapdb")
+    ; Graphics
+    (global-name "com.apple.CARenderServer")
+    (global-name "com.apple.MTLCompilerService")
+    (global-name "com.apple.CoreDisplay.master")
+    (global-name "com.apple.CoreDisplay.Notification")
+    (global-name "com.apple.cvmsServ"))
+
+  (if (string=? allowRemoteAppleImageIO "TRUE")
+    (allow mach-lookup
+      (global-name "com.apple.ImageIOXPCService")))
+
+  ; Allow access to defaults services
+  (allow mach-lookup
+    (global-name "com.apple.cfprefsd.agent")
+    (global-name "com.apple.cfprefsd.daemon"))
+  (allow ipc-posix-shm-read-data
+    (ipc-posix-name-regex #"^apple\.cfprefs\..*"))
+
+  (define (home-subpath home-relative-subpath)
+    (subpath (string-append homePath home-relative-subpath)))
+
+  (allow file-read*
+    (subpath "/Library/ColorSync/Profiles")
+    (literal "/")
+    (literal "/private/tmp")
+    (literal "/private/var/tmp")
+    (home-subpath "/Library/Colors")
+    (home-subpath "/Library/ColorSync/Profiles"))
+
+  (allow file-read* (subpath "/private/var/db/CVMS"))
+
+  ; Allow creation of the bundle ID cache directory and files within.
+  (allow file-read* file-write*
+    (require-all
+      (require-not (vnode-type SYMLINK))
+      (subpath bundleIDCacheDir)))
+
+  ; Allow issuing sandbox extensions for the MTLCompilerService process
+  ; to be able to read and write files in the bundle ID cache dir in the
+  ; "com.apple.{metalfe,gpuarchiver}" subdirectories. Only observed
+  ; to be needed on macOS 14 and earlier versions.
+  (if (<= macosVersion 1500)
+    (allow file-issue-extension
+      (require-all
+        (extension-class "com.apple.app-sandbox.read-write")
+        (require-not (vnode-type SYMLINK))
+        (require-any
+          (subpath (string-append bundleIDCacheDir "/com.apple.metalfe"))
+          (subpath (string-append bundleIDCacheDir "/com.apple.gpuarchiver"))))))
+
+  (allow iokit-get-properties
+    (iokit-property "board-id")
+    (iokit-property "product-id")
+    (iokit-property "class-code")
+    (iokit-property "vendor-id")
+    (iokit-property "device-id")
+    (iokit-property "IODVDBundleName")
+    (iokit-property "IOGLBundleName")
+    (iokit-property "IOGVACodec")
+    (iokit-property "IOGVAHEVCDecode")
+    (iokit-property "IOAVDHEVCDecodeCapabilities")
+    (iokit-property "IOGVAHEVCEncode")
+    (iokit-property "IOGVAXDecode")
+    (iokit-property "IOAVDAV1DecodeCapabilities")
+    (iokit-property "IOPCITunnelled")
+    (iokit-property "IOVARendererID")
+    (iokit-property "MetalPluginName")
+    (iokit-property "MetalPluginClassName")
+    (iokit-property "gpu-core-count"))
+
+  ; VM compatibility
+  (with-filter (iokit-registry-entry-class "IOPlatformDevice")
+    (allow iokit-get-properties
+      (iokit-property "product-id")
+      (iokit-property "soc-generation")
+      (iokit-property "IORegistryEntryPropertyKeys")
+      (iokit-property "ean-storage-present")))
+  (with-filter (iokit-registry-entry-class "IOService")
+    (allow iokit-get-properties
+      (iokit-property "housing-color")
+      (iokit-property "syscfg-v2-data")))
+
+  (allow iokit-set-properties
+    (require-all
+      (iokit-connection "IODisplay")
+        (require-any
+          (iokit-property "brightness"
+                          "linear-brightness"
+                          "commit"
+                          "rgcs"
+                          "ggcs"
+                          "bgcs"))))
+
+  (allow iokit-open
+    (iokit-connection "IOAccelerator")
+    (iokit-user-client-class "AppleIntelMEUserClient")
+    (iokit-user-client-class "AppleSNBFBUserClient")
+    (iokit-user-client-class "IOAccelerationUserClient")
+    (iokit-user-client-class "IOSurfaceRootUserClient")
+    (iokit-user-client-class "IOSurfaceSendRight")
+    (iokit-user-client-class "IOFramebufferSharedUserClient")
+    (iokit-user-client-class "AGPMClient")
+    (iokit-user-client-class "IOHIDParamUserClient")
+    (iokit-user-client-class "RootDomainUserClient")
+    (iokit-user-client-class "AppleMGPUPowerControlClient")
+    (iokit-user-client-class "AppleGraphicsControlClient")
+    (iokit-user-client-class "AppleGraphicsPolicyClient"))
+
+  ; Fonts
+  (allow file-read*
+    (subpath "/Library/Fonts")
+    (subpath "/Library/Application Support/Apple/Fonts")
+    (home-subpath "/Library/Fonts")
+    ; Allow read access to paths allowed via sandbox extensions.
+    ; This is needed for fonts in non-standard locations normally
+    ; due to third party font managers. The extensions are
+    ; automatically issued by the font server in response to font
+    ; API calls.
+    (extension "com.apple.app-sandbox.read"))
+  ; Fonts may continue to work without explicitly allowing these
+  ; services because, at present, connections are made to the services
+  ; before the sandbox is enabled as a side-effect of some API calls.
+  (allow mach-lookup
+    (global-name "com.apple.fonts")
+    (global-name "com.apple.FontObjectsServer"))
+
+  (if (string=? isRosettaTranslated "TRUE")
+    (allow file-map-executable (subpath "/private/var/db/oah")))
+
+
+  (allow mach-lookup
+    (global-name "com.apple.windowserver.active"))
+
+
+Sandbox error: sandbox_init() failed with error "line 146: require-all with several enforced filters is not supported"
+[Parent 214, IPC I/O Parent] WARNING: process 257 exited on signal 11: file checkouts/gecko/ipc/chromium/src/chrome/common/process_watcher_posix_sigchld.cc:161
+objc[267]: Class _TtC10Foundation21NSKeyValueObservation is implemented in both /usr/lib/libPDFoundationLegacy.dylib (0x11d728530) and /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (0x106478308). One of the two will be used. Which one is undefined.
+profile: 
+  (version 1)
+
+  (define shouldLog (param "SHOULD_LOG"))
+  (define appPath (param "APP_PATH"))
+  (define userCacheDir (param "DARWIN_USER_CACHE_DIR"))
+  (define bundleIDCacheDir (param "BUNDLE_ID_CACHE_DIR"))
+  (define homePath (param "HOME_PATH"))
+  (define crashPort (param "CRASH_PORT"))
+  (define macosVersion (string->number (param "MAC_OS_VERSION")))
+  (define isRosettaTranslated (param "IS_ROSETTA_TRANSLATED"))
+  (define allowRemoteAppleImageIO (param "ALLOW_REMOTE_APPLE_IMAGEIO"))
+
+  (define (moz-deny feature)
+    (if (string=? shouldLog "TRUE")
+      (deny feature)
+      (deny feature (with no-log))))
+
+  (moz-deny default)
+  (moz-deny process-info*)
+  (moz-deny nvram*)
+  (moz-deny iokit-get-properties)
+  (moz-deny file-map-executable)
+
+  (allow process-info-pidinfo process-info-setcontrol (target self))
+  (allow user-preference-read)
+  (allow file-read-metadata (subpath "/"))
+  (allow file-map-executable file-read*
+    (subpath "/System")
+    (subpath "/usr/lib")
+    (subpath "/Library/GPUBundles")
+    (subpath appPath))
+
+  (allow signal (target self))
+  (allow file-read*
+    (literal "/dev/random")
+    (literal "/dev/urandom")
+    (subpath "/usr/share/icu"))
+
+  (if (string? crashPort)
+    (allow mach-lookup (global-name crashPort)))
+
+  (allow sysctl-read
+    (sysctl-name-regex #"^sysctl\.")
+    (sysctl-name "kern.ostype")
+    (sysctl-name "kern.osversion")
+    (sysctl-name "kern.osrelease")
+    (sysctl-name "kern.osproductversion")
+    (sysctl-name "kern.version")
+    (sysctl-name "kern.hostname")
+    (sysctl-name "kern.hv_vmm_present")
+    (sysctl-name "hw.machine")
+    (sysctl-name "hw.memsize")
+    (sysctl-name "hw.model")
+    (sysctl-name "hw.ncpu")
+    (sysctl-name "hw.activecpu")
+    (sysctl-name "hw.byteorder")
+    (sysctl-name "hw.pagesize_compat")
+    (sysctl-name "hw.logicalcpu_max")
+    (sysctl-name "hw.physicalcpu_max")
+    (sysctl-name "hw.busfrequency_compat")
+    (sysctl-name "hw.busfrequency_max")
+    (sysctl-name "hw.cpufrequency")
+    (sysctl-name "hw.cpufrequency_compat")
+    (sysctl-name "hw.cpufrequency_max")
+    (sysctl-name "hw.l2cachesize")
+    (sysctl-name "hw.l3cachesize")
+    (sysctl-name "hw.cachelinesize")
+    (sysctl-name "hw.cachelinesize_compat")
+    (sysctl-name "hw.tbfrequency_compat")
+    (sysctl-name "hw.vectorunit")
+    (sysctl-name "hw.optional.sse2")
+    (sysctl-name "hw.optional.sse3")
+    (sysctl-name "hw.optional.sse4_1")
+    (sysctl-name "hw.optional.sse4_2")
+    (sysctl-name "hw.optional.avx1_0")
+    (sysctl-name "hw.optional.avx2_0")
+    (sysctl-name "hw.optional.avx512f")
+    (sysctl-name "hw.optional.avx512bw")
+    (sysctl-name "machdep.cpu.vendor")
+    (sysctl-name "machdep.cpu.family")
+    (sysctl-name "machdep.cpu.model")
+    (sysctl-name "machdep.cpu.stepping")
+    (sysctl-name "machdep.ptrauth_enabled")
+    (sysctl-name "debug.intel.gstLevelGST")
+    (sysctl-name "debug.intel.gstLoaderControl")
+    (sysctl-name "hw.perflevel0.logicalcpu")
+    (sysctl-name "hw.perflevel0.physicalcpu")
+    (sysctl-name "hw.perflevel0.physicalcpu_max")
+    (sysctl-name "hw.perflevel0.logicalcpu")
+    (sysctl-name "hw.perflevel0.logicalcpu_max")
+    (sysctl-name "hw.perflevel0.l1icachesize")
+    (sysctl-name "hw.perflevel0.l1dcachesize")
+    (sysctl-name "hw.perflevel0.l2cachesize")
+    (sysctl-name "hw.perflevel0.cpusperl2")
+    (sysctl-name "hw.perflevel0.name")
+    (sysctl-name "hw.perflevel1.logicalcpu")
+    (sysctl-name "hw.perflevel1.physicalcpu")
+    (sysctl-name "hw.perflevel1.physicalcpu_max")
+    (sysctl-name "hw.perflevel1.logicalcpu")
+    (sysctl-name "hw.perflevel1.logicalcpu_max")
+    (sysctl-name "hw.perflevel1.l1icachesize")
+    (sysctl-name "hw.perflevel1.l1dcachesize")
+    (sysctl-name "hw.perflevel1.l2cachesize")
+    (sysctl-name "hw.perflevel1.cpusperl2")
+    (sysctl-name "hw.perflevel1.name"))
+
+  (allow mach-lookup
+    (global-name "com.apple.system.opendirectoryd.libinfo")
+    (global-name "com.apple.system.opendirectoryd.membership")
+    (global-name "com.apple.CoreServices.coreservicesd")
+    (global-name "com.apple.lsd.mapdb")
+    ; Graphics
+    (global-name "com.apple.CARenderServer")
+    (global-name "com.apple.MTLCompilerService")
+    (global-name "com.apple.CoreDisplay.master")
+    (global-name "com.apple.CoreDisplay.Notification")
+    (global-name "com.apple.cvmsServ"))
+
+  (if (string=? allowRemoteAppleImageIO "TRUE")
+    (allow mach-lookup
+      (global-name "com.apple.ImageIOXPCService")))
+
+  ; Allow access to defaults services
+  (allow mach-lookup
+    (global-name "com.apple.cfprefsd.agent")
+    (global-name "com.apple.cfprefsd.daemon"))
+  (allow ipc-posix-shm-read-data
+    (ipc-posix-name-regex #"^apple\.cfprefs\..*"))
+
+  (define (home-subpath home-relative-subpath)
+    (subpath (string-append homePath home-relative-subpath)))
+
+  (allow file-read*
+    (subpath "/Library/ColorSync/Profiles")
+    (literal "/")
+    (literal "/private/tmp")
+    (literal "/private/var/tmp")
+    (home-subpath "/Library/Colors")
+    (home-subpath "/Library/ColorSync/Profiles"))
+
+  (allow file-read* (subpath "/private/var/db/CVMS"))
+
+  ; Allow creation of the bundle ID cache directory and files within.
+  (allow file-read* file-write*
+    (require-all
+      (require-not (vnode-type SYMLINK))
+      (subpath bundleIDCacheDir)))
+
+  ; Allow issuing sandbox extensions for the MTLCompilerService process
+  ; to be able to read and write files in the bundle ID cache dir in the
+  ; "com.apple.{metalfe,gpuarchiver}" subdirectories. Only observed
+  ; to be needed on macOS 14 and earlier versions.
+  (if (<= macosVersion 1500)
+    (allow file-issue-extension
+      (require-all
+        (extension-class "com.apple.app-sandbox.read-write")
+        (require-not (vnode-type SYMLINK))
+        (require-any
+          (subpath (string-append bundleIDCacheDir "/com.apple.metalfe"))
+          (subpath (string-append bundleIDCacheDir "/com.apple.gpuarchiver"))))))
+
+  (allow iokit-get-properties
+    (iokit-property "board-id")
+    (iokit-property "product-id")
+    (iokit-property "class-code")
+    (iokit-property "vendor-id")
+    (iokit-property "device-id")
+    (iokit-property "IODVDBundleName")
+    (iokit-property "IOGLBundleName")
+    (iokit-property "IOGVACodec")
+    (iokit-property "IOGVAHEVCDecode")
+    (iokit-property "IOAVDHEVCDecodeCapabilities")
+    (iokit-property "IOGVAHEVCEncode")
+    (iokit-property "IOGVAXDecode")
+    (iokit-property "IOAVDAV1DecodeCapabilities")
+    (iokit-property "IOPCITunnelled")
+    (iokit-property "IOVARendererID")
+    (iokit-property "MetalPluginName")
+    (iokit-property "MetalPluginClassName")
+    (iokit-property "gpu-core-count"))
+
+  ; VM compatibility
+  (with-filter (iokit-registry-entry-class "IOPlatformDevice")
+    (allow iokit-get-properties
+      (iokit-property "product-id")
+      (iokit-property "soc-generation")
+      (iokit-property "IORegistryEntryPropertyKeys")
+      (iokit-property "ean-storage-present")))
+  (with-filter (iokit-registry-entry-class "IOService")
+    (allow iokit-get-properties
+      (iokit-property "housing-color")
+      (iokit-property "syscfg-v2-data")))
+
+  (allow iokit-set-properties
+    (require-all
+      (iokit-connection "IODisplay")
+        (require-any
+          (iokit-property "brightness"
+                          "linear-brightness"
+                          "commit"
+                          "rgcs"
+                          "ggcs"
+                          "bgcs"))))
+
+  (allow iokit-open
+    (iokit-connection "IOAccelerator")
+    (iokit-user-client-class "AppleIntelMEUserClient")
+    (iokit-user-client-class "AppleSNBFBUserClient")
+    (iokit-user-client-class "IOAccelerationUserClient")
+    (iokit-user-client-class "IOSurfaceRootUserClient")
+    (iokit-user-client-class "IOSurfaceSendRight")
+    (iokit-user-client-class "IOFramebufferSharedUserClient")
+    (iokit-user-client-class "AGPMClient")
+    (iokit-user-client-class "IOHIDParamUserClient")
+    (iokit-user-client-class "RootDomainUserClient")
+    (iokit-user-client-class "AppleMGPUPowerControlClient")
+    (iokit-user-client-class "AppleGraphicsControlClient")
+    (iokit-user-client-class "AppleGraphicsPolicyClient"))
+
+  ; Fonts
+  (allow file-read*
+    (subpath "/Library/Fonts")
+    (subpath "/Library/Application Support/Apple/Fonts")
+    (home-subpath "/Library/Fonts")
+    ; Allow read access to paths allowed via sandbox extensions.
+    ; This is needed for fonts in non-standard locations normally
+    ; due to third party font managers. The extensions are
+    ; automatically issued by the font server in response to font
+    ; API calls.
+    (extension "com.apple.app-sandbox.read"))
+  ; Fonts may continue to work without explicitly allowing these
+  ; services because, at present, connections are made to the services
+  ; before the sandbox is enabled as a side-effect of some API calls.
+  (allow mach-lookup
+    (global-name "com.apple.fonts")
+    (global-name "com.apple.FontObjectsServer"))
+
+  (if (string=? isRosettaTranslated "TRUE")
+    (allow file-map-executable (subpath "/private/var/db/oah")))
+
+
+  (allow mach-lookup
+    (global-name "com.apple.windowserver.active"))
+
+
+Sandbox error: sandbox_init() failed with error "line 146: require-all with several enforced filters is not supported"
+[GFX1-]: Fallback SW-WR, disable remote canvas
+[GFX1-]: Failed to launch GPU process after 3 attempts
+[Parent 214, IPC I/O Parent] WARNING: process 267 exited on signal 11: file checkouts/gecko/ipc/chromium/src/chrome/common/process_watcher_posix_sigchld.cc:161
+Fontconfig error: Cannot load default config file: Unable to open /etc/fonts/fonts.conf
+Fontconfig error: "memory", line 6: no element found
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+objc[276]: Class _TtC10Foundation21NSKeyValueObservation is implemented in both /usr/lib/libPDFoundationLegacy.dylib (0x127efb530) and /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (0x11c57d308). One of the two will be used. Which one is undefined.
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+Fontconfig error: Cannot load default config file: Unable to open /etc/fonts/fonts.conf
+Fontconfig error: "memory", line 6: no element found
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+2026-12-05 21:37:59.833 firefox[214] NSApplication: published 9 menu items for 2 windows to the menu bar
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+2026-12-05 21:38:04.574 firefox[214] NSApplication: published 9 menu items for 3 windows to the menu bar
+Exiting due to channel error.
+
+OPENMAC_RESULT firefox window 124
+
+OPENMAC_TEST firefox render
+OPENMAC_PID firefox render 290
+ERROR: [firefox:290] EXC_GUARD AST: type=0x1 flavor=0x40000 target=0xa03 code=0x2004000000000a03 subcode=0x100000000000013
+ERROR: [firefox:290] EXC_GUARD AST: type=0x1 flavor=0x40000 target=0xa03 code=0x2004000000000a03 subcode=0x100000000000013
+ERROR: [firefox:290] EXC_GUARD AST: type=0x1 flavor=0x40000 target=0xa03 code=0x2004000000000a03 subcode=0x100000000000013
+ERROR: [firefox:290] EXC_GUARD AST: type=0x1 flavor=0x40000 target=0xa03 code=0x2004000000000a03 subcode=0x100000000000013
+ERROR: [firefox:290] EXC_GUARD AST: type=0x1 flavor=0x40000 target=0xa03 code=0x2004000000000a03 subcode=0x100000000000013
+ERROR: [firefox:290] EXC_GUARD AST: type=0x1 flavor=0x40000 target=0xa03 code=0x2004000000000a03 subcode=0x100000000000013
+Sandbox: plugin-container(302) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(302) deny file-read-data /etc/passwd
+Sandbox: plugin-container(302) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(302) deny file-read-data /etc/passwd
+Sandbox: plugin-container(302) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(302) deny file-read-data /etc/passwd
+Sandbox: plugin-container(302) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(302) deny file-read-data /etc/passwd
+Sandbox: plugin-container(302) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(302) deny file-read-data /etc/passwd
+Sandbox: plugin-container(302) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(302) deny file-read-data /etc/passwd
+Sandbox: plugin-container(302) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(302) deny file-read-data /etc/passwd
+Sandbox: plugin-container(302) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(302) deny file-read-data /etc/passwd
+Sandbox: plugin-container(302) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(302) deny file-read-data /etc/passwd
+Sandbox: plugin-container(302) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(302) deny file-read-data /etc/passwd
+Sandbox: plugin-container(302) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(302) deny file-read-data /etc/passwd
+Sandbox: plugin-container(302) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(302) deny file-read-data /etc/passwd
+Sandbox: plugin-container(302) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(302) deny file-read-data /etc/passwd
+Sandbox: plugin-container(302) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(302) deny file-read-data /etc/passwd
+Sandbox: plugin-container(302) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(302) deny file-read-data /etc/passwd
+Sandbox: plugin-container(302) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(302) deny file-read-data /etc/passwd
+Sandbox: plugin-container(302) deny file-read-data /etc/fonts/fonts.conf
+Sandbox: plugin-container(305) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(305) deny file-read-data /etc/passwd
+Sandbox: plugin-container(305) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(305) deny file-read-data /etc/passwd
+Sandbox: plugin-container(305) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(305) deny file-read-data /etc/passwd
+Sandbox: plugin-container(305) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(305) deny file-read-data /etc/passwd
+Sandbox: plugin-container(305) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(305) deny file-read-data /etc/passwd
+Sandbox: plugin-container(305) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(305) deny file-read-data /etc/passwd
+Sandbox: plugin-container(305) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(305) deny file-read-data /etc/passwd
+Sandbox: plugin-container(305) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(305) deny file-read-data /etc/passwd
+Sandbox: plugin-container(305) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(305) deny file-read-data /etc/passwd
+Sandbox: plugin-container(305) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(305) deny file-read-data /etc/passwd
+Sandbox: plugin-container(305) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(305) deny file-read-data /etc/passwd
+Sandbox: plugin-container(305) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(305) deny file-read-data /etc/passwd
+Sandbox: plugin-container(305) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(305) deny file-read-data /etc/passwd
+Sandbox: plugin-container(305) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(305) deny file-read-data /etc/passwd
+Sandbox: plugin-container(305) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(305) deny file-read-data /etc/passwd
+Sandbox: plugin-container(305) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(305) deny file-read-data /etc/passwd
+Sandbox: plugin-container(305) deny file-read-data /Library/Preferences/.GlobalPreferences.plist
+Sandbox: plugin-container(302) deny file-read-data /etc/fonts/fonts.conf
+Sandbox: plugin-container(316) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(316) deny file-read-data /etc/passwd
+Sandbox: plugin-container(316) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(316) deny file-read-data /etc/passwd
+Sandbox: plugin-container(316) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(316) deny file-read-data /etc/passwd
+Sandbox: plugin-container(316) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(316) deny file-read-data /etc/passwd
+Sandbox: plugin-container(316) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(316) deny file-read-data /etc/passwd
+Sandbox: plugin-container(316) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(316) deny file-read-data /etc/passwd
+Sandbox: plugin-container(316) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(316) deny file-read-data /etc/passwd
+Sandbox: plugin-container(316) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(316) deny file-read-data /etc/passwd
+Sandbox: plugin-container(316) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(316) deny file-read-data /etc/passwd
+Sandbox: plugin-container(316) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(316) deny file-read-data /etc/passwd
+Sandbox: plugin-container(316) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(316) deny file-read-data /etc/passwd
+Sandbox: plugin-container(316) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(316) deny file-read-data /etc/passwd
+Sandbox: plugin-container(316) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(316) deny file-read-data /etc/passwd
+Sandbox: plugin-container(316) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(316) deny file-read-data /etc/passwd
+Sandbox: plugin-container(316) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(316) deny file-read-data /etc/passwd
+Sandbox: plugin-container(316) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(316) deny file-read-data /etc/passwd
+Sandbox: plugin-container(316) deny file-read-data /etc/fonts/fonts.conf
+Sandbox: plugin-container(320) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(320) deny file-read-data /etc/passwd
+Sandbox: plugin-container(320) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(320) deny file-read-data /etc/passwd
+Sandbox: plugin-container(320) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(320) deny file-read-data /etc/passwd
+Sandbox: plugin-container(320) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(320) deny file-read-data /etc/passwd
+Sandbox: plugin-container(320) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(320) deny file-read-data /etc/passwd
+Sandbox: plugin-container(320) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(320) deny file-read-data /etc/passwd
+Sandbox: plugin-container(320) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(320) deny file-read-data /etc/passwd
+Sandbox: plugin-container(320) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(320) deny file-read-data /etc/passwd
+Sandbox: plugin-container(320) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(320) deny file-read-data /etc/passwd
+Sandbox: plugin-container(320) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(320) deny file-read-data /etc/passwd
+Sandbox: plugin-container(320) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(320) deny file-read-data /etc/passwd
+Sandbox: plugin-container(320) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(320) deny file-read-data /etc/passwd
+Sandbox: plugin-container(320) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(320) deny file-read-data /etc/passwd
+Sandbox: plugin-container(320) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(320) deny file-read-data /etc/passwd
+Sandbox: plugin-container(320) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(320) deny file-read-data /etc/passwd
+Sandbox: plugin-container(320) deny file-read-data /etc/master.passwd
+Sandbox: plugin-container(320) deny file-read-data /etc/passwd
+Sandbox: plugin-container(316) deny file-read-data /etc/fonts/fonts.conf
+Sandbox: plugin-container(320) deny file-read-data /etc/fonts/fonts.conf
+Sandbox: plugin-container(320) deny file-read-data /etc/fonts/fonts.conf
+objc[290]: Class _TtC10Foundation21NSKeyValueObservation is implemented in both /usr/lib/libPDFoundationLegacy.dylib (0x114c26530) and /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (0x114752308). One of the two will be used. Which one is undefined.
+*** You are running in headless mode.
+2026-12-05 21:38:12.335 firefox[290] *** Unknown color catalog Basic; using built-in colours
+2026-12-05 21:38:20.606 firefox[290] NSApplication: published 1 menu items for 1 windows to the menu bar
+objc[302]: Class _TtC10Foundation21NSKeyValueObservation is implemented in both /usr/lib/libPDFoundationLegacy.dylib (0x120b78530) and /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (0x10b72d308). One of the two will be used. Which one is undefined.
+Fontconfig error: Cannot load default config file: Unable to open /etc/fonts/fonts.conf
+Fontconfig error: "memory", line 6: no element found
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+objc[305]: Class _TtC10Foundation21NSKeyValueObservation is implemented in both /usr/lib/libPDFoundationLegacy.dylib (0x12837a530) and /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (0x11b8ba308). One of the two will be used. Which one is undefined.
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+Fontconfig error: Cannot load default config file: Unable to open /etc/fonts/fonts.conf
+Fontconfig error: "memory", line 6: no element found
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+objc[310]: Class _TtC10Foundation21NSKeyValueObservation is implemented in both /usr/lib/libPDFoundationLegacy.dylib (0x114b62530) and /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (0x11416e308). One of the two will be used. Which one is undefined.
+objc[316]: Class _TtC10Foundation21NSKeyValueObservation is implemented in both /usr/lib/libPDFoundationLegacy.dylib (0x11456b530) and /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (0x113b77308). One of the two will be used. Which one is undefined.
+Fontconfig error: Cannot load default config file: Unable to open /etc/fonts/fonts.conf
+Fontconfig error: "memory", line 6: no element found
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+objc[320]: Class _TtC10Foundation21NSKeyValueObservation is implemented in both /usr/lib/libPDFoundationLegacy.dylib (0x116039530) and /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (0x112aee308). One of the two will be used. Which one is undefined.
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+Fontconfig error: Cannot load default config file: Unable to open /etc/fonts/fonts.conf
+Fontconfig error: "memory", line 6: no element found
+
+Fontconfig error: No writable cache directories
+Fontconfig error: Cannot load default config file: Unable to open /etc/fonts/fonts.conf
+Fontconfig error: "memory", line 6: no element found
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+Fontconfig error: Cannot load default config file: Unable to open /etc/fonts/fonts.conf
+Fontconfig error: "memory", line 6: no element found
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+Fontconfig error: No writable cache directories
+
+OPENMAC_RESULT firefox render 1
+OPENMAC_PROBE_COMPLETE

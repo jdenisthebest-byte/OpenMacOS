@@ -1,0 +1,192 @@
+0 DEB 1289.425
+0 0.9 fast extract 137.664
+0 0.9 fast verify 219.371
+0 0.9 fast range 302.781
+0 2.0 beta fast extract 117.466
+0 2.0 beta fast verify 112.622
+0 2.0 beta fast range 31.129
+0 0.9 compact extract 155.511
+0 0.9 compact verify 263.278
+0 0.9 compact range 405.887
+0 2.0 beta compact extract 197.657
+0 2.0 beta compact verify 153.784
+0 2.0 beta compact range 48.638
+1 0.9 fast extract 106.7
+1 0.9 fast verify 151.566
+1 0.9 fast range 172.902
+1 2.0 beta fast extract 138.824
+1 2.0 beta fast verify 103.965
+1 2.0 beta fast range 50.731
+1 0.9 compact extract 162.315
+1 0.9 compact verify 262.435
+1 0.9 compact range 209.644
+1 2.0 beta compact extract 140.24
+1 2.0 beta compact verify 131.265
+1 2.0 beta compact range 49.789
+1 DEB 960.569
+2 0.9 fast verify 158.194
+2 0.9 fast range 140.543
+2 2.0 beta fast extract 108.203
+2 2.0 beta fast verify 108.681
+2 2.0 beta fast range 32.299
+2 0.9 compact extract 236.52
+2 0.9 compact verify 349.339
+2 0.9 compact range 370.365
+2 2.0 beta compact extract 164.276
+2 2.0 beta compact verify 155.433
+2 2.0 beta compact range 68.955
+2 DEB 1238.414
+2 0.9 fast extract 157.386
+{
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "cpu_quota": "400000 100000",
+  "payload_bytes": 352489189,
+  "runs": 3,
+  "formats": {
+    "DEB": {
+      "bytes": 126258138,
+      "action": "extract",
+      "samples_ms": [
+        1289.425,
+        960.569,
+        1238.414
+      ],
+      "median_ms": 1238.414,
+      "best_ms": 960.569
+    },
+    "0.9 fast extract": {
+      "bytes": 122822257,
+      "action": "extract",
+      "samples_ms": [
+        137.664,
+        106.7,
+        157.386
+      ],
+      "median_ms": 137.664,
+      "best_ms": 106.7
+    },
+    "0.9 fast verify": {
+      "bytes": 122822257,
+      "action": "verify",
+      "samples_ms": [
+        219.371,
+        151.566,
+        158.194
+      ],
+      "median_ms": 158.194,
+      "best_ms": 151.566
+    },
+    "0.9 fast range": {
+      "bytes": 122822257,
+      "action": "range",
+      "samples_ms": [
+        302.781,
+        172.902,
+        140.543
+      ],
+      "median_ms": 172.902,
+      "best_ms": 140.543
+    },
+    "2.0 beta fast extract": {
+      "bytes": 122822257,
+      "action": "extract",
+      "samples_ms": [
+        117.466,
+        138.824,
+        108.203
+      ],
+      "median_ms": 117.466,
+      "best_ms": 108.203
+    },
+    "2.0 beta fast verify": {
+      "bytes": 122822257,
+      "action": "verify",
+      "samples_ms": [
+        112.622,
+        103.965,
+        108.681
+      ],
+      "median_ms": 108.681,
+      "best_ms": 103.965
+    },
+    "2.0 beta fast range": {
+      "bytes": 122822257,
+      "action": "range",
+      "samples_ms": [
+        31.129,
+        50.731,
+        32.299
+      ],
+      "median_ms": 32.299,
+      "best_ms": 31.129
+    },
+    "0.9 compact extract": {
+      "bytes": 114220888,
+      "action": "extract",
+      "samples_ms": [
+        155.511,
+        162.315,
+        236.52
+      ],
+      "median_ms": 162.315,
+      "best_ms": 155.511
+    },
+    "0.9 compact verify": {
+      "bytes": 114220888,
+      "action": "verify",
+      "samples_ms": [
+        263.278,
+        262.435,
+        349.339
+      ],
+      "median_ms": 263.278,
+      "best_ms": 262.435
+    },
+    "0.9 compact range": {
+      "bytes": 114220888,
+      "action": "range",
+      "samples_ms": [
+        405.887,
+        209.644,
+        370.365
+      ],
+      "median_ms": 370.365,
+      "best_ms": 209.644
+    },
+    "2.0 beta compact extract": {
+      "bytes": 114220888,
+      "action": "extract",
+      "samples_ms": [
+        197.657,
+        140.24,
+        164.276
+      ],
+      "median_ms": 164.276,
+      "best_ms": 140.24
+    },
+    "2.0 beta compact verify": {
+      "bytes": 114220888,
+      "action": "verify",
+      "samples_ms": [
+        153.784,
+        131.265,
+        155.433
+      ],
+      "median_ms": 153.784,
+      "best_ms": 131.265
+    },
+    "2.0 beta compact range": {
+      "bytes": 114220888,
+      "action": "range",
+      "samples_ms": [
+        48.638,
+        49.789,
+        68.955
+      ],
+      "median_ms": 49.789,
+      "best_ms": 48.638
+    }
+  },
+  "method": "Identical Chromium files and archives between engines. Fresh output directories; warm OS page cache; 4 workers; archive parse included, same Python process, module import overhead excluded from FMG; DEB subprocess included. All extracted file SHA-256 and executable bits compared outside timing. Full verification checks file and block CRC; 64 MiB range reads validate intersecting blocks and compare output SHA-256. No fsync or cold-cache measurement. No browser launch or XNU test."
+}

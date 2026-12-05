@@ -1,0 +1,311 @@
+{
+  "bundle": "NetNewsWire.app",
+  "identifier": "com.ranchero.NetNewsWire-Evergreen",
+  "version": "7.2.1",
+  "architecture": "x86_64",
+  "target": {
+    "platform": 1,
+    "minimum": "15.0.0"
+  },
+  "rpaths": [
+    "/usr/lib/swift",
+    "@executable_path/../Frameworks"
+  ],
+  "dependencies": [
+    {
+      "kind": "loader",
+      "path": "/usr/lib/dyld",
+      "status": "system-file",
+      "location": "/usr/lib/dyld"
+    },
+    {
+      "kind": "required",
+      "path": "/usr/lib/libc++.1.dylib",
+      "status": "system-file",
+      "location": "/usr/lib/libc++.1.dylib"
+    },
+    {
+      "kind": "required",
+      "path": "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+      "status": "system-file",
+      "location": "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation"
+    },
+    {
+      "kind": "required",
+      "path": "/usr/lib/libz.1.dylib",
+      "status": "system-file",
+      "location": "/usr/lib/libz.1.dylib"
+    },
+    {
+      "kind": "required",
+      "path": "@rpath/RSParser.framework/Versions/A/RSParser",
+      "status": "bundled",
+      "location": "@bundle/Contents/Frameworks/RSParser.framework/Versions/A/RSParser"
+    },
+    {
+      "kind": "required",
+      "path": "@rpath/SyncDatabase.framework/Versions/A/SyncDatabase",
+      "status": "bundled",
+      "location": "@bundle/Contents/Frameworks/SyncDatabase.framework/Versions/A/SyncDatabase"
+    },
+    {
+      "kind": "required",
+      "path": "@rpath/Sparkle.framework/Versions/B/Sparkle",
+      "status": "bundled",
+      "location": "@bundle/Contents/Frameworks/Sparkle.framework/Versions/B/Sparkle"
+    },
+    {
+      "kind": "required",
+      "path": "@rpath/Articles.framework/Versions/A/Articles",
+      "status": "bundled",
+      "location": "@bundle/Contents/Frameworks/Articles.framework/Versions/A/Articles"
+    },
+    {
+      "kind": "required",
+      "path": "@rpath/RSDatabase.framework/Versions/A/RSDatabase",
+      "status": "bundled",
+      "location": "@bundle/Contents/Frameworks/RSDatabase.framework/Versions/A/RSDatabase"
+    },
+    {
+      "kind": "required",
+      "path": "@rpath/RSTree.framework/Versions/A/RSTree",
+      "status": "bundled",
+      "location": "@bundle/Contents/Frameworks/RSTree.framework/Versions/A/RSTree"
+    },
+    {
+      "kind": "required",
+      "path": "@rpath/ArticlesDatabase.framework/Versions/A/ArticlesDatabase",
+      "status": "bundled",
+      "location": "@bundle/Contents/Frameworks/ArticlesDatabase.framework/Versions/A/ArticlesDatabase"
+    },
+    {
+      "kind": "required",
+      "path": "@rpath/Secrets.framework/Versions/A/Secrets",
+      "status": "bundled",
+      "location": "@bundle/Contents/Frameworks/Secrets.framework/Versions/A/Secrets"
+    },
+    {
+      "kind": "required",
+      "path": "@rpath/Account.framework/Versions/A/Account",
+      "status": "bundled",
+      "location": "@bundle/Contents/Frameworks/Account.framework/Versions/A/Account"
+    },
+    {
+      "kind": "required",
+      "path": "@rpath/ErrorLog.framework/Versions/A/ErrorLog",
+      "status": "bundled",
+      "location": "@bundle/Contents/Frameworks/ErrorLog.framework/Versions/A/ErrorLog"
+    },
+    {
+      "kind": "required",
+      "path": "@rpath/RSCore.framework/Versions/A/RSCore",
+      "status": "bundled",
+      "location": "@bundle/Contents/Frameworks/RSCore.framework/Versions/A/RSCore"
+    },
+    {
+      "kind": "required",
+      "path": "@rpath/RSWeb.framework/Versions/A/RSWeb",
+      "status": "bundled",
+      "location": "@bundle/Contents/Frameworks/RSWeb.framework/Versions/A/RSWeb"
+    },
+    {
+      "kind": "required",
+      "path": "@rpath/HTMLMetadata.framework/Versions/A/HTMLMetadata",
+      "status": "bundled",
+      "location": "@bundle/Contents/Frameworks/HTMLMetadata.framework/Versions/A/HTMLMetadata"
+    },
+    {
+      "kind": "required",
+      "path": "@rpath/ActivityLog.framework/Versions/A/ActivityLog",
+      "status": "bundled",
+      "location": "@bundle/Contents/Frameworks/ActivityLog.framework/Versions/A/ActivityLog"
+    },
+    {
+      "kind": "required",
+      "path": "@rpath/Images.framework/Versions/A/Images",
+      "status": "bundled",
+      "location": "@bundle/Contents/Frameworks/Images.framework/Versions/A/Images"
+    },
+    {
+      "kind": "required",
+      "path": "/usr/lib/libobjc.A.dylib",
+      "status": "system-file",
+      "location": "/usr/lib/libobjc.A.dylib"
+    },
+    {
+      "kind": "required",
+      "path": "/usr/lib/libSystem.B.dylib",
+      "status": "system-file",
+      "location": "/usr/lib/libSystem.B.dylib"
+    },
+    {
+      "kind": "required",
+      "path": "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit",
+      "status": "system-file",
+      "location": "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit"
+    },
+    {
+      "kind": "required",
+      "path": "/System/Library/Frameworks/CloudKit.framework/Versions/A/CloudKit",
+      "status": "not-found-on-disk",
+      "location": null
+    },
+    {
+      "kind": "required",
+      "path": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+      "status": "system-file",
+      "location": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation"
+    },
+    {
+      "kind": "required",
+      "path": "/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics",
+      "status": "system-file",
+      "location": "/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics"
+    },
+    {
+      "kind": "required",
+      "path": "/System/Library/Frameworks/CoreSpotlight.framework/Versions/A/CoreSpotlight",
+      "status": "not-found-on-disk",
+      "location": null
+    },
+    {
+      "kind": "required",
+      "path": "/System/Library/Frameworks/SwiftUI.framework/Versions/A/SwiftUI",
+      "status": "not-found-on-disk",
+      "location": null
+    },
+    {
+      "kind": "required",
+      "path": "/System/Library/Frameworks/UserNotifications.framework/Versions/A/UserNotifications",
+      "status": "system-file",
+      "location": "/System/Library/Frameworks/UserNotifications.framework/Versions/A/UserNotifications"
+    },
+    {
+      "kind": "required",
+      "path": "/System/Library/Frameworks/WebKit.framework/Versions/A/WebKit",
+      "status": "system-file",
+      "location": "/System/Library/Frameworks/WebKit.framework/Versions/A/WebKit"
+    },
+    {
+      "kind": "required",
+      "path": "/usr/lib/swift/libswiftCore.dylib",
+      "status": "system-file",
+      "location": "/usr/lib/swift/libswiftCore.dylib"
+    },
+    {
+      "kind": "weak",
+      "path": "/usr/lib/swift/libswiftCoreAudio.dylib",
+      "status": "system-file",
+      "location": "/usr/lib/swift/libswiftCoreAudio.dylib"
+    },
+    {
+      "kind": "required",
+      "path": "/usr/lib/swift/libswiftCoreFoundation.dylib",
+      "status": "system-file",
+      "location": "/usr/lib/swift/libswiftCoreFoundation.dylib"
+    },
+    {
+      "kind": "weak",
+      "path": "/usr/lib/swift/libswiftCoreImage.dylib",
+      "status": "system-file",
+      "location": "/usr/lib/swift/libswiftCoreImage.dylib"
+    },
+    {
+      "kind": "weak",
+      "path": "/usr/lib/swift/libswiftCoreLocation.dylib",
+      "status": "not-found-on-disk",
+      "location": null
+    },
+    {
+      "kind": "required",
+      "path": "/usr/lib/swift/libswiftDispatch.dylib",
+      "status": "system-file",
+      "location": "/usr/lib/swift/libswiftDispatch.dylib"
+    },
+    {
+      "kind": "weak",
+      "path": "/usr/lib/swift/libswiftIOKit.dylib",
+      "status": "system-file",
+      "location": "/usr/lib/swift/libswiftIOKit.dylib"
+    },
+    {
+      "kind": "weak",
+      "path": "/usr/lib/swift/libswiftIntents.dylib",
+      "status": "not-found-on-disk",
+      "location": null
+    },
+    {
+      "kind": "weak",
+      "path": "/usr/lib/swift/libswiftMetal.dylib",
+      "status": "system-file",
+      "location": "/usr/lib/swift/libswiftMetal.dylib"
+    },
+    {
+      "kind": "weak",
+      "path": "/usr/lib/swift/libswiftOSLog.dylib",
+      "status": "system-file",
+      "location": "/usr/lib/swift/libswiftOSLog.dylib"
+    },
+    {
+      "kind": "required",
+      "path": "/usr/lib/swift/libswiftObjectiveC.dylib",
+      "status": "system-file",
+      "location": "/usr/lib/swift/libswiftObjectiveC.dylib"
+    },
+    {
+      "kind": "required",
+      "path": "/usr/lib/swift/libswiftObservation.dylib",
+      "status": "not-found-on-disk",
+      "location": null
+    },
+    {
+      "kind": "weak",
+      "path": "/usr/lib/swift/libswiftQuartzCore.dylib",
+      "status": "system-file",
+      "location": "/usr/lib/swift/libswiftQuartzCore.dylib"
+    },
+    {
+      "kind": "weak",
+      "path": "/usr/lib/swift/libswiftSpatial.dylib",
+      "status": "not-found-on-disk",
+      "location": null
+    },
+    {
+      "kind": "required",
+      "path": "/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib",
+      "status": "not-found-on-disk",
+      "location": null
+    },
+    {
+      "kind": "weak",
+      "path": "/usr/lib/swift/libswiftXPC.dylib",
+      "status": "system-file",
+      "location": "/usr/lib/swift/libswiftXPC.dylib"
+    },
+    {
+      "kind": "weak",
+      "path": "/usr/lib/swift/libswift_Builtin_float.dylib",
+      "status": "system-file",
+      "location": "/usr/lib/swift/libswift_Builtin_float.dylib"
+    },
+    {
+      "kind": "required",
+      "path": "/usr/lib/swift/libswift_Concurrency.dylib",
+      "status": "system-file",
+      "location": "/usr/lib/swift/libswift_Concurrency.dylib"
+    },
+    {
+      "kind": "required",
+      "path": "/usr/lib/swift/libswiftos.dylib",
+      "status": "not-found-on-disk",
+      "location": null
+    },
+    {
+      "kind": "weak",
+      "path": "/usr/lib/swift/libswiftsimd.dylib",
+      "status": "system-file",
+      "location": "/usr/lib/swift/libswiftsimd.dylib"
+    }
+  ],
+  "launch_verified": false
+}

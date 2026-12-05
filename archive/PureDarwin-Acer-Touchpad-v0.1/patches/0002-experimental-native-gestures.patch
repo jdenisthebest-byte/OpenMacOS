@@ -1,0 +1,128 @@
+diff --git a/src/Kernel/Extensions/PDI2CHID/PDI2CHIDDevice.cpp b/src/Kernel/Extensions/PDI2CHID/PDI2CHIDDevice.cpp
+--- a/src/Kernel/Extensions/PDI2CHID/PDI2CHIDDevice.cpp
++++ b/src/Kernel/Extensions/PDI2CHID/PDI2CHIDDevice.cpp
+@@ -135,3 +135,7 @@
+     // IOHIDEventDriver personalities only match transports that publish this
+     setProperty("HIDDefaultBehavior", kOSBooleanTrue);
++    UInt32 experimentalGestures = 0;
++    PE_parse_boot_argn("pd_i2c_touchpad_gestures", &experimentalGestures, sizeof(experimentalGestures));
++    if (experimentalGestures && fBus->getProperty("acpi-path") != NULL)
++        setProperty("PDExperimentalTouchpadGestures", kOSBooleanTrue);
+     return true;
+diff --git a/src/Kernel/Extensions/IOHIDFamily/IOHIDFamily/IOHIDEventDriver.h b/src/Kernel/Extensions/IOHIDFamily/IOHIDFamily/IOHIDEventDriver.h
+--- a/src/Kernel/Extensions/IOHIDFamily/IOHIDFamily/IOHIDEventDriver.h
++++ b/src/Kernel/Extensions/IOHIDFamily/IOHIDFamily/IOHIDEventDriver.h
+@@ -32,3 +32,4 @@
+ #include <IOKit/IOWorkLoop.h>
+ #include <IOKit/IOCommandGate.h>
++#include "PDTouchpadGestures.h"
+ 
+@@ -104,3 +105,7 @@
+             IOFixed             centroidX;
+             IOFixed             centroidY;
++            bool                pdExperimentalTouchpad;
++            PDTPState           pdTouchpadState;
++            UInt32              pdTraceCount;
++            UInt32              pdTraceFlags;
+             IOHIDElement *      relativeScanTime;
+diff --git a/src/Kernel/Extensions/IOHIDFamily/IOHIDFamily/IOHIDEventDriver.cpp b/src/Kernel/Extensions/IOHIDFamily/IOHIDFamily/IOHIDEventDriver.cpp
+--- a/src/Kernel/Extensions/IOHIDFamily/IOHIDFamily/IOHIDEventDriver.cpp
++++ b/src/Kernel/Extensions/IOHIDFamily/IOHIDFamily/IOHIDEventDriver.cpp
+@@ -370,3 +370,6 @@
+     // Check to see if this is a product of an IOHIDDeviceShim
+     while (NULL != (service = service->getProvider())) {
++        if (service->metaCast("PDI2CHIDDevice") &&
++            service->getProperty("PDExperimentalTouchpadGestures") == kOSBooleanTrue)
++            _digitizer.pdExperimentalTouchpad = true;
+         if(service->metaCast("IOHIDDeviceShim")) {
+@@ -3495,3 +3498,4 @@
+     IOFixed inRangeY    = 0;
++    PDTPFrame pdFrame = {};
+     UInt32  touchCount  = 0;
+     UInt32  inRangeCount= 0;
+@@ -3526,4 +3530,13 @@
+             bool eventTouch = event->getIntegerValue(kIOHIDEventFieldDigitizerTouch) ? true : false;
+             if (eventTouch) {
++                if (pdFrame.count < 2 && event->getIntegerValue(kIOHIDEventFieldDigitizerType) == kIOHIDDigitizerTransducerTypeFinger) {
++                    PDTPContact &c = pdFrame.contacts[pdFrame.count];
++                    c.id = (unsigned)event->getIntegerValue(kIOHIDEventFieldDigitizerIndex);
++                    c.x = event->getFixedValue(kIOHIDEventFieldDigitizerX);
++                    c.y = event->getFixedValue(kIOHIDEventFieldDigitizerY);
++                    ++pdFrame.count;
++                } else {
++                    pdFrame.invalid = true;
++                }
+                 touchX += event->getFixedValue (kIOHIDEventFieldDigitizerX);
+                 touchY += event->getFixedValue (kIOHIDEventFieldDigitizerY);
+@@ -3587,4 +3600,25 @@
+         }
+         dispatchEvent(collectionEvent);
++        if (_digitizer.pdExperimentalTouchpad &&
++            conformTo(kHIDPage_Digitizer, kHIDUsage_Dig_TouchPad)) {
++            uint64_t nowNS = 0;
++            absolutetime_to_nanoseconds(mach_continuous_time(), &nowNS);
++            pdFrame.timeNS = nowNS;
++            pdFrame.invalid |= (mask & kIOHIDDigitizerEventCancel) != 0;
++            PDTPOutput out = pdTouchpadStep(&_digitizer.pdTouchpadState, &pdFrame);
++            // Bounded opt-in diagnostics: transitions only, no raw coordinates.
++            UInt32 flags = pdFrame.count | (pdFrame.invalid ? 4 : 0) |
++                ((out.dx || out.dy) ? 8 : 0) | ((out.scrollV || out.scrollH) ? 16 : 0);
++            if (flags != _digitizer.pdTraceFlags && _digitizer.pdTraceCount < 64) {
++                IOLog("PDTouchpad: contacts=%u invalid=%u move=%u scroll=%u\n",
++                    pdFrame.count, (unsigned)pdFrame.invalid, (unsigned)((flags & 8) != 0), (unsigned)((flags & 16) != 0));
++                ++_digitizer.pdTraceCount;
++                _digitizer.pdTraceFlags = flags;
++            }
++            if (out.dx || out.dy)
++                dispatchRelativePointerEvent(timeStamp, out.dx, out.dy, buttons);
++            if (out.scrollV || out.scrollH)
++                dispatchScrollWheelEventWithFixed(timeStamp, out.scrollV, out.scrollH, 0);
++        }
+         collectionEvent->release();
+     }
+diff --git a/src/Kernel/Extensions/IOHIDFamily/IOHIDFamily/PDTouchpadGestures.h b/src/Kernel/Extensions/IOHIDFamily/IOHIDFamily/PDTouchpadGestures.h
+new file mode 100644
+--- /dev/null
++++ b/src/Kernel/Extensions/IOHIDFamily/IOHIDFamily/PDTouchpadGestures.h
+@@ -0,0 +1,41 @@
++// SPDX-License-Identifier: APSL-2.0
++// Experimental PureDarwin digitizer-to-pointer translation. No heap allocations.
++#ifndef PD_TOUCHPAD_GESTURES_H
++#define PD_TOUCHPAD_GESTURES_H
++struct PDTPContact { unsigned id; int x, y; }; // normalized 16.16 coordinates
++struct PDTPFrame { unsigned count; bool invalid; unsigned long long timeNS; PDTPContact contacts[2]; };
++struct PDTPState {
++    unsigned count, id0, id1;
++    int x, y, remX, remY;
++    unsigned long long timeNS;
++};
++struct PDTPOutput { int dx, dy, scrollV, scrollH; }; // pixels; scroll in 16.16 lines
++static inline PDTPOutput pdTouchpadStep(PDTPState *s, const PDTPFrame *f)
++{
++    PDTPOutput o = {};
++    if (f->invalid || f->count == 0 || f->count > 2) { *s = PDTPState(); return o; }
++    PDTPContact a = f->contacts[0], b = f->contacts[f->count - 1];
++    if (a.x < 0 || a.x > 65536 || a.y < 0 || a.y > 65536 ||
++        b.x < 0 || b.x > 65536 || b.y < 0 || b.y > 65536 ||
++        (f->count == 2 && a.id == b.id)) { *s = PDTPState(); return o; }
++    if (a.id > b.id) { PDTPContact t = a; a = b; b = t; }
++    const int x = (a.x + b.x) / 2, y = (a.y + b.y) / 2;
++    const int dx = x - s->x, dy = y - s->y;
++    const bool reanchor = s->count != f->count || s->id0 != a.id || s->id1 != b.id ||
++        f->timeNS <= s->timeNS || f->timeNS - s->timeNS > 150000000ULL ||
++        dx < -13107 || dx > 13107 || dy < -13107 || dy > 13107;
++    s->count = f->count; s->id0 = a.id; s->id1 = b.id;
++    s->x = x; s->y = y; s->timeNS = f->timeNS;
++    if (reanchor) { s->remX = s->remY = 0; return o; }
++    if (f->count == 1) {
++        // Keep subpixel residuals; bounds above make these 32-bit operations safe.
++        const int px = dx * 1400 + s->remX, py = dy * 900 + s->remY;
++        o.dx = px / 65536; o.dy = py / 65536;
++        s->remX = px % 65536; s->remY = py % 65536;
++    } else {
++        // Positive vertical wheel means up. Two-finger movement never moves cursor.
++        o.scrollV = -dy * 24; o.scrollH = -dx * 24;
++    }
++    return o;
++}
++#endif

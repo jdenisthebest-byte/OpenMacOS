@@ -1,0 +1,409 @@
+diff --git a/nix/image-contents.nix b/nix/image-contents.nix
+--- a/nix/image-contents.nix
++++ b/nix/image-contents.nix
+@@ -1117,6 +1117,7 @@ let
+       acerTools = pkgs.runCommand "puredarwin-acer-tools" { } ''
+         install -Dm755 ${../tools/acer/pd-app} $out/usr/bin/pd-app
+         install -Dm755 ${../tools/acer/pd-radio-check} $out/usr/bin/pd-radio-check
++        install -Dm755 ${../tools/acer/pd-linux} $out/usr/bin/pd-linux
+       '';
+       imageWaylandBuild = pkgs.callPackage ../image.nix {
+         baseSystem = splitBaseSystemWayland;
+diff --git a/tests/acer/test_pd_linux.py b/tests/acer/test_pd_linux.py
+new file mode 100644
+index 0000000..a1ccfb9
+--- /dev/null
++++ b/tests/acer/test_pd_linux.py
+@@ -0,0 +1,90 @@
++#!/usr/bin/env python3
++"""Host-side tests. No claim of XNU execution; fixtures execute on Linux only."""
++import gzip, io, json, os, shutil, stat, struct, subprocess, sys, tarfile, tempfile, unittest
++from pathlib import Path
++
++TOOL=Path(__file__).resolve().parents[2]/'tools/acer/pd-linux'
++
++
++def ar_member(name,data):
++    return (f'{name}/'.ljust(16)+'0'.ljust(12)+'0'.ljust(6)+'0'.ljust(6)+'100644'.ljust(8)+str(len(data)).ljust(10)+'`\n').encode()+data+(b'\n' if len(data)%2 else b'')
++
++
++def deb(path,entries):
++    b=io.BytesIO()
++    with tarfile.open(fileobj=b,mode='w:gz') as t:
++        for name,data,mode in entries:
++            i=tarfile.TarInfo(name);i.mode=mode
++            if isinstance(data,str): i.type=tarfile.SYMTYPE;i.linkname=data;t.addfile(i)
++            else: i.size=len(data);t.addfile(i,io.BytesIO(data))
++    path.write_bytes(b'!<arch>\n'+ar_member('debian-binary',b'2.0\n')+ar_member('data.tar.gz',b.getvalue()))
++
++
++def cpio_entry(name,data,mode,ino):
++    n=name.encode()+b'\0'; h=b'070701'+''.join(f'{v:08x}' for v in [ino,mode,0,0,1,0,len(data),0,0,0,0,len(n),0]).encode()
++    return h+n+b'\0'*(-len(h+n)%4)+data+b'\0'*(-len(data)%4)
++
++
++def rpm(path, entries):
++    # A minimal unsigned RPM-format fixture with a genuine gzip/newc payload.
++    lead=struct.pack('>4sBBHH66sHH16s',b'\xed\xab\xee\xdb',3,0,0,1,b'pd-linux-fixture',1,5,b'')
++    header=b'\x8e\xad\xe8\x01'+b'\0'*12
++    payload=b''.join(cpio_entry(n,d,stat.S_IFREG|m,j+1) for j,(n,d,m) in enumerate(entries))+cpio_entry('TRAILER!!!',b'',0,0)
++    path.write_bytes(lead+header+header+gzip.compress(payload))
++
++
++class Tests(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        cls.tmp=tempfile.TemporaryDirectory(); cls.base=Path(cls.tmp.name); cls.store=cls.base/'store'
++        src=cls.base/'hello.S';src.write_text('.global _start\n.text\n_start:\n mov $60,%rax\n xor %rdi,%rdi\n syscall\n')
++        subprocess.run(['gcc','-nostdlib','-static','-o',str(cls.base/'hello'),str(src)],check=True)
++        cls.data=(cls.base/'hello').read_bytes()
++    @classmethod
++    def tearDownClass(cls): cls.tmp.cleanup()
++    def cmd(self,*args,ok=True):
++        r=subprocess.run([sys.executable,str(TOOL),'--store',str(self.store),*map(str,args)],capture_output=True,text=True)
++        self.assertEqual(r.returncode==0,ok,r.stdout+r.stderr);return r
++    def test_deb(self):
++        p=self.base/'hello.deb';deb(p,[('./usr/bin/hello',self.data,0o4755)])
++        self.cmd('install','deb',p); root=self.store/'deb/root';exe=root/'usr/bin/hello'
++        self.assertEqual(exe.stat().st_mode & 0o7777,0o755)
++        self.assertEqual(json.loads(self.cmd('check','deb','/usr/bin/hello','arg').stdout)['command'],['/usr/bin/elftrans','--exec',str(exe),'arg'])
++        self.assertEqual(subprocess.run([str(exe)]).returncode,0)
++        self.cmd('install','deb',p,ok=False)
++    def test_rpm(self):
++        p=self.base/'hello.rpm';rpm(p,[('./usr/bin/hello',self.data,0o755)])
++        self.cmd('install','rpm',p);exe=self.store/'rpm/root/usr/bin/hello';self.assertEqual(exe.read_bytes(),self.data)
++        self.assertEqual(subprocess.run([str(exe)]).returncode,0)
++    def test_traversal(self):
++        p=self.base/'bad.deb';deb(p,[('../../escape',b'bad',0o755)])
++        self.cmd('install','bad',p,ok=False);self.assertFalse((self.store/'bad').exists());self.assertFalse((self.base/'escape').exists())
++    def test_link_escape(self):
++        p=self.base/'link.deb';deb(p,[('usr/bin/link','../../../outside',0o777)])
++        self.cmd('install','link',p,ok=False)
++    def test_absolute_link_rewrite(self):
++        p=self.base/'safe.deb';deb(p,[('usr/bin/hello',self.data,0o755),('bin/hello','/usr/bin/hello',0o777)])
++        self.cmd('install','safe',p);root=self.store/'safe/root';self.assertEqual((root/'bin/hello').resolve(),root/'usr/bin/hello')
++    def test_link_write(self):
++        p=self.base/'through.deb';deb(p,[('usr','/tmp',0o777),('usr/bad',b'x',0o644)])
++        self.cmd('install','through',p,ok=False)
++    def test_mixed(self):
++        p=self.base/'mix.deb';deb(p,[('hello',self.data,0o755)]);q=self.base/'mix.rpm';rpm(q,[('hello',self.data,0o755)])
++        self.cmd('install','mixed',p,q,ok=False)
++    def test_collision(self):
++        p=self.base/'collision.deb';deb(p,[('hello',self.data,0o755),('hello',b'x',0o755)])
++        self.cmd('install','collision',p,ok=False)
++    def test_dynamic(self):
++        src=self.base/'dynamic.c';src.write_text('int main(void) { return 0; }');exe=self.base/'dynamic';subprocess.run(['gcc','-o',str(exe),str(src)],check=True)
++        loader=Path('/lib64/ld-linux-x86-64.so.2');libc=Path('/lib/x86_64-linux-gnu/libc.so.6')
++        p=self.base/'dynamic.deb';deb(p,[('usr/bin/dynamic',exe.read_bytes(),0o755),('lib64/ld-linux-x86-64.so.2',loader.read_bytes(),0o755),('lib/x86_64-linux-gnu/libc.so.6',libc.read_bytes(),0o755)])
++        self.cmd('install','dynamic',p);result=json.loads(self.cmd('check','dynamic','usr/bin/dynamic').stdout)
++        self.assertIsNotNone(result['interpreter']);self.assertEqual(subprocess.run(result['command'][1:]).returncode,0)
++    def test_missing_loader(self):
++        p=self.base/'missing.deb';deb(p,[('usr/bin/true',Path('/usr/bin/true').read_bytes(),0o755)])
++        self.cmd('install','missing',p);self.cmd('check','missing','usr/bin/true',ok=False)
++    def test_no_host_run(self):
++        p=self.base/'norun.deb';deb(p,[('hello',self.data,0o755)])
++        self.cmd('install','norun',p);self.cmd('run','norun','hello',ok=False)
++
++if __name__=='__main__':unittest.main(verbosity=2)
+diff --git a/tools/acer/README.md b/tools/acer/README.md
+index 63adadc..7f14e6c 100644
+--- a/tools/acer/README.md
++++ b/tools/acer/README.md
+@@ -41,3 +41,7 @@ python3 tools/acer/build-preview.py \
+ The overlay builder verifies the original archive and ext4 filesystem. It writes a new image file. [Upstream image and provenance](https://hydra.lab004.dev/build/834)
+ 
+ Pass `--dock` with the built InstaDock bundle, `--pear-editor` with the built pearOS Text Editor bundle and `--coreservices` with the rebuilt PureDarwin CoreServices executable to include those components. The **Install PureDarwin…** menu opens PureDarwin's system installer when its app is present, such as on a dedicated installer build. The preview is a bootable disk image for external-drive testing.
++
++## Experimental Linux packages
++
++`pd-linux install PROFILE file.deb ...` or `pd-linux install PROFILE file.rpm ...` imports a local package set into a new user profile without scripts or system-file replacement. `pd-linux check PROFILE /usr/bin/program` prints a proposed elftrans command; `pd-linux run PROFILE /usr/bin/program` attempts execution on PureDarwin. Requires native Python 3.9+, libarchive, elftrans and matching guest libraries. No dependency resolution or execution sandbox; XNU launch remains unverified. Use trusted packages in a disposable VM and an unprivileged account.
+diff --git a/tools/acer/build-preview.py b/tools/acer/build-preview.py
+index 5daf7c5..3505877 100755
+--- a/tools/acer/build-preview.py
++++ b/tools/acer/build-preview.py
+@@ -18,7 +18,7 @@ SHA256 = "2f21364ee08cb2ddeecbc88138fb45272c7ea3c2035beb1bcc07adc100922329"
+ SECTOR_SIZE = 512
+ CHUNK = 4 * 1024 * 1024
+ EXT4_PARTITION = uuid.UUID("0fc63daf-8483-4772-8e79-3d69d8477de4").bytes_le
+-TOOLS = ("pd-app", "pd-radio-check")
++TOOLS = ("pd-app", "pd-radio-check", "pd-linux")
+ 
+ 
+ def root_partition(disk):
+diff --git a/tools/acer/pd-linux b/tools/acer/pd-linux
+new file mode 100755
+index 0000000..428b0e3
+--- /dev/null
++++ b/tools/acer/pd-linux
+@@ -0,0 +1,271 @@
++#!/usr/bin/python3
++"""Experimental local DEB/RPM payload importer and elftrans launcher for PureDarwin."""
++import argparse
++import ctypes as C
++import ctypes.util
++import hashlib
++import json
++import os
++from pathlib import Path, PurePosixPath
++import platform
++import re
++import shutil
++import stat
++import struct
++import sys
++import tempfile
++
++LIMIT = 2 * 1024**3
++MAX_ENTRIES = 100000
++CHUNK = 1024**2
++LIB_DIRS = ('lib64', 'usr/lib64', 'lib/x86_64-linux-gnu', 'usr/lib/x86_64-linux-gnu', 'lib', 'usr/lib', 'usr/local/lib')
++
++
++def require(ok, message):
++    if not ok:
++        raise ValueError(message)
++
++
++class Archive:
++    """Read archive entries without letting libarchive write to the filesystem."""
++    def __init__(self, path, kind):
++        names = [os.environ.get('PD_LINUX_LIBARCHIVE'), '/usr/lib/libarchive.dylib', ctypes.util.find_library('archive'), 'libarchive.so.13']
++        for name in filter(None, names):
++            try:
++                self.lib = C.CDLL(name)
++                break
++            except OSError:
++                pass
++        else:
++            raise ValueError('Native libarchive required (set PD_LINUX_LIBARCHIVE to its library path)')
++        P, I, S, L = C.c_void_p, C.c_int, C.c_char_p, C.c_int64
++        for name, result, args in [
++            ('archive_read_new', P, []), ('archive_read_free', I, [P]),
++            ('archive_read_support_filter_all', I, [P]), ('archive_read_support_format_ar', I, [P]),
++            ('archive_read_support_format_tar', I, [P]), ('archive_read_support_format_cpio', I, [P]),
++            ('archive_read_open_filename', I, [P, S, C.c_size_t]),
++            ('archive_read_next_header', I, [P, C.POINTER(P)]),
++            ('archive_read_data', C.c_ssize_t, [P, P, C.c_size_t]),
++            ('archive_error_string', S, [P]), ('archive_format_name', S, [P]),
++            ('archive_filter_count', I, [P]), ('archive_filter_name', S, [P, I]),
++            ('archive_entry_pathname', S, [P]), ('archive_entry_filetype', C.c_uint, [P]),
++            ('archive_entry_perm', C.c_uint, [P]), ('archive_entry_size', L, [P]),
++            ('archive_entry_symlink', S, [P]), ('archive_entry_hardlink', S, [P])]:
++            f = getattr(self.lib, name); f.restype = result; f.argtypes = args
++        self.a = self.lib.archive_read_new()
++        require(self.a, 'libarchive allocation failed')
++        self.kind = kind
++        self.e = P()
++        self.buf = C.create_string_buffer(CHUNK)
++        try:
++            self.ok(self.lib.archive_read_support_filter_all(self.a))
++            self.ok(getattr(self.lib, 'archive_read_support_format_' + {'deb':'ar','tar':'tar','rpm':'cpio'}[kind])(self.a))
++            self.ok(self.lib.archive_read_open_filename(self.a, os.fsencode(path), 65536))
++        except BaseException:
++            self.close(); raise
++
++    def ok(self, status):
++        if status != 0:
++            raise ValueError('archive: ' + str(self.lib.archive_error_string(self.a), 'utf-8', 'replace') if self.lib.archive_error_string(self.a) else f'archive status {status}')
++
++    def __enter__(self): return self
++    def __exit__(self, *args): self.close()
++    def close(self):
++        if self.a: self.lib.archive_read_free(self.a); self.a = None
++
++    def entries(self):
++        for i in range(MAX_ENTRIES + 1):
++            status = self.lib.archive_read_next_header(self.a, C.byref(self.e))
++            if status == 1: return
++            self.ok(status)
++            require(i < MAX_ENTRIES, 'too many archive entries')
++            if self.kind == 'rpm' and i == 0:
++                require(any(self.lib.archive_filter_name(self.a, j) == b'rpm' for j in range(self.lib.archive_filter_count(self.a))), 'RPM filter missing')
++            get = lambda key: getattr(self.lib, 'archive_entry_' + key)(self.e)
++            yield (os.fsdecode(get('pathname')), get('filetype'), get('perm'), get('size'), get('symlink'), get('hardlink'))
++
++    def copy(self, out, limit):
++        total = 0
++        while True:
++            n = self.lib.archive_read_data(self.a, self.buf, CHUNK)
++            if n < 0: self.ok(n)
++            if not n: return total
++            total += n
++            require(total <= limit, 'archive size limit exceeded')
++            out.write(self.buf.raw[:n])
++
++
++def rel(name):
++    require(not name.startswith('/') and not any(ord(c) < 32 or c in ':\\' for c in name), f'unsafe archive path: {name!r}')
++    parts = PurePosixPath(name).parts
++    require('..' not in parts and len(parts) <= 128, f'unsafe archive path: {name!r}')
++    return Path(*parts)
++
++
++def parents(root, path):
++    p = root
++    for part in path.parts[:-1]:
++        p /= part
++        require(not p.is_symlink(), f'archive writes through symlink: {p}')
++        p.mkdir(exist_ok=True)
++        require(p.is_dir(), f'not a directory: {p}')
++
++
++def link_target(path, target):
++    require(not any(ord(c)<32 or c in ':\\' for c in target), 'unsafe symlink target')
++    parts = [] if target.startswith('/') else list(path.parent.parts)
++    for part in PurePosixPath(target).parts:
++        if part in ('/', '.'): continue
++        if part == '..':
++            require(bool(parts), 'symlink escapes package root'); parts.pop()
++        else: parts.append(part)
++    return os.path.relpath(Path(*parts), path.parent)
++
++
++def extract(archive, kind, root, remaining):
++    with Archive(archive, kind) as a:
++        for name, typ, mode, size, symlink, hardlink in a.entries():
++            p = rel(name)
++            if p == Path('.'):
++                require(typ == stat.S_IFDIR, 'invalid root entry'); continue
++            require(not hardlink, f'hardlink not supported: {name}')
++            parents(root, p)
++            dest = root / p
++            if typ == stat.S_IFDIR:
++                require(not dest.is_symlink(), f'directory collides with link: {name}')
++                dest.mkdir(exist_ok=True)
++                continue
++            require(not os.path.lexists(dest), f'package file collision: {name}')
++            if typ == stat.S_IFLNK:
++                require(symlink, f'missing symlink target: {name}')
++                dest.symlink_to(link_target(p, os.fsdecode(symlink)))
++            elif typ == stat.S_IFREG:
++                require(0 <= size <= remaining, 'archive size limit exceeded')
++                with dest.open('xb') as f:
++                    written = a.copy(f, remaining)
++                require(written == size, f'wrong payload length: {name}')
++                remaining -= written
++                dest.chmod(0o644 | (mode & 0o111))
++            else:
++                raise ValueError(f'unsupported special file: {name}')
++    return remaining
++
++
++def import_package(path, root, work, remaining):
++    require(path.is_file() and path.stat().st_size <= LIMIT, 'invalid or oversized package')
++    with path.open('rb') as f: magic = f.read(8)
++    if path.suffix == '.deb' and magic == b'!<arch>\n':
++        payload = work / 'payload.tar'
++        found = 0
++        with Archive(path, 'deb') as a:
++            for name, typ, mode, size, link, hard in a.entries():
++                if re.fullmatch(r'data\.tar(?:\.(?:gz|xz|zst|bz2|lzma))?', name):
++                    require(found == 0 and typ == stat.S_IFREG and 0 <= size <= LIMIT, 'invalid DEB payload')
++                    with payload.open('xb') as f: a.copy(f, LIMIT)
++                    found += 1
++        require(found == 1, 'DEB data.tar missing')
++        try: return extract(payload, 'tar', root, remaining)
++        finally: payload.unlink()
++    if path.suffix == '.rpm' and magic[:4] == b'\xed\xab\xee\xdb':
++        return extract(path, 'rpm', root, remaining)
++    raise ValueError(f'not a supported DEB or RPM: {path}')
++
++
++def elf(path):
++    with path.open('rb') as f:
++        h = f.read(64)
++        require(len(h)==64 and h[:6]==b'\x7fELF\x02\x01', f'not an ELF64 little-endian binary: {path}')
++        require(struct.unpack_from('<H', h, 18)[0]==62 and struct.unpack_from('<H',h,16)[0] in (2,3), 'only x86-64 executables supported')
++        phoff = struct.unpack_from('<Q',h,32)[0]
++        entsize, count = struct.unpack_from('<HH',h,54)
++        require(entsize==56 and 0<count<=1024 and phoff+entsize*count<=path.stat().st_size, 'invalid ELF program headers')
++        interp = None
++        for i in range(count):
++            f.seek(phoff+i*entsize); p=f.read(entsize)
++            if struct.unpack_from('<I',p)[0]==3:
++                off = struct.unpack_from('<Q',p,8)[0]; size=struct.unpack_from('<Q',p,32)[0]
++                require(interp is None and 1<size<=4096 and off+size<=path.stat().st_size,'invalid ELF interpreter')
++                f.seek(off); data=f.read(size)
++                require(data.endswith(b'\0') and b'\0' not in data[:-1], 'invalid interpreter string')
++                interp=os.fsdecode(data[:-1]); require(interp.startswith('/'), 'relative ELF interpreter')
++        return interp
++
++
++def confined(root, p):
++    target = (root / rel(p.lstrip('/'))).resolve(strict=True)
++    require(target.is_relative_to(root), 'path escapes package root')
++    return target
++
++
++def plan(root, entry, args, translator):
++    app=confined(root,entry)
++    require(app.is_file() and app.stat().st_mode & 0o111, 'entry is not executable')
++    interpreter=elf(app)
++    libdirs=[]
++    for d in LIB_DIRS:
++        p=root/d
++        if p.is_dir() and p.resolve().is_relative_to(root) and str(p.resolve()) not in libdirs: libdirs.append(str(p.resolve()))
++    if interpreter:
++        loader=confined(root,interpreter)
++        require(loader.is_file() and elf(loader) is None, 'unsupported Linux dynamic loader')
++        # glibc's executable loader can launch a program using explicit library directories.
++        # This alternate entry method must still be verified with elftrans in the guest.
++        require(loader.name.startswith('ld-linux') or 'ld-linux' in interpreter, 'only glibc dynamic loader supported in v1')
++        cmd=[translator,str(loader),'--inhibit-cache','--library-path',':'.join(libdirs),str(app),*args]
++    else:
++        cmd=[translator,'--exec',str(app),*args]
++    return {'command':cmd,'interpreter':interpreter,'library_dirs':libdirs}
++
++
++def main():
++    p=argparse.ArgumentParser(description=__doc__)
++    p.add_argument('--store',type=Path,default=Path.home()/'Library/Application Support/PureDarwin/LinuxApps')
++    sub=p.add_subparsers(dest='action',required=True)
++    i=sub.add_parser('install',help='import one package set into a new isolated profile');i.add_argument('profile');i.add_argument('packages',type=Path,nargs='+')
++    for action in ('check','run'):
++        r=sub.add_parser(action);r.add_argument('--elftrans',default='/usr/bin/elftrans');r.add_argument('--allow-root',action='store_true');r.add_argument('profile');r.add_argument('entry');r.add_argument('args',nargs=argparse.REMAINDER)
++    sub.add_parser('list')
++    a=p.parse_args();store=a.store.expanduser().resolve();store.mkdir(mode=0o700,parents=True,exist_ok=True)
++    if a.action=='list':
++        for f in sorted(store.iterdir()):
++            if (f/'manifest.json').is_file(): print(f.name)
++        return
++    require(re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]{0,79}',a.profile), 'invalid profile name')
++    profile=store/a.profile
++    if a.action=='install':
++        require(not os.path.lexists(profile),'profile already exists; choose a new profile')
++        kinds={f.suffix for f in a.packages};require(len(kinds)==1 and kinds <= {'.deb','.rpm'},'use separate DEB and RPM profiles')
++        with tempfile.TemporaryDirectory(prefix='.pd-linux-',dir=store) as tmp:
++            work=Path(tmp);target=work/'profile';root=target/'root';root.mkdir(parents=True);remaining=LIMIT;records=[]
++            for package in a.packages:
++                remaining=import_package(package.resolve(strict=True),root,work,remaining)
++                with package.open('rb') as f: digest=hashlib.file_digest(f,'sha256').hexdigest() if hasattr(hashlib,'file_digest') else hash_stream(f)
++                records.append({'file':package.name,'sha256':digest})
++            (target/'manifest.json').write_text(json.dumps({'format':kinds.pop(),'packages':records,'extracted_bytes':LIMIT-remaining},indent=2)+'\n')
++            # Atomic publication; fresh directory, never merge into a live profile.
++            require(not os.path.lexists(profile),'profile already exists');target.rename(profile)
++        print(f'Imported {a.profile} (payload only; no scripts executed)');return
++    require(profile.is_dir() and not profile.is_symlink() and (profile/'manifest.json').is_file(),'profile not installed')
++    root=(profile/'root').resolve(strict=True);require(root.parent==profile and root.is_dir(),'invalid profile root')
++    result=plan(root,a.entry,a.args,a.elftrans)
++    if a.action=='check':print(json.dumps(result,indent=2));return
++    require(platform.system()=='Darwin','run requires PureDarwin; check is available on Linux')
++    require(os.geteuid()!=0 or a.allow_root,'refusing root execution; use an unprivileged account, or explicitly --allow-root for trusted tests')
++    require(os.path.isabs(a.elftrans) and os.access(a.elftrans,os.X_OK),'elftrans executable missing')
++    env={k:v for k,v in os.environ.items() if not k.startswith(('LD_','DYLD_','ELFTRANS_'))}
++    env['PATH']=str(root/'usr/bin')+':'+str(root/'bin')+':/usr/bin:/bin'
++    env['XDG_DATA_DIRS']=str(root/'usr/share')
++    env['XDG_CONFIG_DIRS']=str(root/'etc/xdg')
++    env['ELFTRANS_CACHE_DIR']=str(profile/'aot-cache')
++    env['ELFTRANS_CRASHDUMP']='1'
++    os.execve(a.elftrans,result['command'],env)
++
++
++def hash_stream(f):
++    h=hashlib.sha256()
++    for block in iter(lambda:f.read(CHUNK),b''):h.update(block)
++    return h.hexdigest()
++
++if __name__=='__main__':
++    try: main()
++    except (ValueError,OSError) as exc: print('pd-linux:',exc,file=sys.stderr);sys.exit(1)

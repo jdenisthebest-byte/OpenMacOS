@@ -1,0 +1,177 @@
+{
+  "/usr/lib/swift/libswiftCore.dylib": {
+    "requested": 524,
+    "matched": 524,
+    "missing": []
+  },
+  "/usr/lib/libobjc.A.dylib": {
+    "requested": 40,
+    "matched": 40,
+    "missing": []
+  },
+  "/usr/lib/swift/libswift_Concurrency.dylib": {
+    "requested": 48,
+    "matched": 48,
+    "missing": []
+  },
+  "/usr/lib/libc++.1.dylib": {
+    "requested": 97,
+    "matched": 97,
+    "missing": []
+  },
+  "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation": {
+    "requested": 62,
+    "matched": 62,
+    "missing": []
+  },
+  "/System/Library/Frameworks/Carbon.framework/Versions/A/Carbon": {
+    "requested": 7,
+    "matched": 7,
+    "missing": []
+  },
+  "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation": {
+    "requested": 271,
+    "matched": 271,
+    "missing": []
+  },
+  "/usr/lib/libSystem.B.dylib": {
+    "requested": 304,
+    "matched": 304,
+    "missing": []
+  },
+  "/System/Library/Frameworks/AppIntents.framework/Versions/A/AppIntents": {
+    "requested": 165,
+    "matched": 165,
+    "missing": []
+  },
+  "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit": {
+    "requested": 86,
+    "matched": 86,
+    "missing": []
+  },
+  "/System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices": {
+    "requested": 6,
+    "matched": 6,
+    "missing": []
+  },
+  "/System/Library/Frameworks/ColorSync.framework/Versions/A/ColorSync": {
+    "requested": 1,
+    "matched": 1,
+    "missing": []
+  },
+  "/System/Library/Frameworks/Combine.framework/Versions/A/Combine": {
+    "requested": 92,
+    "matched": 92,
+    "missing": []
+  },
+  "/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics": {
+    "requested": 53,
+    "matched": 53,
+    "missing": []
+  },
+  "/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices": {
+    "requested": 1,
+    "matched": 1,
+    "missing": []
+  },
+  "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText": {
+    "requested": 60,
+    "matched": 60,
+    "missing": []
+  },
+  "/System/Library/Frameworks/CoreTransferable.framework/Versions/A/CoreTransferable": {
+    "requested": 10,
+    "matched": 10,
+    "missing": []
+  },
+  "/System/Library/Frameworks/CoreVideo.framework/Versions/A/CoreVideo": {
+    "requested": 7,
+    "matched": 7,
+    "missing": []
+  },
+  "/System/Library/Frameworks/IOSurface.framework/Versions/A/IOSurface": {
+    "requested": 10,
+    "matched": 10,
+    "missing": []
+  },
+  "/System/Library/Frameworks/Metal.framework/Versions/A/Metal": {
+    "requested": 7,
+    "matched": 7,
+    "missing": []
+  },
+  "/System/Library/Frameworks/QuartzCore.framework/Versions/A/QuartzCore": {
+    "requested": 8,
+    "matched": 8,
+    "missing": []
+  },
+  "/System/Library/Frameworks/SwiftUI.framework/Versions/A/SwiftUI": {
+    "requested": 654,
+    "matched": 654,
+    "missing": []
+  },
+  "/System/Library/Frameworks/UserNotifications.framework/Versions/A/UserNotifications": {
+    "requested": 8,
+    "matched": 8,
+    "missing": []
+  },
+  "/usr/lib/swift/libswiftCoreFoundation.dylib": {
+    "requested": 9,
+    "matched": 9,
+    "missing": []
+  },
+  "/usr/lib/swift/libswiftDarwin.dylib": {
+    "requested": 1,
+    "matched": 1,
+    "missing": []
+  },
+  "/usr/lib/swift/libswiftDispatch.dylib": {
+    "requested": 34,
+    "matched": 34,
+    "missing": []
+  },
+  "/usr/lib/swift/libswiftObjectiveC.dylib": {
+    "requested": 7,
+    "matched": 7,
+    "missing": []
+  },
+  "/usr/lib/swift/libswiftSystem.dylib": {
+    "requested": 3,
+    "matched": 3,
+    "missing": []
+  },
+  "/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib": {
+    "requested": 18,
+    "matched": 18,
+    "missing": []
+  },
+  "/usr/lib/swift/libswift_StringProcessing.dylib": {
+    "requested": 4,
+    "matched": 4,
+    "missing": []
+  },
+  "/usr/lib/swift/libswiftos.dylib": {
+    "requested": 8,
+    "matched": 8,
+    "missing": []
+  },
+  "/usr/lib/swift/libswiftAppKit.dylib": {
+    "requested": 2,
+    "matched": 2,
+    "missing": []
+  },
+  "/usr/lib/swift/libswiftCoreGraphics.dylib": {
+    "requested": 7,
+    "matched": 7,
+    "missing": []
+  },
+  "@rpath/Sparkle.framework/Versions/B/Sparkle": {
+    "requested": 3,
+    "matched": 3,
+    "missing": []
+  },
+  "/System/Library/Frameworks/MetalKit.framework/Versions/A/MetalKit": {
+    "requested": 2,
+    "matched": 2,
+    "missing": []
+  }
+}

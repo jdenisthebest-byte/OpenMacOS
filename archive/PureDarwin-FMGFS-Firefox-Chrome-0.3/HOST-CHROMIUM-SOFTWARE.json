@@ -1,0 +1,18 @@
+{
+  "test": "real Linux Chromium packaged and extracted through FMG; not XNU or Google Chrome",
+  "image_bytes": 352490231,
+  "pack_ms": 900.92,
+  "unpack_ms": 192.44,
+  "tree_audit_passed": true,
+  "version_exit_code": 0,
+  "version": "Chromium 144.0.7559.96",
+  "version_stderr": "",
+  "software_graphics_diagnostic": true,
+  "sandboxed_headless": {
+    "exit_code": -9,
+    "timed_out": true,
+    "local_html_rendered": false,
+    "stderr_tail": "ate directory '/run/oai/dconf': Permission denied.  dconf will not work properly.\n[1700:1720:1204/143919.159286:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/oai/bus: No such file or directory\n[1700:1700:1204/143919.214149:ERROR:dbus/object_proxy.cc:573] Failed to call method: org.freedesktop.DBus.Properties.GetAll: object_path= /org/freedesktop/UPower/devices/DisplayDevice: unknown error type: \n[1700:1700:1204/143919.217211:ERROR:dbus/object_proxy.cc:573] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[1700:1720:1204/143919.217322:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/oai/bus: No such file or directory\n[1700:1700:1204/143919.225905:ERROR:dbus/object_proxy.cc:573] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[1700:1720:1204/143919.226217:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/oai/bus: No such file or directory\n[1700:1700:1204/143919.227949:ERROR:dbus/object_proxy.cc:573] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[1700:1720:1204/143919.230629:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/oai/bus: No such file or directory\nFontconfig error: Cannot load default config file: No such file: (null)\n[1700:1700:1204/143919.233905:ERROR:dbus/object_proxy.cc:573] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[1700:1720:1204/143919.234020:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/oai/bus: No such file or directory\n[1700:1700:1204/143919.234045:ERROR:dbus/object_proxy.cc:573] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n"
+  },
+  "reassessment": "This older smoke test navigated to a file:// URL. Follow-up CDP tests established that managed Chromium policy URLBlocklist [\"*\"] blocks all navigation; the URL policy is the page failure cause. EGL messages were incidental diagnostics and do not establish the cause."
+}

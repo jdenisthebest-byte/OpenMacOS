@@ -1,0 +1,45 @@
+{
+  "method": "Interleaved execution of the same SHA-256-matched Chromium binary extracted from FMG and DEB, --version only, 1 warmup per format, warm OS file cache. Not launch to first window, navigation, or renderer readiness. No security flags modified.",
+  "runs": 15,
+  "version": "Chromium 144.0.7559.96",
+  "samples_ms": {
+    "FMG": [
+      36.819,
+      31.044,
+      28.697,
+      27.171,
+      37.628,
+      33.805,
+      33.262,
+      27.0,
+      34.607,
+      30.469,
+      31.37,
+      29.159,
+      31.465,
+      25.562,
+      30.31
+    ],
+    "DEB": [
+      40.649,
+      31.02,
+      29.086,
+      39.936,
+      29.984,
+      40.754,
+      38.64,
+      37.899,
+      30.453,
+      28.626,
+      27.859,
+      30.392,
+      29.354,
+      32.875,
+      29.751
+    ]
+  },
+  "median_ms": {
+    "FMG": 31.044,
+    "DEB": 30.453
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "label": "policy-check",
+  "status": "skipped_by_managed_policy",
+  "browser_version": "Chromium 144.0.7559.96",
+  "policy_files": [
+    "/etc/chromium/policies/managed/000_policy_merge.json"
+  ],
+  "URLBlocklist": [
+    "*"
+  ],
+  "reason": "The managed wildcard URLBlocklist blocks all navigations. No policy was changed or bypassed.",
+  "sandbox_flags_changed": false
+}

@@ -1,0 +1,10 @@
+test_device_and_symlink_input_rejected (__main__.UpdateSafety.test_device_and_symlink_input_rejected) ... ok
+test_existing_destination_never_touched (__main__.UpdateSafety.test_existing_destination_never_touched) ... ok
+test_invalid_guest_paths (__main__.UpdateSafety.test_invalid_guest_paths) ... ok
+test_sparse_overwrite_clears_old_nonzero (__main__.UpdateSafety.test_sparse_overwrite_clears_old_nonzero) ... ok
+test_wrong_input_never_creates_output (__main__.UpdateSafety.test_wrong_input_never_creates_output) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.136s
+
+OK

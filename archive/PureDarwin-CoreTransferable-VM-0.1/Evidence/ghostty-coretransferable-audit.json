@@ -1,0 +1,34 @@
+{
+  "provider": "CoreTransferable",
+  "imports_by_consumer": {
+    "pd-candidate/Ghostty.app/Contents/MacOS/ghostty": [
+      "_$s14Representation16CoreTransferable0C0PTl",
+      "_$s16CoreTransferable0B0Mp",
+      "_$s16CoreTransferable0B0P14RepresentationAC_AA08TransferC0Tn",
+      "_$s16CoreTransferable0B0P22transferRepresentation0D0QzvgZTq",
+      "_$s16CoreTransferable18DataRepresentationV11contentType9exporting9importingACyxG07UniformF11Identifiers6UTTypeV_10Foundation0C0VxYaYbKcxAMYaYbKctcfC",
+      "_$s16CoreTransferable18DataRepresentationVMn",
+      "_$s16CoreTransferable18DataRepresentationVyxGAA08TransferD0AAMc",
+      "_$s16CoreTransferable22TransferRepresentationMp",
+      "_$sSo14NSItemProviderC16CoreTransferableE04loadD04type17completionHandlerSo10NSProgressCxm_ys6ResultOyxs5Error_pGYbctAC0D0RzlF",
+      "_$sSo14NSItemProviderC16CoreTransferableE8registeryyxyYbXAAC0D0RzlF"
+    ]
+  },
+  "unique_import_count": 10,
+  "candidate_checked": true,
+  "matched": [
+    "_$s14Representation16CoreTransferable0C0PTl",
+    "_$s16CoreTransferable0B0Mp",
+    "_$s16CoreTransferable0B0P14RepresentationAC_AA08TransferC0Tn",
+    "_$s16CoreTransferable0B0P22transferRepresentation0D0QzvgZTq",
+    "_$s16CoreTransferable18DataRepresentationVMn",
+    "_$s16CoreTransferable18DataRepresentationVyxGAA08TransferD0AAMc",
+    "_$s16CoreTransferable22TransferRepresentationMp"
+  ],
+  "unmatched": [
+    "_$s16CoreTransferable18DataRepresentationV11contentType9exporting9importingACyxG07UniformF11Identifiers6UTTypeV_10Foundation0C0VxYaYbKcxAMYaYbKctcfC",
+    "_$sSo14NSItemProviderC16CoreTransferableE04loadD04type17completionHandlerSo10NSProgressCxm_ys6ResultOyxs5Error_pGYbctAC0D0RzlF",
+    "_$sSo14NSItemProviderC16CoreTransferableE8registeryyxyYbXAAC0D0RzlF"
+  ],
+  "scope": "Direct Intel symbol names only. Matching names are not ABI or launch proof."
+}

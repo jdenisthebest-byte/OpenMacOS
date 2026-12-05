@@ -1,0 +1,305 @@
+{
+  "bundle": "Ghostty.app",
+  "identifier": "com.mitchellh.ghostty",
+  "version": "1.4.0",
+  "architecture": "x86_64",
+  "target": {
+    "platform": 1,
+    "minimum": "13.0.0"
+  },
+  "rpaths": [
+    "/usr/lib/swift",
+    "@executable_path/../Frameworks"
+  ],
+  "dependencies": [
+    {
+      "kind": "loader",
+      "path": "/usr/lib/dyld",
+      "status": "system-file",
+      "location": "/usr/lib/dyld"
+    },
+    {
+      "kind": "required",
+      "path": "/usr/lib/libc++.1.dylib",
+      "status": "system-file",
+      "location": "/usr/lib/libc++.1.dylib"
+    },
+    {
+      "kind": "required",
+      "path": "@rpath/Sparkle.framework/Versions/B/Sparkle",
+      "status": "bundled",
+      "location": "@bundle/Contents/Frameworks/Sparkle.framework/Versions/B/Sparkle"
+    },
+    {
+      "kind": "required",
+      "path": "/System/Library/Frameworks/Carbon.framework/Versions/A/Carbon",
+      "status": "system-file",
+      "location": "/System/Library/Frameworks/Carbon.framework/Versions/A/Carbon"
+    },
+    {
+      "kind": "required",
+      "path": "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+      "status": "system-file",
+      "location": "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation"
+    },
+    {
+      "kind": "required",
+      "path": "/usr/lib/libobjc.A.dylib",
+      "status": "system-file",
+      "location": "/usr/lib/libobjc.A.dylib"
+    },
+    {
+      "kind": "required",
+      "path": "/usr/lib/libSystem.B.dylib",
+      "status": "system-file",
+      "location": "/usr/lib/libSystem.B.dylib"
+    },
+    {
+      "kind": "required",
+      "path": "/System/Library/Frameworks/AppIntents.framework/Versions/A/AppIntents",
+      "status": "not-found-on-disk",
+      "location": null
+    },
+    {
+      "kind": "required",
+      "path": "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit",
+      "status": "system-file",
+      "location": "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit"
+    },
+    {
+      "kind": "required",
+      "path": "/System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices",
+      "status": "system-file",
+      "location": "/System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices"
+    },
+    {
+      "kind": "required",
+      "path": "/System/Library/Frameworks/ColorSync.framework/Versions/A/ColorSync",
+      "status": "system-file",
+      "location": "/System/Library/Frameworks/ColorSync.framework/Versions/A/ColorSync"
+    },
+    {
+      "kind": "required",
+      "path": "/System/Library/Frameworks/Combine.framework/Versions/A/Combine",
+      "status": "not-found-on-disk",
+      "location": null
+    },
+    {
+      "kind": "required",
+      "path": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+      "status": "system-file",
+      "location": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation"
+    },
+    {
+      "kind": "required",
+      "path": "/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics",
+      "status": "system-file",
+      "location": "/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics"
+    },
+    {
+      "kind": "required",
+      "path": "/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices",
+      "status": "system-file",
+      "location": "/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices"
+    },
+    {
+      "kind": "required",
+      "path": "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText",
+      "status": "system-file",
+      "location": "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText"
+    },
+    {
+      "kind": "required",
+      "path": "/System/Library/Frameworks/CoreTransferable.framework/Versions/A/CoreTransferable",
+      "status": "not-found-on-disk",
+      "location": null
+    },
+    {
+      "kind": "required",
+      "path": "/System/Library/Frameworks/CoreVideo.framework/Versions/A/CoreVideo",
+      "status": "system-file",
+      "location": "/System/Library/Frameworks/CoreVideo.framework/Versions/A/CoreVideo"
+    },
+    {
+      "kind": "required",
+      "path": "/System/Library/Frameworks/IOSurface.framework/Versions/A/IOSurface",
+      "status": "system-file",
+      "location": "/System/Library/Frameworks/IOSurface.framework/Versions/A/IOSurface"
+    },
+    {
+      "kind": "required",
+      "path": "/System/Library/Frameworks/Metal.framework/Versions/A/Metal",
+      "status": "system-file",
+      "location": "/System/Library/Frameworks/Metal.framework/Versions/A/Metal"
+    },
+    {
+      "kind": "required",
+      "path": "/System/Library/Frameworks/MetalKit.framework/Versions/A/MetalKit",
+      "status": "system-file",
+      "location": "/System/Library/Frameworks/MetalKit.framework/Versions/A/MetalKit"
+    },
+    {
+      "kind": "required",
+      "path": "/System/Library/Frameworks/QuartzCore.framework/Versions/A/QuartzCore",
+      "status": "system-file",
+      "location": "/System/Library/Frameworks/QuartzCore.framework/Versions/A/QuartzCore"
+    },
+    {
+      "kind": "required",
+      "path": "/System/Library/Frameworks/SwiftUI.framework/Versions/A/SwiftUI",
+      "status": "not-found-on-disk",
+      "location": null
+    },
+    {
+      "kind": "required",
+      "path": "/System/Library/Frameworks/UserNotifications.framework/Versions/A/UserNotifications",
+      "status": "system-file",
+      "location": "/System/Library/Frameworks/UserNotifications.framework/Versions/A/UserNotifications"
+    },
+    {
+      "kind": "required",
+      "path": "/usr/lib/swift/libswiftCore.dylib",
+      "status": "system-file",
+      "location": "/usr/lib/swift/libswiftCore.dylib"
+    },
+    {
+      "kind": "weak",
+      "path": "/usr/lib/swift/libswiftCoreAudio.dylib",
+      "status": "system-file",
+      "location": "/usr/lib/swift/libswiftCoreAudio.dylib"
+    },
+    {
+      "kind": "required",
+      "path": "/usr/lib/swift/libswiftCoreFoundation.dylib",
+      "status": "system-file",
+      "location": "/usr/lib/swift/libswiftCoreFoundation.dylib"
+    },
+    {
+      "kind": "weak",
+      "path": "/usr/lib/swift/libswiftCoreImage.dylib",
+      "status": "system-file",
+      "location": "/usr/lib/swift/libswiftCoreImage.dylib"
+    },
+    {
+      "kind": "weak",
+      "path": "/usr/lib/swift/libswiftCoreLocation.dylib",
+      "status": "not-found-on-disk",
+      "location": null
+    },
+    {
+      "kind": "required",
+      "path": "/usr/lib/swift/libswiftDarwin.dylib",
+      "status": "system-file",
+      "location": "/usr/lib/swift/libswiftDarwin.dylib"
+    },
+    {
+      "kind": "required",
+      "path": "/usr/lib/swift/libswiftDispatch.dylib",
+      "status": "system-file",
+      "location": "/usr/lib/swift/libswiftDispatch.dylib"
+    },
+    {
+      "kind": "weak",
+      "path": "/usr/lib/swift/libswiftIOKit.dylib",
+      "status": "system-file",
+      "location": "/usr/lib/swift/libswiftIOKit.dylib"
+    },
+    {
+      "kind": "weak",
+      "path": "/usr/lib/swift/libswiftMetal.dylib",
+      "status": "system-file",
+      "location": "/usr/lib/swift/libswiftMetal.dylib"
+    },
+    {
+      "kind": "weak",
+      "path": "/usr/lib/swift/libswiftMetalKit.dylib",
+      "status": "not-found-on-disk",
+      "location": null
+    },
+    {
+      "kind": "weak",
+      "path": "/usr/lib/swift/libswiftModelIO.dylib",
+      "status": "not-found-on-disk",
+      "location": null
+    },
+    {
+      "kind": "weak",
+      "path": "/usr/lib/swift/libswiftOSLog.dylib",
+      "status": "system-file",
+      "location": "/usr/lib/swift/libswiftOSLog.dylib"
+    },
+    {
+      "kind": "required",
+      "path": "/usr/lib/swift/libswiftObjectiveC.dylib",
+      "status": "system-file",
+      "location": "/usr/lib/swift/libswiftObjectiveC.dylib"
+    },
+    {
+      "kind": "weak",
+      "path": "/usr/lib/swift/libswiftQuartzCore.dylib",
+      "status": "system-file",
+      "location": "/usr/lib/swift/libswiftQuartzCore.dylib"
+    },
+    {
+      "kind": "weak",
+      "path": "/usr/lib/swift/libswiftSpatial.dylib",
+      "status": "not-found-on-disk",
+      "location": null
+    },
+    {
+      "kind": "required",
+      "path": "/usr/lib/swift/libswiftSystem.dylib",
+      "status": "not-found-on-disk",
+      "location": null
+    },
+    {
+      "kind": "required",
+      "path": "/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib",
+      "status": "not-found-on-disk",
+      "location": null
+    },
+    {
+      "kind": "weak",
+      "path": "/usr/lib/swift/libswiftXPC.dylib",
+      "status": "system-file",
+      "location": "/usr/lib/swift/libswiftXPC.dylib"
+    },
+    {
+      "kind": "required",
+      "path": "/usr/lib/swift/libswift_Concurrency.dylib",
+      "status": "system-file",
+      "location": "/usr/lib/swift/libswift_Concurrency.dylib"
+    },
+    {
+      "kind": "required",
+      "path": "/usr/lib/swift/libswift_StringProcessing.dylib",
+      "status": "not-found-on-disk",
+      "location": null
+    },
+    {
+      "kind": "required",
+      "path": "/usr/lib/swift/libswiftos.dylib",
+      "status": "not-found-on-disk",
+      "location": null
+    },
+    {
+      "kind": "weak",
+      "path": "/usr/lib/swift/libswiftsimd.dylib",
+      "status": "system-file",
+      "location": "/usr/lib/swift/libswiftsimd.dylib"
+    },
+    {
+      "kind": "required",
+      "path": "/usr/lib/swift/libswiftAppKit.dylib",
+      "status": "not-found-on-disk",
+      "location": null
+    },
+    {
+      "kind": "required",
+      "path": "/usr/lib/swift/libswiftCoreGraphics.dylib",
+      "status": "not-found-on-disk",
+      "location": null
+    }
+  ],
+  "launch_verified": false
+}

@@ -1,0 +1,139 @@
+diff --git a/src/Kernel/Extensions/PDACPIPlatform/PDACPII2C.cpp b/src/Kernel/Extensions/PDACPIPlatform/PDACPII2C.cpp
+--- a/src/Kernel/Extensions/PDACPIPlatform/PDACPII2C.cpp
++++ b/src/Kernel/Extensions/PDACPIPlatform/PDACPII2C.cpp
+@@ -144,3 +144,3 @@
+     uacpi_for_each_device_resource(ctrl, "_CRS", pd_i2c_mmio_res, &regs);
+-    if (regs.base == 0 || regs.length == 0) {
++    if (regs.base == 0 || regs.length < 0x100) {
+         kprintf("PDACPIPlatform: i2c controller %s has no registers\n", path);
+@@ -188,3 +188,5 @@
+ 
+-    bzero(&conn, sizeof(conn));
++    if (path == NULL)
++        return UACPI_ITERATION_DECISION_CONTINUE;
++    bzero(&conn, sizeof(conn));
+     if (uacpi_eval_sta(node, &sta) == UACPI_STATUS_OK && !(sta & 1))
+@@ -192,3 +194,3 @@
+     uacpi_for_each_device_resource(node, "_CRS", pd_i2c_conn_res, &conn);
+-    if (!conn.found) {
++    if (!conn.found || conn.addr < 0x08 || conn.addr > 0x77 || conn.speed == 0) {
+         kprintf("PDACPIPlatform: %s has no I2C connection\n", path);
+@@ -196,3 +198,3 @@
+     }
+-    if (!pd_i2c_hid_descr(node, &descr)) {
++    if (!pd_i2c_hid_descr(node, &descr) || descr > 0xffff) {
+         kprintf("PDACPIPlatform: %s has no HID descriptor address\n", path);
+diff --git a/src/Kernel/Extensions/PDDesignWareI2C/PDDesignWareI2C.cpp b/src/Kernel/Extensions/PDDesignWareI2C/PDDesignWareI2C.cpp
+--- a/src/Kernel/Extensions/PDDesignWareI2C/PDDesignWareI2C.cpp
++++ b/src/Kernel/Extensions/PDDesignWareI2C/PDDesignWareI2C.cpp
+@@ -77,4 +77,10 @@
+     }
++    // AMDI0019 needs platform-specific arbitration (see Linux DesignWare driver).
++    // Do not access shared registers until a verified semaphore implementation exists.
++    if (strcmp(provider->getName(), "AMDI0019") == 0) {
++        IOLog("PDDesignWareI2C: AMDI0019 arbitration unsupported; not attaching\n");
++        return false;
++    }
+     fMap = provider->mapDeviceMemoryWithIndex(0, kIOMapInhibitCache);
+-    if (fMap == NULL) {
++    if (fMap == NULL || fMap->getLength() < 0x100) {
+         IOLog("PDDesignWareI2C: %s has no register window\n", provider->getName());
+@@ -86,4 +92,5 @@
+     if (type != kCompTypeValue) {
+         IOLog("PDDesignWareI2C: %s is not a DesignWare I2C block (0x%08x)\n", provider->getName(), type);
++        fRegs = NULL; // free() must not write to an unrecognised block
+         return false;
+     }
+@@ -108,4 +115,7 @@
+ 
+-    setEnabled(false);
++    if (!setEnabled(false)) {
++        IOLog("PDDesignWareI2C: controller did not disable\n");
++        return false;
++    }
+     setupTiming(hz);
+     wr(kIntrMask, 0);
+@@ -185,5 +195,6 @@
+     (void)rd(kClrIntr);
+     if (!setEnabled(true)) {
++        (void)setEnabled(false);
+         return kIOReturnBusy;
+     }
+ 
+@@ -228,11 +239,23 @@
+ 
+-    // the STOP has to go out before the next transfer retargets the block
+-    while (ret == kIOReturnSuccess && !(rd(kRawIntrStat) & kIntrStopDet) && waited < timeoutUs) {
+-        IODelay(10);
+-        waited += 10;
+-    }
+-    (void)rd(kClrIntr);
+-    if (ret == kIOReturnSuccess && waited >= timeoutUs) {
+-        ret = kIOReturnTimeout;
+-    }
++    // A write can abort after the last byte is queued. Inspect abort before clearing.
++    while (ret == kIOReturnSuccess) {
++        UInt32 raw = rd(kRawIntrStat);
++        if (raw & kIntrTxAbrt) {
++            UInt32 why = rd(kTxAbrtSource);
++            ret = (why & 0xf) ? kIOReturnNotResponding : kIOReturnIOError;
++            break;
++        }
++        if (raw & kIntrStopDet)
++            break;
++        if (waited >= timeoutUs) {
++            ret = kIOReturnTimeout;
++            break;
++        }
++        IODelay(10);
++        waited += 10;
++    }
++    // Leave an idle block on both success and failure; serialize via PDI2CFamily.
++    if (!setEnabled(false) && ret == kIOReturnSuccess)
++        ret = kIOReturnBusy;
++    (void)rd(kClrIntr);
+     if (ret == kIOReturnTimeout && !(options & kPDI2CTransferQuiet)) {
+diff --git a/src/Kernel/Extensions/PDI2CHID/PDI2CHIDDevice.cpp b/src/Kernel/Extensions/PDI2CHID/PDI2CHIDDevice.cpp
+--- a/src/Kernel/Extensions/PDI2CHID/PDI2CHIDDevice.cpp
++++ b/src/Kernel/Extensions/PDI2CHID/PDI2CHIDDevice.cpp
+@@ -101,3 +101,5 @@
+     // something that ACKs and returns anything else is not an I2C-HID device
+-    if (LE16(0) != HID_DESC_LENGTH || rdescLength == 0 || rdescLength > kMaxReportDescriptor) {
++    if (LE16(0) != HID_DESC_LENGTH || LE16(2) != 0x0100 ||
++        rdescLength == 0 || rdescLength > kMaxReportDescriptor ||
++        fMaxInput < 3 || fMaxInput > sizeof(fBuffer)) {
+         return false;
+@@ -128,4 +130,5 @@
+     if (rp != kIOReturnSuccess || rr != kIOReturnSuccess) {
+         IOLog("PDI2CHID: 0x%02x power/reset 0x%x/0x%x\n", fBus->address(), rp, rr);
++        return false;
+     }
+ 
+@@ -167,3 +170,8 @@
+ 
++    // ACPI GPIO routing is not implemented here. Never silently poll an unknown ACPI device.
++    if (!forcePoll && provider->getProperty("acpi-path") != NULL) {
++        IOLog("PDI2CHID: ACPI IRQ unavailable; pdi2chid_poll=1 is diagnostic opt-in only\n");
++        return false;
++    }
+     // Fallback to polling only works if the device answers an idle read with a zero-length
+     // report, which the spec does not promise (observed x13s elan devices do)
+@@ -214,5 +222,5 @@
+ 
+-    if (want < 2 || want > sizeof(fBuffer)) {
+-        want = sizeof(fBuffer);
++    if (want < 3 || want > sizeof(fBuffer)) {
++        return false;
+     }
+     if (fBus->transfer(NULL, 0, fBuffer, want, kPDI2CTransferQuiet) != kIOReturnSuccess) {
+@@ -221,8 +229,9 @@
+     n = (UInt32)(fBuffer[0] | (fBuffer[1] << 8));
+     if (n <= 2) {
++        fLastLength = 0;
+         return false;
+     }
+     if (n > want) {
+-        n = want;
++        return false; // never send a truncated HID report into IOHIDFamily
+     }
+     // when polled the same report again is the device repeating itself

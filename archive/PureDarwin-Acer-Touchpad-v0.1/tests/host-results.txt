@@ -1,0 +1,39 @@
+PASS first contact anchors
+PASS single finger right and down
+PASS single finger left and up
+PASS stationary frame no motion
+PASS second finger anchors, no cursor jump
+PASS two finger vertical scroll
+PASS two finger horizontal scroll
+PASS contact slot reorder stable
+PASS finger identity change anchors
+PASS lifting one finger anchors
+PASS lifting all clears state
+PASS recontact anchors
+PASS simulated resume gap anchors
+PASS motion after simulated resume
+PASS large coordinate discontinuity rejected
+PASS out of range frame resets
+PASS duplicate contact IDs rejected
+PASS three contacts rejected for gestures
+PASS cancel resets state
+PASS backwards timestamps reanchor
+PASS subpixel accumulation
+21/21 synthetic gesture tests passed
+test_empty (__main__.DetectionTests.test_empty) ... ok
+test_mock_amd_touchpad (__main__.DetectionTests.test_mock_amd_touchpad) ... ok
+test_unrelated_mouse_not_touchpad (__main__.DetectionTests.test_unrelated_mouse_not_touchpad) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.006s
+
+OK
+6	4	src/Kernel/Extensions/PDACPIPlatform/PDACPII2C.cpp
+34	11	src/Kernel/Extensions/PDDesignWareI2C/PDDesignWareI2C.cpp
+13	4	src/Kernel/Extensions/PDI2CHID/PDI2CHIDDevice.cpp
+4	0	src/Kernel/Extensions/PDI2CHID/PDI2CHIDDevice.cpp
+5	0	src/Kernel/Extensions/IOHIDFamily/IOHIDFamily/IOHIDEventDriver.h
+34	0	src/Kernel/Extensions/IOHIDFamily/IOHIDFamily/IOHIDEventDriver.cpp
+41	0	src/Kernel/Extensions/IOHIDFamily/IOHIDFamily/PDTouchpadGestures.h
+PASS both patches apply sequentially to synthetic hunk-context fixture; not an upstream checkout or kernel build
+Patch syntax parsed; full checkout check is separate.

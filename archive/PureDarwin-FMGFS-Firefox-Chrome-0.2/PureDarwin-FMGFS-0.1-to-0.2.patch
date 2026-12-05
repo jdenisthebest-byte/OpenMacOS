@@ -1,0 +1,914 @@
+diff --git a/tools/acer/fmg/FORMAT.md b/tools/acer/fmg/FORMAT.md
+index 308c93f..75b081e 100644
+--- a/tools/acer/fmg/FORMAT.md
++++ b/tools/acer/fmg/FORMAT.md
+@@ -9,3 +9,5 @@ Index: count records, sorted by UTF-8 path bytes, with no duplicates. Record fix
+ Payload: file bytes and link target bytes, contiguous, no padding. CRC covers each payload, not the metadata, and detects accidental corruption, not malicious tampering. Use independently trusted whole-image SHA-256 and software signature/provenance verification for trusted packages. FMG is not an application security boundary: installed programs execute with user permissions.
+ 
+ No xattrs, ACLs, ownership, timestamps, hardlink identity, encryption, compression, journal, block allocation, writable mount, kernel VFS registration or FUSE driver yet. Extraction normalizes permissions to remove group/other write access and guarantees owner readability/traversability. Extraction is into a fresh private directory under a trusted parent; do not use shared writable parents or concurrently mutate pack sources. The pack operation publishes by same-filesystem hard link and needs a backing filesystem with hardlink support. Interrupted installation can leave temporary files; no crash-consistent on-disk journal is promised. Use a non-root account for launching programs.
++
++Engine release 0.2 retains this exact format. The reference reader uses reusable 1 MiB buffers and sequential verification; the Rust source uses 1 MiB buffers and slicing-by-eight CRC-32. The Python `audit IMAGE DIR` command compares the extracted tree to the image, including normalized permissions and byte contents. None of these changes alters the disk layout.
+diff --git a/tools/acer/fmg/HOST-BENCHMARK.json b/tools/acer/fmg/HOST-BENCHMARK.json
+index 970df53..3bf7f0a 100644
+--- a/tools/acer/fmg/HOST-BENCHMARK.json
++++ b/tools/acer/fmg/HOST-BENCHMARK.json
+@@ -3,10 +3,10 @@
+   "engine": "Python reference",
+   "fixture": "synthetic 64 MiB data + 256 small files + synthetic Mach-O header; not Firefox",
+   "image_bytes": 68185421,
+-  "pack_ms": 133.75,
+-  "verify_ms": 24.42,
+-  "first_install_ms": 142.0,
+-  "warm_launch_plan_median_ms": 0.178,
++  "pack_ms": 274.02,
++  "verify_ms": 23.05,
++  "first_install_ms": 213.93,
++  "warm_launch_plan_median_ms": 0.192,
+   "warm_launch_plan_samples": 30,
+   "page_cache": "not flushed; first install not guaranteed cold disk",
+   "actual_browser_launched": false
+diff --git a/tools/acer/fmg/HOST-CHROMIUM-SOFTWARE.json b/tools/acer/fmg/HOST-CHROMIUM-SOFTWARE.json
+new file mode 100644
+index 0000000..b2c3b78
+--- /dev/null
++++ b/tools/acer/fmg/HOST-CHROMIUM-SOFTWARE.json
+@@ -0,0 +1,17 @@
++{
++  "test": "real Linux Chromium packaged and extracted through FMG; not XNU or Google Chrome",
++  "image_bytes": 352490231,
++  "pack_ms": 900.92,
++  "unpack_ms": 192.44,
++  "tree_audit_passed": true,
++  "version_exit_code": 0,
++  "version": "Chromium 144.0.7559.96",
++  "version_stderr": "",
++  "software_graphics_diagnostic": true,
++  "sandboxed_headless": {
++    "exit_code": -9,
++    "timed_out": true,
++    "local_html_rendered": false,
++    "stderr_tail": "ate directory '/run/oai/dconf': Permission denied.  dconf will not work properly.\n[1700:1720:1204/143919.159286:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/oai/bus: No such file or directory\n[1700:1700:1204/143919.214149:ERROR:dbus/object_proxy.cc:573] Failed to call method: org.freedesktop.DBus.Properties.GetAll: object_path= /org/freedesktop/UPower/devices/DisplayDevice: unknown error type: \n[1700:1700:1204/143919.217211:ERROR:dbus/object_proxy.cc:573] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[1700:1720:1204/143919.217322:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/oai/bus: No such file or directory\n[1700:1700:1204/143919.225905:ERROR:dbus/object_proxy.cc:573] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[1700:1720:1204/143919.226217:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/oai/bus: No such file or directory\n[1700:1700:1204/143919.227949:ERROR:dbus/object_proxy.cc:573] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[1700:1720:1204/143919.230629:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/oai/bus: No such file or directory\nFontconfig error: Cannot load default config file: No such file: (null)\n[1700:1700:1204/143919.233905:ERROR:dbus/object_proxy.cc:573] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[1700:1720:1204/143919.234020:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/oai/bus: No such file or directory\n[1700:1700:1204/143919.234045:ERROR:dbus/object_proxy.cc:573] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n"
++  }
++}
+diff --git a/tools/acer/fmg/HOST-CHROMIUM.json b/tools/acer/fmg/HOST-CHROMIUM.json
+new file mode 100644
+index 0000000..879b10d
+--- /dev/null
++++ b/tools/acer/fmg/HOST-CHROMIUM.json
+@@ -0,0 +1,16 @@
++{
++  "test": "real Linux Chromium packaged and extracted through FMG; not XNU or Google Chrome",
++  "image_bytes": 352490231,
++  "pack_ms": 774.96,
++  "unpack_ms": 218.09,
++  "tree_audit_passed": true,
++  "version_exit_code": 0,
++  "version": "Chromium 144.0.7559.96",
++  "version_stderr": "",
++  "sandboxed_headless": {
++    "exit_code": -9,
++    "timed_out": true,
++    "local_html_rendered": false,
++    "stderr_tail": "Owner: object_path= /org/freedesktop/DBus: unknown error type: \n[1651:1651:1204/143856.033816:ERROR:ui/gl/angle_platform_impl.cc:42] DisplayVkXcb.cpp:62 (initialize): xcb_connect() failed, error 1\nERR: DisplayVkXcb.cpp:62 (initialize): xcb_connect() failed, error 1\n[1651:1651:1204/143856.033907:ERROR:ui/gl/angle_platform_impl.cc:42] Display.cpp:1097 (initialize): ANGLE Display::initialize error 0: Not initialized.\nERR: Display.cpp:1097 (initialize): ANGLE Display::initialize error 0: Not initialized.\n[1651:1651:1204/143856.033963:ERROR:ui/gl/egl_util.cc:92] EGL Driver message (Critical) eglInitialize: Not initialized.\n[1651:1651:1204/143856.033996:ERROR:ui/gl/gl_display.cc:639] eglInitialize SwANGLE failed with error EGL_NOT_INITIALIZED\n[1651:1651:1204/143856.034026:ERROR:ui/gl/gl_display.cc:674] Initialization of all EGL display types failed.\n[1651:1651:1204/143856.034055:ERROR:ui/ozone/common/gl_ozone_egl.cc:26] GLDisplayEGL::Initialize failed.\n[1651:1651:1204/143856.035555:ERROR:ui/gl/angle_platform_impl.cc:42] DisplayVkXcb.cpp:62 (initialize): xcb_connect() failed, error 1\nERR: DisplayVkXcb.cpp:62 (initialize): xcb_connect() failed, error 1\n[1651:1651:1204/143856.035663:ERROR:ui/gl/angle_platform_impl.cc:42] Display.cpp:1097 (initialize): ANGLE Display::initialize error 0: Not initialized.\nERR: Display.cpp:1097 (initialize): ANGLE Display::initialize error 0: Not initialized.\n[1651:1651:1204/143856.035718:ERROR:ui/gl/egl_util.cc:92] EGL Driver message (Critical) eglInitialize: Not initialized.\n[1651:1651:1204/143856.035823:ERROR:ui/gl/gl_display.cc:639] eglInitialize SwANGLE failed with error EGL_NOT_INITIALIZED\n[1651:1651:1204/143856.035861:ERROR:ui/gl/gl_display.cc:674] Initialization of all EGL display types failed.\n[1651:1651:1204/143856.035888:ERROR:ui/ozone/common/gl_ozone_egl.cc:26] GLDisplayEGL::Initialize failed.\n[1651:1651:1204/143856.037781:ERROR:components/viz/service/main/viz_main_impl.cc:189] Exiting GPU process due to errors during initialization\n"
++  }
++}
+diff --git a/tools/acer/fmg/HOST-TESTS.txt b/tools/acer/fmg/HOST-TESTS.txt
+index 88c5421..5d87bbb 100644
+--- a/tools/acer/fmg/HOST-TESTS.txt
++++ b/tools/acer/fmg/HOST-TESTS.txt
+@@ -1,30 +1,42 @@
+-test_absolute_link (__main__.TestFMG.test_absolute_link) ... ok
+-test_bad_index_offsets (__main__.TestFMG.test_bad_index_offsets) ... ok
+-test_crc (__main__.TestFMG.test_crc) ... ok
+-test_empty (__main__.TestFMG.test_empty) ... ok
+-test_header_truncated (__main__.TestFMG.test_header_truncated) ... ok
+-test_internal_framework_links (__main__.TestFMG.test_internal_framework_links) ... ok
+-test_large_file (__main__.TestFMG.test_large_file) ... ok
+-test_link_escape_via_symlink (__main__.TestFMG.test_link_escape_via_symlink) ... ok
+-test_loop (__main__.TestFMG.test_loop) ... ok
+-test_no_overwrite (__main__.TestFMG.test_no_overwrite) ... ok
+-test_path_traversal (__main__.TestFMG.test_path_traversal) ... ok
+-test_reproducible (__main__.TestFMG.test_reproducible) ... ok
+-test_roundtrip (__main__.TestFMG.test_roundtrip) ... ok
+-test_special_file (__main__.TestFMG.test_special_file) ... ok
+-test_unsafe_link (__main__.TestFMG.test_unsafe_link) ... ok
+-test_cached_no_image_needed (__main__.TestFirefox.test_cached_no_image_needed) ... ok
+-test_fat_x64 (__main__.TestFirefox.test_fat_x64) ... ok
+-test_missing_install (__main__.TestFirefox.test_missing_install) ... ok
+-test_pack_install_launch_plan (__main__.TestFirefox.test_pack_install_launch_plan) ... ok
+-test_private_store (__main__.TestFirefox.test_private_store) ... ok
+-test_profile_escape (__main__.TestFirefox.test_profile_escape) ... ok
+-test_profile_refuses_overwrite (__main__.TestFirefox.test_profile_refuses_overwrite) ... ok
+-test_profile_separate (__main__.TestFirefox.test_profile_separate) ... ok
+-test_reject_arm_only (__main__.TestFirefox.test_reject_arm_only) ... ok
+-test_reject_wrong_hash (__main__.TestFirefox.test_reject_wrong_hash) ... ok
++test_arm_only (test_chrome.Chrome.test_arm_only) ... ok
++test_audit (test_chrome.Chrome.test_audit) ... ok
++test_audit_detects_modified_same_length (test_chrome.Chrome.test_audit_detects_modified_same_length) ... ok
++test_cache_bad_hash (test_chrome.Chrome.test_cache_bad_hash) ... ok
++test_chromium_brand (test_chrome.Chrome.test_chromium_brand) ... ok
++test_cli (test_chrome.Chrome.test_cli) ... ok
++test_empty_file_and_stream (test_chrome.Chrome.test_empty_file_and_stream) ... ok
++test_known_cache_no_copy (test_chrome.Chrome.test_known_cache_no_copy) ... ok
++test_native_name_and_framework (test_chrome.Chrome.test_native_name_and_framework) ... ok
++test_profile_isolation (test_chrome.Chrome.test_profile_isolation) ... ok
++test_sandbox_not_disabled (test_chrome.Chrome.test_sandbox_not_disabled) ... ok
++test_wrong_browser (test_chrome.Chrome.test_wrong_browser) ... ok
++test_absolute_link (test_fmg.TestFMG.test_absolute_link) ... ok
++test_bad_index_offsets (test_fmg.TestFMG.test_bad_index_offsets) ... ok
++test_crc (test_fmg.TestFMG.test_crc) ... ok
++test_empty (test_fmg.TestFMG.test_empty) ... ok
++test_header_truncated (test_fmg.TestFMG.test_header_truncated) ... ok
++test_internal_framework_links (test_fmg.TestFMG.test_internal_framework_links) ... ok
++test_large_file (test_fmg.TestFMG.test_large_file) ... ok
++test_link_escape_via_symlink (test_fmg.TestFMG.test_link_escape_via_symlink) ... ok
++test_loop (test_fmg.TestFMG.test_loop) ... ok
++test_no_overwrite (test_fmg.TestFMG.test_no_overwrite) ... ok
++test_path_traversal (test_fmg.TestFMG.test_path_traversal) ... ok
++test_reproducible (test_fmg.TestFMG.test_reproducible) ... ok
++test_roundtrip (test_fmg.TestFMG.test_roundtrip) ... ok
++test_special_file (test_fmg.TestFMG.test_special_file) ... ok
++test_unsafe_link (test_fmg.TestFMG.test_unsafe_link) ... ok
++test_cached_no_image_needed (test_fmg.TestFirefox.test_cached_no_image_needed) ... ok
++test_fat_x64 (test_fmg.TestFirefox.test_fat_x64) ... ok
++test_missing_install (test_fmg.TestFirefox.test_missing_install) ... ok
++test_pack_install_launch_plan (test_fmg.TestFirefox.test_pack_install_launch_plan) ... ok
++test_private_store (test_fmg.TestFirefox.test_private_store) ... ok
++test_profile_escape (test_fmg.TestFirefox.test_profile_escape) ... ok
++test_profile_refuses_overwrite (test_fmg.TestFirefox.test_profile_refuses_overwrite) ... ok
++test_profile_separate (test_fmg.TestFirefox.test_profile_separate) ... ok
++test_reject_arm_only (test_fmg.TestFirefox.test_reject_arm_only) ... ok
++test_reject_wrong_hash (test_fmg.TestFirefox.test_reject_wrong_hash) ... ok
+ 
+ ----------------------------------------------------------------------
+-Ran 25 tests in 0.106s
++Ran 37 tests in 1.251s
+ 
+ OK
+diff --git a/tools/acer/fmg/README.md b/tools/acer/fmg/README.md
+index 8bdaa49..f7fd462 100644
+--- a/tools/acer/fmg/README.md
++++ b/tools/acer/fmg/README.md
+@@ -1,48 +1,44 @@
+-# PureDarwin Acer FMGFS + Firefox port adapter v0.1
++# PureDarwin Acer FMGFS v0.2 + Firefox + Chrome
+ 
+-Experimental source add-on to the Acer PureDarwin project at upstream commit `4edd63a20f65ca941233ee7cd4da01fe5e4f0953`. This release adds an immutable, portable `.fmg` filesystem-image format, not a new bootable or writable kernel filesystem. It preserves the previous Linux GUI package subsystem in `previous-release/` and does not replace the original disk filesystem or rebuild the boot image.
++Incremental add-on for the earlier experimental PureDarwin Acer project. Retains FMG v1 disk-format compatibility and the prior DEB/RPM GUI subsystem archive. This is an immutable userspace filesystem image and cached application launcher, NOT a bootable writable filesystem, full browser port or a rebuilt PureDarwin disk image.
+ 
+-## Install / test
++## Install tools
+ 
+-Use Python 3.9+ and, for the Rust engine, Rust/Cargo 1.65+ on a Unix-like supported host. `./install-tools.sh` builds the engine if Cargo is available, runs Rust tests and checks interoperability. No crates are downloaded. If Cargo is unavailable, it installs the Python reference only. Add `$HOME/.local/bin` to PATH. On a host with Rust, use `cargo test --offline --manifest-path fmg/Cargo.toml` and `cargo build --release --offline --manifest-path fmg/Cargo.toml`. See `FORMAT.md`.
++Use Python 3.9+ and optionally Rust/Cargo 1.65+ on a Unix-like supported host. `./install-tools.sh` installs both launchers; with Cargo present it builds/tests Rust and checks Python/Rust interoperability offline. Without Cargo it uses the Python reference implementation. Set PATH to include `$HOME/.local/bin`.
+ 
+-```sh
+-python3 tests/test_fmg.py
+-python3 tests/benchmark_fmg.py
+-# Run from the source folder:
+-python3 fmg.py pack ./my-directory ./my-app.fmg
+-python3 fmg.py verify ./my-app.fmg
+-python3 fmg.py list ./my-app.fmg
+-python3 fmg.py unpack ./my-app.fmg ./fresh-output
+-# If Rust is installed:
+-fmgfs list ./my-app.fmg
++```
++./install-tools.sh
++fmg pack my-directory my-app.fmg
++fmg verify my-app.fmg
++fmg unpack my-app.fmg fresh-output
++fmg audit my-app.fmg fresh-output
++python3 -m unittest discover -s tests -p 'test_*.py' -v
+ ```
+ 
+-`fmgfs` supports pack/list/verify/unpack/cat. Indexed lookup avoids scanning file payloads, and the engine streams file contents in 128 KiB buffers; the index and link map consume additional memory. No compression or filesystem-wide mmap is used. These are design choices, not measured speed or RAM improvements over existing filesystems. The reference benchmark uses a synthetic bundle only. See `HOST-TESTS.txt` and `HOST-BENCHMARK.json`.
++FMG v0.2 changes: 1 MiB reusable read buffers, sequential Python verification, Rust slicing-by-eight IEEE CRC32 instead of byte-by-byte CRC, cached reinstall with known expected hash avoids rewriting a full snapshot, installed tree byte-for-byte audit against a SHA-256-verified image, separate Firefox and Chrome stores/profiles, native Chrome and Chromium bundle handling including internal framework symlinks. The format remains FMGFS1. The Python audit command is used even when the Rust engine is installed. There is no claimed measured Rust speedup, because no Rust compiler was present and download DNS failed. The CRC algorithm's independent Python model matched the standard CRC32 oracle; this is not a Rust execution test.
+ 
+-## Native Firefox packaging
++## Browsers
+ 
+-Start with a locally supplied authentic Intel or universal macOS Firefox.app. Verify the original signature on a trusted Mac before packaging. Run on a regular user account, not the root desktop used by the previous Acer preview. The adapter requires Python 3.9+ on the target; install it first or use the built Rust engine to unpack manually.
++For a genuine locally supplied x86-64 or universal Mach-O bundle, after validating its provenance and signature on a trusted machine:
+ 
+-```sh
+-./pd-firefox pack /path/to/Firefox.app ./Firefox.fmg
+-./pd-firefox install ./Firefox.fmg --sha256 SHA256_PRINTED_BY_PACK
+-./pd-firefox run INSTALL_ID --dry-run
+-./pd-firefox run INSTALL_ID
+-# Optional, separate profile and 128 MiB disk cache cap, not a RAM guarantee:
+-./pd-firefox run INSTALL_ID --low-memory
+-# Use the compiled Rust engine for pack/install instead of Python:
+-./pd-firefox --engine /path/to/fmgfs pack /path/to/Firefox.app ./Firefox.fmg
+ ```
++pd-firefox pack /path/to/Firefox.app Firefox.fmg
++pd-chrome pack '/path/to/Google Chrome.app' Chrome.fmg
++pd-chrome install Chrome.fmg --sha256 SHA256_PRINTED_BY_PACK
++pd-chrome audit INSTALL_ID Chrome.fmg
++pd-chrome run INSTALL_ID --dry-run
++pd-chrome run INSTALL_ID
++```
++
++Same install/audit/run commands apply to `pd-firefox`. `--low-memory` requests a 128 MiB disk cache cap in a separate profile by default; it is not a RAM cap. `--engine /path/to/fmgfs` before `pack` or `install` selects the compiled Rust implementation. Launch is permitted only on an unprivileged Darwin account. No browser executable, GPU acceleration or sandbox settings are patched. Chromium source build directions are in `chrome/README.md`; original Firefox source-build notes remain in `firefox/`. Neither browser is rebuilt from source here. For experimental browsers, verify process isolation, TLS, graphics, and updates before internet use. No claim of daily-driver security or hardware acceleration.
+ 
+-Install copies and hashes the archive, extracts it once into a private content-addressed app directory and checks Firefox's bundle ID and executable architecture. Subsequent launch by ID uses the cached app, even when the FMG image is absent. Profiles live separately. The executable is not rebuilt, and its sandbox settings are not weakened. The low-memory profile only caps disk cache; it does not guarantee lower browser RAM or faster pages. Do not use this experimental OS as a daily browser until its security, sandbox, TLS and update behavior is independently verified.
++The installer hashes a private image snapshot for new installs. A known cached ID is hash-checked against the input without a duplicate snapshot; the cached tree itself can be checked using `audit`. Cache and audit use private, user-owned directories; do not modify cache contents concurrently or treat FMG as an application sandbox. Audit checks normalized mode, file contents and size, directory set and symlink targets, not macOS xattrs or signatures. See FORMAT.md for format limitations.
+ 
+-The Firefox source-build recipe is `firefox/mozconfig-puredarwin-opt`. It requests optimized Rust and standard optimized C/C++ builds, with optional PGO on a supported Intel macOS build host. The full Gecko tree is not bundled or compiled here. PureDarwin upstream reports stock Firefox running since October 2026; this does not establish compatibility with any arbitrary Firefox version or our Acer image. See `firefox/README.md`.
++## Verification
+ 
+-## Verified vs blocked
++- 37 host Python tests (25 original + 12 new) passed. Native browser fixtures contain synthetic Mach-O headers only.
++- A real locally installed Linux Chromium runtime was packed into a 352,490,231-byte FMG, unpacked, and all extracted files audited. The extracted executable returned its version successfully. Both local page rendering diagnostics timed out; see captured JSON logs. Neither is a native XNU test.
++- Rust toolchain absent, no Rust compilation/cross-engine execution performed; PureDarwin VM/boot/hardware not available. The Rust optimizations need validation on a compiler-equipped host.
++- No actual Chrome or Firefox native launch, real native browser performance, Radeon GPU acceleration, VFS driver, writable mount, or PureDarwin boot image rebuild verified. No browser binaries are redistributed.
+ 
+-- Python FMG and simulated Firefox package/launch planning: tested by 25 host tests (Linux).
+-- Rust implementation and cross-engine tests: source provided, not compiled here (no Rust toolchain; apt update timed out).
+-- The sample `.fmg` contains example data, not an actual Firefox binary.
+-- No native Firefox launch, XNU FMG execution, actual browser performance, Radeon GPU acceleration, kernel mounting, or boot image rebuild verified.
+-- Next: compile the Rust engine for the PureDarwin x86_64 target with its compatible SDK/runtime, verify ABI and toolchain, run it in the VM, install a trusted Firefox.app, verify process sandbox/GUI/graphics and network behavior, benchmark startup and browsing on the physical Acer. Keep ext4 as the backing filesystem until a VFS driver and robust crash-recovery model are designed and tested.
++Next: compile fmgfs for the matching PureDarwin target, install in an unprivileged GUI session, test native Chrome and Firefox against real frameworks and subprocess APIs, then fix the observed failures. Keep ext4/APFS backing storage and use the userspace image format until a separately tested writable VFS exists.
+diff --git a/tools/acer/fmg/chrome/README.md b/tools/acer/fmg/chrome/README.md
+new file mode 100644
+index 0000000..497c7db
+--- /dev/null
++++ b/tools/acer/fmg/chrome/README.md
+@@ -0,0 +1,34 @@
++# Chrome / Chromium on PureDarwin
++
++This adapter packages an authentic, locally supplied Intel or universal macOS Google Chrome.app or Chromium.app. It does not contain Google's proprietary browser, Google API keys, or a rebuilt Chromium binary. The native executable must have an x86-64 Mach-O slice. Internal framework symlinks and helper applications are preserved by FMG. Unlike the Firefox adapter, the main executable may contain spaces. Browser data lives outside the immutable package. The normal launch uses Chrome's existing security settings; the optional low-memory switch only requests a smaller disk cache.
++
++## Native test sequence
++
++On a trusted macOS machine verify the original signature before packaging (e.g. `codesign --verify --deep --strict /Applications/Google\ Chrome.app` for an authentic signed Google Chrome). Source and signature provenance are independent of FMG's checksum. On PureDarwin use a regular desktop account, not root, with Python 3.9+ and the needed XNU frameworks. The same steps can be performed with a supported x86-64 macOS Chromium build.
++
++```
++pd-chrome pack '/Applications/Google Chrome.app' Chrome.fmg
++pd-chrome install Chrome.fmg --sha256 <printed-and-independently-verified-sha256>
++pd-chrome audit <installation-id> Chrome.fmg
++pd-chrome run <installation-id> --dry-run
++pd-chrome run <installation-id>
++```
++
++Start with a local static page, then test multi-process rendering, text input, TLS certificate handling, downloads, sandbox behavior, WebGL and video. Do not browse untrusted sites on an unverified experimental port. Capture errors and compare missing symbols in AppKit, CoreGraphics, QuartzCore, IOSurface, Metal, Security, XPC, sandbox and process APIs. These are investigation targets, not confirmed missing implementations. Never use sandbox-disabling flags as a compatibility fix. Rebuild matching open-source Chromium if native dependencies need changes. Chromium's engine is largely C++, with some Rust dependencies; FMG is Rust source and is not a replacement for Blink or V8.
++
++## Source build direction
++
++Use Chromium's official macOS build instructions at https://chromium.googlesource.com/chromium/src/+/main/docs/mac_build_instructions.md on a supported build host and pin a supported revision. Example release GN configuration (verify against that revision's GN args):
++
++```
++is_debug = false
++is_component_build = false
++target_cpu = "x64"
++symbol_level = 1
++```
++
++Build using the upstream documented `autoninja -C out/Release chrome` workflow after `gn gen out/Release`; package the resulting Chromium.app if the build succeeds. Keep standard sandbox and security configuration. PGO/LTO and browser performance require separate measurement, not assumptions. This source tree does not compile Chromium or provide a replacement browser. Native Chrome compatibility in PureDarwin remains unverified. The earlier Linux ELF GUI subsystem is retained in previous-release for a separate possible Linux Chromium route; Linux Chromium requires compatible Linux dependencies and syscall translation and is not verified through elftrans.
++
++## Host diagnostic results
++
++The test `python3 tests/host_chromium.py` packed the locally installed Linux Chromium directory into FMG, extracted it and audited the entire runtime. The extracted executable reported Chromium 144.0.7559.96 with exit status 0 on Linux. Sandboxed local HTML rendering timed out, including a separate software-only diagnostic. The captured errors include EGL/display and session D-Bus/font configuration issues. The tests did not establish the cause of the timeouts or prove browser rendering or sandbox correctness. Neither real Google Chrome nor native XNU Chrome was executed. See both JSON logs. Browser binaries are not included.
+diff --git a/tools/acer/fmg/fmg.py b/tools/acer/fmg/fmg.py
+index a6900cd..0f97086 100755
+--- a/tools/acer/fmg/fmg.py
++++ b/tools/acer/fmg/fmg.py
+@@ -18,7 +18,7 @@ RECORD=struct.Struct('<B3xIIQQI')
+ MAX_INDEX=32*1024*1024
+ MAX_COUNT=100000
+ MAX_PATH=4096
+-CHUNK=128*1024
++CHUNK=1024*1024
+ DIR,FILE,LINK=1,2,3
+ 
+ @dataclass(frozen=True)
+@@ -95,17 +95,47 @@ class Image:
+     def close(self): self.f.close()
+     def __enter__(self): return self
+     def __exit__(self,*args): self.close()
+-    def stream(self,e,out=None):
+-        self.f.seek(self.base+e.offset); left=e.length; crc=0
++    def stream(self,e,out=None,buffer=None,sequential=False):
++        if not sequential: self.f.seek(self.base+e.offset)
++        left=e.length; crc=0
++        if left:
++            buffer=buffer if buffer is not None else bytearray(min(left,CHUNK))
++            view=memoryview(buffer)
+         while left:
+-            b=read_exact(self.f,min(left,CHUNK)); crc=binascii.crc32(b,crc); left-=len(b)
++            n=self.f.readinto(view[:min(left,len(view))])
++            if not n: raise ValueError('truncated image')
++            b=view[:n]; crc=binascii.crc32(b,crc); left-=n
+             if out is not None: out.write(b)
+         if crc!=e.crc: raise ValueError('CRC mismatch: '+e.path)
+     def read(self,e):
+         import io
+         out=io.BytesIO(); self.stream(e,out); return out.getvalue()
+     def verify(self):
+-        for e in self.entries: self.stream(e)
++        self.f.seek(self.base); buffer=bytearray(CHUNK)
++        for e in self.entries: self.stream(e,buffer=buffer,sequential=True)
++    def audit(self,root):
++        """Compare extracted tree byte-for-byte with this image; no execution."""
++        root=pathlib.Path(root)
++        if not root.is_dir() or root.is_symlink(): raise ValueError('expected real audit directory')
++        seen=set()
++        for directory,dirs,files in os.walk(root,followlinks=False):
++            for name in dirs+files: seen.add((pathlib.Path(directory)/name).relative_to(root).as_posix())
++        if seen!=set(self.by_path): raise ValueError('installed tree contains missing or unexpected entries')
++        for e in self.entries:
++            p=root/e.path; mode=p.lstat().st_mode
++            if e.kind==DIR:
++                if not stat.S_ISDIR(mode) or stat.S_IMODE(mode)!=(e.mode&0o755|0o500): raise ValueError('directory mismatch: '+e.path)
++            elif e.kind==LINK:
++                if not stat.S_ISLNK(mode) or os.readlink(p)!=self.links[e.path]: raise ValueError('link mismatch: '+e.path)
++            else:
++                if not stat.S_ISREG(mode) or stat.S_IMODE(mode)!=(e.mode&0o755|0o400) or p.stat().st_size!=e.length: raise ValueError('file mismatch: '+e.path)
++                self.f.seek(self.base+e.offset); left=e.length; crc=0
++                with os.fdopen(os.open(p,os.O_RDONLY|os.O_NOFOLLOW),'rb') as inp:
++                    while left:
++                        data=read_exact(self.f,min(CHUNK,left)); left-=len(data); crc=binascii.crc32(data,crc)
++                        if data!=read_exact(inp,len(data)): raise ValueError('content mismatch: '+e.path)
++                    if inp.read(1): raise ValueError('file changed: '+e.path)
++                if crc!=e.crc: raise ValueError('CRC mismatch: '+e.path)
+     def unpack(self,dest):
+         dest=pathlib.Path(dest)
+         # Publish only after all contents are verified. Destination must not exist.
+@@ -113,11 +143,12 @@ class Image:
+         dest.parent.mkdir(parents=True,exist_ok=True)
+         tmp=pathlib.Path(tempfile.mkdtemp(prefix='.fmg-',dir=dest.parent))
+         try:
++            buffer=bytearray(CHUNK)
+             for e in self.entries:
+                 p=tmp/e.path
+                 if e.kind==DIR: p.mkdir(mode=0o700)
+                 elif e.kind==FILE:
+-                    with p.open('xb') as out: self.stream(e,out)
++                    with p.open('xb') as out: self.stream(e,out,buffer=buffer)
+                     p.chmod(e.mode & 0o755 | 0o400)
+             for e in self.entries:
+                 if e.kind==LINK: (tmp/e.path).symlink_to(self.links[e.path])
+@@ -178,9 +209,9 @@ def pack(source,dest):
+ def main():
+     p=argparse.ArgumentParser(description=__doc__); sub=p.add_subparsers(dest='op',required=True)
+     q=sub.add_parser('pack'); q.add_argument('source'); q.add_argument('image')
+-    for op in ('list','verify','unpack','cat'):
++    for op in ('list','verify','unpack','cat','audit'):
+         q=sub.add_parser(op); q.add_argument('image')
+-        if op=='unpack': q.add_argument('destination')
++        if op in ('unpack','audit'): q.add_argument('destination')
+         if op=='cat': q.add_argument('path')
+     a=p.parse_args()
+     if a.op=='pack': pack(a.source,a.image); return
+@@ -189,6 +220,7 @@ def main():
+             for e in im.entries: print(f'{e.kind}\t{e.length}\t{e.path}')
+         elif a.op=='verify': im.verify(); print(f'FMG verified: {len(im.entries)} entries')
+         elif a.op=='unpack': im.unpack(a.destination)
++        elif a.op=='audit': im.audit(a.destination); print('FMG extracted tree verified')
+         elif a.op=='cat':
+             e=im.by_path[a.path]
+             if e.kind!=FILE: raise ValueError('not a regular file')
+diff --git a/tools/acer/fmg/fmg/Cargo.toml b/tools/acer/fmg/fmg/Cargo.toml
+index 804b01a..3ca2621 100644
+--- a/tools/acer/fmg/fmg/Cargo.toml
++++ b/tools/acer/fmg/fmg/Cargo.toml
+@@ -1,6 +1,6 @@
+ [package]
+ name = "fmgfs"
+-version = "0.1.0"
++version = "0.2.0"
+ edition = "2021"
+ rust-version = "1.65"
+ license = "BSD-2-Clause"
+diff --git a/tools/acer/fmg/fmg/src/main.rs b/tools/acer/fmg/fmg/src/main.rs
+index efe44a3..0609c46 100644
+--- a/tools/acer/fmg/fmg/src/main.rs
++++ b/tools/acer/fmg/fmg/src/main.rs
+@@ -14,15 +14,20 @@ const RECORD: usize = 32;
+ const MAX_INDEX: usize = 32*1024*1024;
+ const MAX_COUNT: usize = 100_000;
+ const MAX_PATH: usize = 4096;
+-const CHUNK: usize = 128*1024;
++const CHUNK: usize = 1024*1024;
+ const DIR:u8=1; const FILE:u8=2; const LINK:u8=3;
+ type Result<T> = io::Result<T>;
+ fn bad(s:impl Into<String>)->io::Error{io::Error::new(io::ErrorKind::InvalidData,s.into())}
+ fn u32_at(b:&[u8],i:usize)->u32{u32::from_le_bytes(b[i..i+4].try_into().unwrap())}
+ fn u64_at(b:&[u8],i:usize)->u64{u64::from_le_bytes(b[i..i+8].try_into().unwrap())}
+ const fn crc_table()->[u32;256]{let mut t=[0u32;256];let mut i=0;while i<256 {let mut x=i as u32;let mut j=0;while j<8{x=(x>>1)^if x&1!=0{0xedb88320}else{0};j+=1;}t[i]=x;i+=1;}t}
+-const CRC:[u32;256]=crc_table();
+-fn update(mut c:u32,b:&[u8])->u32{for &x in b{c=(c>>8)^CRC[((c^x as u32)&255) as usize];}c}
++const fn crc_tables()->[[u32;256];8]{let mut t=[[0u32;256];8];t[0]=crc_table();let mut n=1;while n<8{let mut i=0;while i<256{let x=t[n-1][i];t[n][i]=(x>>8)^t[0][(x&255) as usize];i+=1;}n+=1;}t}
++const CRC:[[u32;256];8]=crc_tables();
++fn update(mut c:u32,b:&[u8])->u32{
++    let mut chunks=b.chunks_exact(8);
++    for chunk in &mut chunks{let x=c^u32::from_le_bytes(chunk[..4].try_into().unwrap());c=CRC[7][(x&255) as usize]^CRC[6][((x>>8)&255) as usize]^CRC[5][((x>>16)&255) as usize]^CRC[4][(x>>24) as usize]^CRC[3][chunk[4] as usize]^CRC[2][chunk[5] as usize]^CRC[1][chunk[6] as usize]^CRC[0][chunk[7] as usize];}
++    for &x in chunks.remainder(){c=(c>>8)^CRC[0][((c^x as u32)&255) as usize];}c
++}
+ fn str_ok(p:&str)->bool{!p.is_empty()&&p.len()<=MAX_PATH&&!p.contains('\\')&&!p.chars().any(|c|c<'\u{20}'||c=='\u{7f}')}
+ fn path_ok(p:&str)->Result<()> {if !str_ok(p)||p.split('/').any(|v|v.is_empty()||v=="."||v==".."){Err(bad(format!("invalid path: {p:?}")))}else{Ok(())}}
+ #[derive(Clone, Debug)]
+@@ -45,6 +50,7 @@ fn validate(entries:&[Entry],links:&BTreeMap<String,String>)->Result<()> {
+     }Ok(())
+ }
+ fn stream(f:&mut File,base:u64,e:&Entry,out:&mut dyn Write,buf:&mut[u8])->Result<()> {
++    if e.length==0{return if e.crc==0{Ok(())}else{Err(bad("CRC mismatch for empty entry"))};}
+     f.seek(SeekFrom::Start(base.checked_add(e.offset).ok_or_else(||bad("overflow"))?))?;let mut left=e.length;let mut crc=!0u32;
+     while left!=0{let n=left.min(buf.len() as u64) as usize;f.read_exact(&mut buf[..n])?;crc=update(crc,&buf[..n]);out.write_all(&buf[..n])?;left-=n as u64;}
+     if !crc!=e.crc{return Err(bad(format!("CRC mismatch: {}",e.path)));}Ok(())
+@@ -117,4 +123,4 @@ fn main_result()->Result<()>{let a:Vec<String>=env::args().collect();match a.get
+     _=>Err(bad("usage: fmgfs pack DIR IMAGE | list IMAGE | verify IMAGE | unpack IMAGE DIR | cat IMAGE PATH"))}}
+ fn main(){if let Err(e)=main_result(){eprintln!("fmgfs: {e}");std::process::exit(1);}}
+ #[cfg(test)]
+-mod tests{use super::*;#[test]fn crc_known(){assert_eq!(!update(!0,b"123456789"),0xcbf43926);}#[test]fn paths(){assert!(path_ok("Contents/MacOS/firefox").is_ok());for p in ["../x","/x","a//b","a/./b","a\\b"]{assert!(path_ok(p).is_err());}}#[test]fn roundtrip(){let root=temp_path(&env::temp_dir());fs::create_dir(&root).unwrap();let src=root.join("src");fs::create_dir(&src).unwrap();fs::write(src.join("a"),b"hello").unwrap();symlink("a",src.join("b")).unwrap();let p=root.join("t.fmg");pack(&src,&p).unwrap();let mut im=Image::open(&p).unwrap();im.verify().unwrap();let dst=root.join("out");im.unpack(&dst).unwrap();assert_eq!(fs::read(dst.join("b")).unwrap(),b"hello");fs::remove_dir_all(root).unwrap();}}
++mod tests{use super::*;#[test]fn crc_known(){assert_eq!(!update(!0,b"123456789"),0xcbf43926);}#[test]fn crc_chunks(){let b:Vec<u8>=(0..4097).map(|i|(i*13) as u8).collect();for n in 0..b.len(){let mut slow=!0u32;for &x in &b[..n]{slow=(slow>>8)^CRC[0][((slow^x as u32)&255) as usize];}assert_eq!(update(!0,&b[..n]),slow);}}#[test]fn paths(){assert!(path_ok("Contents/MacOS/firefox").is_ok());for p in ["../x","/x","a//b","a/./b","a\\b"]{assert!(path_ok(p).is_err());}}#[test]fn roundtrip(){let root=temp_path(&env::temp_dir());fs::create_dir(&root).unwrap();let src=root.join("src");fs::create_dir(&src).unwrap();fs::write(src.join("a"),b"hello").unwrap();symlink("a",src.join("b")).unwrap();let p=root.join("t.fmg");pack(&src,&p).unwrap();let mut im=Image::open(&p).unwrap();im.verify().unwrap();let dst=root.join("out");im.unpack(&dst).unwrap();assert_eq!(fs::read(dst.join("b")).unwrap(),b"hello");fs::remove_dir_all(root).unwrap();}}
+diff --git a/tools/acer/fmg/fmg_browser.py b/tools/acer/fmg/fmg_browser.py
+new file mode 100755
+index 0000000..57aaf79
+--- /dev/null
++++ b/tools/acer/fmg/fmg_browser.py
+@@ -0,0 +1,194 @@
++#!/usr/bin/env python3
++"""Shared native x86-64 browser FMG installer and launcher."""
++import argparse
++import hashlib
++import json
++import os
++import pathlib
++import plistlib
++import re
++import shutil
++import stat
++import struct
++import subprocess
++import sys
++import tempfile
++import time
++
++# Use fmg.py beside this script, or in the installed share directory.
++HERE=pathlib.Path(__file__).resolve().parent
++for p in (HERE,HERE.parent/'share'/'fmg'):
++    if (p/'fmg.py').is_file(): sys.path.insert(0,str(p)); break
++import fmg
++
++HEX=re.compile(r'^[0-9a-f]{64}$')
++PROFILE=re.compile(r'^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$')
++X86_64=0x01000007
++MOZ_IDS={'org.mozilla.firefox','org.mozilla.nightly','org.mozilla.firefoxdeveloperedition','org.mozilla.firefoxbeta'}
++CHROME_IDS={'com.google.Chrome','com.google.Chrome.beta','com.google.Chrome.dev','com.google.Chrome.canary','org.chromium.Chromium'}
++BROWSERS={'firefox':(MOZ_IDS,'Firefox.app'), 'chrome':(CHROME_IDS,'Chrome.app')}
++EXE=re.compile(r'^[A-Za-z0-9][A-Za-z0-9_. -]{0,127}$')
++PREFS='// FMG managed cache limits v1; no sandbox changes.\nuser_pref("browser.cache.disk.smart_size.enabled", false);\nuser_pref("browser.cache.disk.capacity", 131072);\n'
++
++def digest(path):
++    h=hashlib.sha256()
++    with open(path,'rb') as f:
++        while True:
++            b=f.read(1024*1024)
++            if not b: break
++            h.update(b)
++    return h.hexdigest()
++
++def x64_macho(path):
++    # Validate the architecture table and the thin slice header, not executable authenticity.
++    size=path.stat().st_size
++    with path.open('rb') as f:
++        hdr=f.read(8)
++        if len(hdr)!=8: return False
++        if hdr[:4]==b'\xcf\xfa\xed\xfe': return size>=32 and int.from_bytes(hdr[4:],'little')==X86_64
++        if hdr[:4]==b'\xfe\xed\xfa\xcf': return size>=32 and int.from_bytes(hdr[4:],'big')==X86_64
++        fm={b'\xca\xfe\xba\xbe':('>',20),b'\xbe\xba\xfe\xca':('<',20),b'\xca\xfe\xba\xbf':('>',32),b'\xbf\xba\xfe\xca':('<',32)}
++        if hdr[:4] not in fm: return False
++        order,width=fm[hdr[:4]]; count=struct.unpack(order+'I',hdr[4:])[0]
++        if count<1 or count>64 or 8+count*width>size: return False
++        records=f.read(count*width)
++        for i in range(count):
++            row=records[i*width:(i+1)*width]; cpu=struct.unpack_from(order+'I',row)[0]
++            if cpu!=X86_64: continue
++            off,length=struct.unpack_from(order+('II' if width==20 else 'QQ'),row,8)
++            if off<8+count*width or length<32 or off>size or length>size-off: continue
++            f.seek(off); thin=f.read(8)
++            if thin[:4]==b'\xcf\xfa\xed\xfe' and int.from_bytes(thin[4:],'little')==X86_64: return True
++            if thin[:4]==b'\xfe\xed\xfa\xcf' and int.from_bytes(thin[4:],'big')==X86_64: return True
++        return False
++
++def bundle(app,browser="firefox"):
++    app=pathlib.Path(app)
++    if not app.is_dir() or app.is_symlink(): raise ValueError('expected real .app directory')
++    info=app/'Contents'/'Info.plist'
++    if not info.is_file() or not info.resolve().is_relative_to(app.resolve()): raise ValueError('missing or external Info.plist')
++    with info.open('rb') as f: p=plistlib.load(f)
++    exe=p.get('CFBundleExecutable'); name=p.get('CFBundleIdentifier')
++    if name not in BROWSERS[browser][0] or not isinstance(exe,str) or not EXE.fullmatch(exe) or exe in ('.','..'): raise ValueError('not a supported '+browser+' application bundle')
++    binary=app/'Contents'/'MacOS'/exe
++    if not binary.is_file() or not binary.resolve().is_relative_to(app.resolve()) or not binary.stat().st_mode&0o111 or not x64_macho(binary): raise ValueError('browser executable is not an x86-64 Mach-O binary')
++    return {'bundle_id':name,'version':str(p.get('CFBundleShortVersionString','unknown')),'executable':str(binary),'architecture':'x86_64'}
++
++def private_dir(path,create=True):
++    path=pathlib.Path(path)
++    if create: path.mkdir(mode=0o700,parents=True,exist_ok=True)
++    s=path.lstat()
++    if not stat.S_ISDIR(s.st_mode) or s.st_uid!=os.getuid() or s.st_mode&0o077: raise ValueError('store/profile must be a private user-owned directory: '+str(path))
++    return path
++
++def pack(app,image,engine=None,browser="firefox"):
++    meta=bundle(app,browser)
++    if engine: subprocess.run([engine,'pack',str(app),str(image)],check=True)
++    else: fmg.pack(app,image)
++    return {'image':str(image),'sha256':digest(image),'bundle_id':meta['bundle_id'],'version':meta['version']}
++
++def install(image,store,expected=None,engine=None,browser="firefox"):
++    store=private_dir(pathlib.Path(store).absolute()); installs=private_dir(store/'apps')
++    app_name=BROWSERS[browser][1]
++    if expected is not None and not HEX.fullmatch(expected): raise ValueError('invalid SHA-256')
++    # Known cache hit: read and hash the supplied image, without writing a full
++    # temporary copy. A mismatch fails closed. Cached apps can also be audited.
++    if expected is not None and os.path.lexists(installs/expected):
++        if digest(image)!=expected: raise ValueError('SHA-256 mismatch')
++        dest=private_dir(installs/expected,create=False)
++        return {'id':expected,'cached':True,**bundle(dest/app_name,browser)}
++    # Snapshot the input so digest and extraction refer to the same bytes even if
++    # the source is changed by a different process during install.
++    fd,snap=tempfile.mkstemp(prefix='.image-',dir=store); snap=pathlib.Path(snap)
++    tmp=None
++    try:
++        h=hashlib.sha256()
++        with os.fdopen(fd,'wb') as out, open(image,'rb') as inp:
++            while True:
++                b=inp.read(1024*1024)
++                if not b: break
++                h.update(b); out.write(b)
++        key=h.hexdigest()
++        if expected is not None and (not HEX.fullmatch(expected) or key!=expected): raise ValueError('SHA-256 mismatch')
++        dest=installs/key
++        if dest.exists():
++            private_dir(dest)
++            meta=bundle(dest/app_name,browser)
++            return {'id':key,'cached':True,**meta}
++        tmp=pathlib.Path(tempfile.mkdtemp(prefix='.install-',dir=installs))
++        app=tmp/app_name
++        if engine: subprocess.run([engine,'unpack',str(snap),str(app)],check=True)
++        else:
++            with fmg.Image(snap) as im: im.unpack(app)
++        meta=bundle(app,browser)
++        try: os.rename(tmp,dest); tmp=None
++        except OSError:
++            if not dest.is_dir(): raise
++            private_dir(dest); bundle(dest/app_name,browser)
++        return {'id':key,'cached':False,**bundle(dest/app_name,browser)}
++    finally:
++        snap.unlink(missing_ok=True)
++        if tmp is not None and tmp.exists(): shutil.rmtree(tmp)
++
++def launch_plan(store,key,profile=None,low_memory=False,browser="firefox"):
++    if not HEX.fullmatch(key): raise ValueError('invalid installation ID')
++    store=private_dir(store); apps=private_dir(store/'apps'); installed=private_dir(apps/key,create=False)
++    meta=bundle(installed/BROWSERS[browser][1],browser)
++    if profile is None: profile='lowmem' if low_memory else 'default'
++    if not PROFILE.fullmatch(profile) or profile in ('.','..'): raise ValueError('invalid profile name')
++    profiles=private_dir(store/'profiles'); profile_dir=private_dir(profiles/profile)
++    if browser=='chrome':
++        # Chrome requires its complete Frameworks bundle, including helpers.
++        # No sandbox, TLS, site-isolation, GPU or security switches are changed.
++        argv=[meta['executable'],'--user-data-dir='+str(profile_dir)]
++        if low_memory: argv.append('--disk-cache-size=134217728')
++        return {'argv':argv,'profile':str(profile_dir),'cache_limit_kib':131072 if low_memory else None,'version':meta['version']}
++    if low_memory:
++        userjs=profile_dir/'user.js'
++        if os.path.lexists(userjs):
++            if userjs.is_symlink() or not userjs.is_file() or userjs.read_text()!=PREFS: raise ValueError('existing user.js is not managed by FMG; choose a fresh profile')
++        else:
++            with userjs.open('x') as f: f.write(PREFS)
++    # Absolute app path and a persistent profile; no sandbox or GPU flags changed.
++    return {'argv':[meta['executable'],'-no-remote','-profile',str(profile_dir)],'profile':str(profile_dir),'cache_limit_kib':131072 if low_memory else None,'version':meta['version']}
++
++def audit(image,store,key,browser="firefox"):
++    if not HEX.fullmatch(key): raise ValueError('invalid installation ID')
++    store=private_dir(store,create=False); installs=private_dir(store/'apps',create=False)
++    installed=private_dir(installs/key,create=False); app=installed/BROWSERS[browser][1]
++    bundle(app,browser)
++    # Private snapshot ties the hash to the exact image compared with the tree.
++    fd,name=tempfile.mkstemp(prefix='.audit-',dir=store)
++    try:
++        h=hashlib.sha256()
++        with os.fdopen(fd,'wb') as out, open(image,'rb') as inp:
++            while True:
++                b=inp.read(1024*1024)
++                if not b: break
++                h.update(b); out.write(b)
++        if h.hexdigest()!=key: raise ValueError('SHA-256 mismatch')
++        with fmg.Image(name) as im: im.audit(app)
++    finally: os.unlink(name)
++    return {'id':key,'verified':True,'bundle':str(app)}
++
++def main(browser="firefox"):
++    p=argparse.ArgumentParser(description=__doc__)
++    p.add_argument('--store',type=pathlib.Path,default=pathlib.Path.home()/('.fmg-'+browser)); p.add_argument('--engine',help='path to compiled Rust fmgfs; defaults to Python reference')
++    sub=p.add_subparsers(dest='op',required=True)
++    q=sub.add_parser('pack'); q.add_argument('app',type=pathlib.Path); q.add_argument('image',type=pathlib.Path)
++    q=sub.add_parser('install'); q.add_argument('image',type=pathlib.Path); q.add_argument('--sha256')
++    q=sub.add_parser('audit'); q.add_argument('id'); q.add_argument('image',type=pathlib.Path)
++    q=sub.add_parser('run'); q.add_argument('id'); q.add_argument('--profile'); q.add_argument('--low-memory',action='store_true'); q.add_argument('--dry-run',action='store_true')
++    a=p.parse_args()
++    if a.op=='pack': result=pack(a.app,a.image,a.engine,browser)
++    elif a.op=='install': result=install(a.image,a.store,a.sha256,a.engine,browser)
++    elif a.op=='audit': result=audit(a.image,a.store,a.id,browser)
++    else:
++        if not a.dry_run and (sys.platform!='darwin' or os.getuid()==0): raise ValueError('real launch requires an unprivileged PureDarwin/macOS user session')
++        result=launch_plan(a.store.absolute(),a.id,a.profile,a.low_memory,browser)
++        if not a.dry_run: os.execv(result['argv'][0],result['argv'])
++    print(json.dumps(result,indent=2))
++def cli(browser):
++    try: main(browser)
++    except (ValueError,OSError,KeyError,TypeError,subprocess.CalledProcessError) as e:
++        print('pd-'+browser+':',e,file=sys.stderr); sys.exit(1)
+diff --git a/tools/acer/fmg/install-tools.sh b/tools/acer/fmg/install-tools.sh
+index fcba02d..3b72a32 100755
+--- a/tools/acer/fmg/install-tools.sh
++++ b/tools/acer/fmg/install-tools.sh
+@@ -4,7 +4,9 @@ base=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+ prefix=${1:-"$HOME/.local"}
+ mkdir -p "$prefix/bin" "$prefix/share/fmg"
+ install -m 644 "$base/fmg.py" "$prefix/share/fmg/fmg.py"
++install -m 644 "$base/fmg_browser.py" "$prefix/share/fmg/fmg_browser.py"
+ install -m 755 "$base/pd-firefox" "$prefix/bin/pd-firefox"
++install -m 755 "$base/pd-chrome" "$prefix/bin/pd-chrome"
+ if command -v cargo >/dev/null 2>&1; then
+     cargo test --offline --manifest-path "$base/fmg/Cargo.toml"
+     cargo build --release --offline --manifest-path "$base/fmg/Cargo.toml"
+@@ -16,7 +18,7 @@ fi
+ cat > "$prefix/bin/fmg" <<'SH'
+ #!/bin/sh
+ base=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+-if [ -x "$base/fmgfs" ]; then exec "$base/fmgfs" "$@"; fi
++if [ "${1:-}" != audit ] && [ -x "$base/fmgfs" ]; then exec "$base/fmgfs" "$@"; fi
+ exec python3 "$base/../share/fmg/fmg.py" "$@"
+ SH
+ chmod 755 "$prefix/bin/fmg"
+diff --git a/tools/acer/fmg/pd-chrome b/tools/acer/fmg/pd-chrome
+new file mode 100755
+index 0000000..415583a
+--- /dev/null
++++ b/tools/acer/fmg/pd-chrome
+@@ -0,0 +1,7 @@
++#!/usr/bin/env python3
++import pathlib,sys
++HERE=pathlib.Path(__file__).resolve().parent
++for p in (HERE,HERE.parent/'share'/'fmg'):
++    if (p/'fmg_browser.py').is_file(): sys.path.insert(0,str(p)); break
++from fmg_browser import *
++if __name__=='__main__': cli('chrome')
+diff --git a/tools/acer/fmg/pd-firefox b/tools/acer/fmg/pd-firefox
+index 642278f..c7fc6e0 100755
+--- a/tools/acer/fmg/pd-firefox
++++ b/tools/acer/fmg/pd-firefox
+@@ -1,155 +1,7 @@
+ #!/usr/bin/env python3
+-"""Package and install a locally supplied native Intel Firefox.app as FMG."""
+-import argparse
+-import hashlib
+-import json
+-import os
+-import pathlib
+-import plistlib
+-import re
+-import shutil
+-import stat
+-import struct
+-import subprocess
+-import sys
+-import tempfile
+-import time
+-
+-# Use fmg.py beside this script, or in the installed share directory.
++import pathlib,sys
+ HERE=pathlib.Path(__file__).resolve().parent
+ for p in (HERE,HERE.parent/'share'/'fmg'):
+-    if (p/'fmg.py').is_file(): sys.path.insert(0,str(p)); break
+-import fmg
+-
+-HEX=re.compile(r'^[0-9a-f]{64}$')
+-PROFILE=re.compile(r'^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$')
+-X86_64=0x01000007
+-MOZ_IDS={'org.mozilla.firefox','org.mozilla.nightly','org.mozilla.firefoxdeveloperedition','org.mozilla.firefoxbeta'}
+-PREFS='// FMG managed cache limits v1; no sandbox changes.\nuser_pref("browser.cache.disk.smart_size.enabled", false);\nuser_pref("browser.cache.disk.capacity", 131072);\n'
+-
+-def digest(path):
+-    h=hashlib.sha256()
+-    with open(path,'rb') as f:
+-        while True:
+-            b=f.read(1024*1024)
+-            if not b: break
+-            h.update(b)
+-    return h.hexdigest()
+-
+-def x64_macho(path):
+-    # Validate the architecture table and the thin slice header, not executable authenticity.
+-    size=path.stat().st_size
+-    with path.open('rb') as f:
+-        hdr=f.read(8)
+-        if len(hdr)!=8: return False
+-        if hdr[:4]==b'\xcf\xfa\xed\xfe': return size>=32 and int.from_bytes(hdr[4:],'little')==X86_64
+-        if hdr[:4]==b'\xfe\xed\xfa\xcf': return size>=32 and int.from_bytes(hdr[4:],'big')==X86_64
+-        fm={b'\xca\xfe\xba\xbe':('>',20),b'\xbe\xba\xfe\xca':('<',20),b'\xca\xfe\xba\xbf':('>',32),b'\xbf\xba\xfe\xca':('<',32)}
+-        if hdr[:4] not in fm: return False
+-        order,width=fm[hdr[:4]]; count=struct.unpack(order+'I',hdr[4:])[0]
+-        if count<1 or count>64 or 8+count*width>size: return False
+-        records=f.read(count*width)
+-        for i in range(count):
+-            row=records[i*width:(i+1)*width]; cpu=struct.unpack_from(order+'I',row)[0]
+-            if cpu!=X86_64: continue
+-            off,length=struct.unpack_from(order+('II' if width==20 else 'QQ'),row,8)
+-            if off<8+count*width or length<32 or off>size or length>size-off: continue
+-            f.seek(off); thin=f.read(8)
+-            if thin[:4]==b'\xcf\xfa\xed\xfe' and int.from_bytes(thin[4:],'little')==X86_64: return True
+-            if thin[:4]==b'\xfe\xed\xfa\xcf' and int.from_bytes(thin[4:],'big')==X86_64: return True
+-        return False
+-
+-def bundle(app):
+-    app=pathlib.Path(app)
+-    if not app.is_dir() or app.is_symlink(): raise ValueError('expected real .app directory')
+-    info=app/'Contents'/'Info.plist'
+-    if not info.is_file() or not info.resolve().is_relative_to(app.resolve()): raise ValueError('missing or external Info.plist')
+-    with info.open('rb') as f: p=plistlib.load(f)
+-    exe=p.get('CFBundleExecutable'); name=p.get('CFBundleIdentifier')
+-    if name not in MOZ_IDS or not isinstance(exe,str) or not PROFILE.fullmatch(exe) or exe in ('.','..'): raise ValueError('not a supported Firefox application bundle')
+-    binary=app/'Contents'/'MacOS'/exe
+-    if not binary.is_file() or not binary.resolve().is_relative_to(app.resolve()) or not binary.stat().st_mode&0o111 or not x64_macho(binary): raise ValueError('Firefox executable is not an x86-64 Mach-O binary')
+-    return {'bundle_id':name,'version':str(p.get('CFBundleShortVersionString','unknown')),'executable':str(binary),'architecture':'x86_64'}
+-
+-def private_dir(path,create=True):
+-    path=pathlib.Path(path)
+-    if create: path.mkdir(mode=0o700,parents=True,exist_ok=True)
+-    s=path.lstat()
+-    if not stat.S_ISDIR(s.st_mode) or s.st_uid!=os.getuid() or s.st_mode&0o077: raise ValueError('store/profile must be a private user-owned directory: '+str(path))
+-    return path
+-
+-def pack(app,image,engine=None):
+-    meta=bundle(app)
+-    if engine: subprocess.run([engine,'pack',str(app),str(image)],check=True)
+-    else: fmg.pack(app,image)
+-    return {'image':str(image),'sha256':digest(image),'bundle_id':meta['bundle_id'],'version':meta['version']}
+-
+-def install(image,store,expected=None,engine=None):
+-    store=private_dir(store); installs=private_dir(store/'apps')
+-    # Snapshot the input so digest and extraction refer to the same bytes even if
+-    # the source is changed by a different process during install.
+-    fd,snap=tempfile.mkstemp(prefix='.image-',dir=store); snap=pathlib.Path(snap)
+-    tmp=None
+-    try:
+-        h=hashlib.sha256()
+-        with os.fdopen(fd,'wb') as out, open(image,'rb') as inp:
+-            while True:
+-                b=inp.read(1024*1024)
+-                if not b: break
+-                h.update(b); out.write(b)
+-        key=h.hexdigest()
+-        if expected is not None and (not HEX.fullmatch(expected) or key!=expected): raise ValueError('SHA-256 mismatch')
+-        dest=installs/key
+-        if dest.exists():
+-            private_dir(dest)
+-            meta=bundle(dest/'Firefox.app')
+-            return {'id':key,'cached':True,**meta}
+-        tmp=pathlib.Path(tempfile.mkdtemp(prefix='.install-',dir=installs))
+-        app=tmp/'Firefox.app'
+-        if engine: subprocess.run([engine,'unpack',str(snap),str(app)],check=True)
+-        else:
+-            with fmg.Image(snap) as im: im.unpack(app)
+-        meta=bundle(app)
+-        try: os.rename(tmp,dest); tmp=None
+-        except OSError:
+-            if not dest.is_dir(): raise
+-            private_dir(dest); bundle(dest/'Firefox.app')
+-        return {'id':key,'cached':False,**bundle(dest/'Firefox.app')}
+-    finally:
+-        snap.unlink(missing_ok=True)
+-        if tmp is not None and tmp.exists(): shutil.rmtree(tmp)
+-
+-def launch_plan(store,key,profile=None,low_memory=False):
+-    if not HEX.fullmatch(key): raise ValueError('invalid installation ID')
+-    store=private_dir(store); apps=private_dir(store/'apps'); installed=private_dir(apps/key,create=False)
+-    meta=bundle(installed/'Firefox.app')
+-    if profile is None: profile='lowmem' if low_memory else 'default'
+-    if not PROFILE.fullmatch(profile) or profile in ('.','..'): raise ValueError('invalid profile name')
+-    profiles=private_dir(store/'profiles'); profile_dir=private_dir(profiles/profile)
+-    if low_memory:
+-        userjs=profile_dir/'user.js'
+-        if os.path.lexists(userjs):
+-            if userjs.is_symlink() or not userjs.is_file() or userjs.read_text()!=PREFS: raise ValueError('existing user.js is not managed by FMG; choose a fresh profile')
+-        else:
+-            with userjs.open('x') as f: f.write(PREFS)
+-    # Absolute app path and a persistent profile; no sandbox or GPU flags changed.
+-    return {'argv':[meta['executable'],'-no-remote','-profile',str(profile_dir)],'profile':str(profile_dir),'cache_limit_kib':131072 if low_memory else None,'version':meta['version']}
+-
+-def main():
+-    p=argparse.ArgumentParser(description=__doc__)
+-    p.add_argument('--store',type=pathlib.Path,default=pathlib.Path.home()/'.fmg-firefox'); p.add_argument('--engine',help='path to compiled Rust fmgfs; defaults to Python reference')
+-    sub=p.add_subparsers(dest='op',required=True)
+-    q=sub.add_parser('pack'); q.add_argument('app',type=pathlib.Path); q.add_argument('image',type=pathlib.Path)
+-    q=sub.add_parser('install'); q.add_argument('image',type=pathlib.Path); q.add_argument('--sha256')
+-    q=sub.add_parser('run'); q.add_argument('id'); q.add_argument('--profile'); q.add_argument('--low-memory',action='store_true'); q.add_argument('--dry-run',action='store_true')
+-    a=p.parse_args()
+-    if a.op=='pack': result=pack(a.app,a.image,a.engine)
+-    elif a.op=='install': result=install(a.image,a.store,a.sha256,a.engine)
+-    else:
+-        if not a.dry_run and (sys.platform!='darwin' or os.getuid()==0): raise ValueError('real launch requires an unprivileged PureDarwin/macOS user session')
+-        result=launch_plan(a.store.resolve(),a.id,a.profile,a.low_memory)
+-        if not a.dry_run: os.execv(result['argv'][0],result['argv'])
+-    print(json.dumps(result,indent=2))
+-if __name__=='__main__':
+-    try: main()
+-    except (ValueError,OSError,KeyError,TypeError,subprocess.CalledProcessError) as e: print('pd-firefox:',e,file=sys.stderr); sys.exit(1)
++    if (p/'fmg_browser.py').is_file(): sys.path.insert(0,str(p)); break
++from fmg_browser import *
++if __name__=='__main__': cli('firefox')
+diff --git a/tools/acer/fmg/tests/host_chromium.py b/tools/acer/fmg/tests/host_chromium.py
+new file mode 100644
+index 0000000..df3f188
+--- /dev/null
++++ b/tools/acer/fmg/tests/host_chromium.py
+@@ -0,0 +1,30 @@
++"""Host-only Chromium smoke test: verifies extraction and attempts sandboxed local HTML.
++Never disables the Chromium sandbox, and never visits a network URL.
++"""
++import argparse, json, os, pathlib, shutil, signal, subprocess, sys, tempfile, time
++ROOT=pathlib.Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT));import fmg
++parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('runtime',nargs='?',default='/usr/lib/chromium');parser.add_argument('--software',action='store_true',help='software graphics diagnostic; keeps sandbox enabled');args=parser.parse_args();src=pathlib.Path(args.runtime)
++if not (src/'chromium').is_file(): raise SystemExit('provide installed Linux Chromium runtime directory')
++with tempfile.TemporaryDirectory(prefix='fmg-chromium-',dir='/tmp') as t:
++    root=pathlib.Path(t);image=root/'Chromium.fmg';output=root/'runtime';start=time.monotonic();fmg.pack(src,image);pack=time.monotonic()-start
++    start=time.monotonic()
++    with fmg.Image(image) as im: im.unpack(output)
++    unpack=time.monotonic()-start
++    with fmg.Image(image) as im: im.audit(output)
++    # Test under a regular account when this test environment runs as root.
++    prefix=[]
++    if os.getuid()==0:
++        import pwd
++        user=pwd.getpwnam('oai');root.chmod(0o755);output.chmod(0o755);profile=root/'profile';profile.mkdir();os.chown(profile,user.pw_uid,user.pw_gid);prefix=['runuser','-u',user.pw_name,'--']
++    else: profile=root/'profile';profile.mkdir()
++    exe=str(output/'chromium');version=subprocess.run(prefix+[exe,'--version'],capture_output=True,text=True,timeout=20)
++    html=root/'smoke.html';html.write_text('<html><body><h1>FMG Chromium smoke</h1></body></html>');html.chmod(0o644)
++    with (root/'stdout').open('w+') as stdout, (root/'stderr').open('w+') as stderr:
++        flags=['--ozone-platform=headless','--disable-gpu'] if args.software else []
++        proc=subprocess.Popen(prefix+[exe,'--headless','--disable-background-networking','--no-first-run','--user-data-dir='+str(profile),*flags,'--dump-dom',html.as_uri()],stdout=stdout,stderr=stderr,start_new_session=True)
++        timed_out=False
++        try: code=proc.wait(timeout=8)
++        except subprocess.TimeoutExpired:
++            timed_out=True;os.killpg(proc.pid,signal.SIGKILL);code=proc.wait(timeout=3)
++        stdout.seek(0);stderr.seek(0);headless={'exit_code':code,'timed_out':timed_out,'local_html_rendered':code==0 and '<h1>FMG Chromium smoke</h1>' in stdout.read(),'stderr_tail':stderr.read()[-2000:]}
++    print(json.dumps({'test':'real Linux Chromium packaged and extracted through FMG; not XNU or Google Chrome','image_bytes':image.stat().st_size,'pack_ms':round(pack*1000,2),'unpack_ms':round(unpack*1000,2),'tree_audit_passed':True,'version_exit_code':version.returncode,'version':version.stdout.strip(),'version_stderr':version.stderr[-500:],'software_graphics_diagnostic':args.software,'sandboxed_headless':headless},indent=2))
+diff --git a/tools/acer/fmg/tests/test_chrome.py b/tools/acer/fmg/tests/test_chrome.py
+new file mode 100644
+index 0000000..df3430e
+--- /dev/null
++++ b/tools/acer/fmg/tests/test_chrome.py
+@@ -0,0 +1,49 @@
++import contextlib, pathlib, plistlib, struct, subprocess, sys, tempfile, unittest
++from unittest import mock
++ROOT=pathlib.Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
++import fmg, fmg_browser as b
++
++def fixture(root,bundle_id='com.google.Chrome',name='Google Chrome'):
++    app=root/(name+'.app');mac=app/'Contents'/'MacOS';mac.mkdir(parents=True)
++    with (app/'Contents'/'Info.plist').open('wb') as out: plistlib.dump({'CFBundleIdentifier':bundle_id,'CFBundleExecutable':name,'CFBundleShortVersionString':'test-only'},out)
++    exe=mac/name;exe.write_bytes(struct.pack('<IIIIIIII',0xfeedfacf,b.X86_64,3,2,0,0,0,0));exe.chmod(0o755)
++    fw=app/'Contents'/'Frameworks'/(name+' Framework.framework');v=fw/'Versions'/'A';v.mkdir(parents=True)
++    (v/(name+' Framework')).write_bytes(b'fixture framework data');(fw/'Versions'/'Current').symlink_to('A');(fw/(name+' Framework')).symlink_to('Versions/Current/'+name+' Framework')
++    return app
++
++class Chrome(unittest.TestCase):
++    def setUp(self):self.t=tempfile.TemporaryDirectory();self.root=pathlib.Path(self.t.name);self.store=self.root/'store';self.app=fixture(self.root);self.image=self.root/'Chrome.fmg'
++    def tearDown(self):self.t.cleanup()
++    def install(self):
++        m=b.pack(self.app,self.image,browser='chrome');return b.install(self.image,self.store,m['sha256'],browser='chrome')
++    def test_native_name_and_framework(self):
++        m=self.install();p=b.launch_plan(self.store,m['id'],browser='chrome');self.assertEqual(pathlib.Path(p['argv'][0]).name,'Google Chrome');self.assertTrue(pathlib.Path(p['argv'][0]).is_file());f=pathlib.Path(p['argv'][0]).parents[1]/'Frameworks'/'Google Chrome Framework.framework'/'Google Chrome Framework';self.assertEqual(f.read_bytes(),b'fixture framework data')
++    def test_sandbox_not_disabled(self):
++        m=self.install();p=b.launch_plan(self.store,m['id'],low_memory=True,browser='chrome');self.assertEqual(p['argv'][1],'--user-data-dir='+p['profile']);self.assertEqual(p['argv'][2],'--disk-cache-size=134217728');self.assertFalse(any('sandbox' in a or 'site-per-process' in a or 'disable-gpu' in a for a in p['argv']))
++    def test_known_cache_no_copy(self):
++        m=self.install();
++        with mock.patch.object(b.tempfile,'mkstemp',side_effect=AssertionError('cache copied image')): self.assertTrue(b.install(self.image,self.store,m['id'],browser='chrome')['cached'])
++    def test_cache_bad_hash(self):
++        m=self.install();self.image.write_bytes(b'changed');
++        with self.assertRaises(ValueError):b.install(self.image,self.store,m['id'],browser='chrome')
++    def test_audit(self):
++        m=self.install();self.assertTrue(b.audit(self.image,self.store,m['id'],browser='chrome')['verified']);(pathlib.Path(m['executable']).parents[1]/'unexpected').write_text('x')
++        with self.assertRaises(ValueError):b.audit(self.image,self.store,m['id'],browser='chrome')
++    def test_audit_detects_modified_same_length(self):
++        m=self.install();p=pathlib.Path(m['executable']);data=bytearray(p.read_bytes());data[-1]=1;p.write_bytes(data)
++        with self.assertRaises(ValueError):b.audit(self.image,self.store,m['id'],browser='chrome')
++    def test_wrong_browser(self):
++        with self.assertRaises(ValueError):b.pack(self.app,self.image,browser='firefox')
++    def test_arm_only(self):
++        p=self.app/'Contents'/'MacOS'/'Google Chrome';p.write_bytes(struct.pack('<IIIIIIII',0xfeedfacf,0x0100000c,3,2,0,0,0,0))
++        with self.assertRaises(ValueError):b.pack(self.app,self.image,browser='chrome')
++    def test_chromium_brand(self):
++        app=fixture(self.root,'org.chromium.Chromium','Chromium');m=b.pack(app,self.image,browser='chrome');self.assertEqual(b.install(self.image,self.store,m['sha256'],browser='chrome')['bundle_id'],'org.chromium.Chromium')
++    def test_profile_isolation(self):
++        m=self.install();p=b.launch_plan(self.store,m['id'],browser='chrome');q=b.launch_plan(self.store,m['id'],low_memory=True,browser='chrome');self.assertNotEqual(p['profile'],q['profile'])
++    def test_cli(self):
++        r=subprocess.run([sys.executable,str(ROOT/'pd-chrome'),'pack',str(self.app),str(self.image)],capture_output=True,text=True,check=True);import json;self.assertEqual(json.loads(r.stdout)['bundle_id'],'com.google.Chrome')
++    def test_empty_file_and_stream(self):
++        (self.app/'empty').touch();m=self.install();self.assertTrue(b.audit(self.image,self.store,m['id'],browser='chrome')['verified'])
++
++if __name__=='__main__':unittest.main(verbosity=2)

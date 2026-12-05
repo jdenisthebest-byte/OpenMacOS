@@ -1,0 +1,18 @@
+{
+  "browser": "Chromium 144.0.7559.96 Debian x86_64",
+  "package_extraction": "passed",
+  "version_execution": "passed",
+  "local_html_page_render": "not verified",
+  "attempts": [
+    "headless software-rendering diagnostic as unprivileged user",
+    "isolated D-Bus session and private XDG runtime directories",
+    "GPU disabled to avoid unavailable host EGL/XCB display"
+  ],
+  "blocking_environment_errors": [
+    "Chromium cannot connect to a working system D-Bus service",
+    "Fontconfig cannot load a default configuration in the sandbox environment",
+    "headless renderer does not complete before timeout"
+  ],
+  "safety": "No --no-sandbox, setuid workaround, or browser security bypass was used.",
+  "conclusion": "Do not claim the page-rendering failure is fixed. Re-test in a complete graphical PureDarwin session with a functioning D-Bus equivalent, fonts, Wayland/X11 socket, and graphics backend."
+}

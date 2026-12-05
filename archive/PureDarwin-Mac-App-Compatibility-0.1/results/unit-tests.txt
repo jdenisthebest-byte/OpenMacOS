@@ -1,0 +1,12 @@
+test_arm_only_and_bad_path_command (test_doctor.DoctorTests.test_arm_only_and_bad_path_command) ... ok
+test_bundle_resource_and_guest_absolute_symlink (test_doctor.DoctorTests.test_bundle_resource_and_guest_absolute_symlink) ... ok
+test_bundle_symlink_escape_is_rejected (test_doctor.DoctorTests.test_bundle_symlink_escape_is_rejected) ... ok
+test_intel_thin_and_both_fat_formats (test_doctor.DoctorTests.test_intel_thin_and_both_fat_formats) ... ok
+test_required_missing_cli_exit_and_invalid_bundle_exit (test_doctor.DoctorTests.test_required_missing_cli_exit_and_invalid_bundle_exit) ... ok
+test_slice_bound_blocks_commands_beyond_slice (test_doctor.DoctorTests.test_slice_bound_blocks_commands_beyond_slice) ... ok
+test_symlink_cycle_and_real_host_path_not_followed (test_doctor.DoctorTests.test_symlink_cycle_and_real_host_path_not_followed) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.136s
+
+OK

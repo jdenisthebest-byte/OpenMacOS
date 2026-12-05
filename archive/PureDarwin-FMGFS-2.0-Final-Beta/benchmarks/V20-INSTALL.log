@@ -1,0 +1,1 @@
+FMG 2.0 Final Beta requires Python 3.10+ and native libzstd. Optional libz accelerates CRC. Rust v1 source is retained separately.

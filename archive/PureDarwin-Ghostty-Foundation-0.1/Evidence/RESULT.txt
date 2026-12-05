@@ -1,0 +1,21 @@
+Offline PureDarwin 26.5 (25F74) running on QEMU/OVMF x86-64.
+Ghostty was unchanged (Intel 1.4.0, SHA-256
+4b30ac9b049cdf9eb75b6d8c7764856c2b882de97c688dce8a1b80916b55271b).
+
+Three verified launch iterations:
+1. ICU-backed Duration.UnitsFormatStyle + UUID plus JSON, NSURL-backed URL,
+   Foundation Data storage, measurement and localization APIs. Native fixture
+   exited 0. Ghostty advances from the duration formatter to CharacterSet.
+2. Native CharacterSet-based trimming/splitting, basic URLComponents and the
+   LocalizedError public protocol. Native fixture exited 0. Ghostty advances
+   to the missing Foundation Notification bridge.
+3. Native NSNotification to Swift Notification bridge. Native fixture
+   exited 0; earlier tests still pass. Unchanged Ghostty now stops at the
+   Apple Foundation AttributedString.characters getter (exit 134).
+
+Foundation static audit across the overlay and stock re-export providers
+finds 91 direct chained import names still missing (90 strong and 1 weak).
+A name match is not proof of Swift ABI equivalence. Other SwiftUI and
+AppIntents gaps remain. No terminal window or command execution was reached.
+No Acer hardware or production OS image was modified. The WebKit ZIP included
+here is the earlier independently verified block-all checkpoint.

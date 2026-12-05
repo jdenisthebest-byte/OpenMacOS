@@ -1,0 +1,18 @@
+--- a/src/Frameworks/CoreGraphics/CGContext.h
++++ b/src/Frameworks/CoreGraphics/CGContext.h
+@@ -27,13 +27,13 @@
+     kCGEncodingMacRoman,
+ } CGTextEncoding;
+ 
+-typedef enum {
++typedef enum __attribute__((enum_extensibility(open))) CGLineCap : int32_t {
+     kCGLineCapButt,
+     kCGLineCapRound,
+     kCGLineCapSquare,
+ } CGLineCap;
+ 
+-typedef enum {
++typedef enum __attribute__((enum_extensibility(open))) CGLineJoin : int32_t {
+     kCGLineJoinMiter,
+     kCGLineJoinRound,
+     kCGLineJoinBevel,

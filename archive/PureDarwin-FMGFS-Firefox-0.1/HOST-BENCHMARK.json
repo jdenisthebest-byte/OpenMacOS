@@ -1,0 +1,13 @@
+{
+  "environment": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "engine": "Python reference",
+  "fixture": "synthetic 64 MiB data + 256 small files + synthetic Mach-O header; not Firefox",
+  "image_bytes": 68185421,
+  "pack_ms": 133.75,
+  "verify_ms": 24.42,
+  "first_install_ms": 142.0,
+  "warm_launch_plan_median_ms": 0.178,
+  "warm_launch_plan_samples": 30,
+  "page_cache": "not flushed; first install not guaranteed cold disk",
+  "actual_browser_launched": false
+}

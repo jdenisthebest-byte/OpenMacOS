@@ -1,0 +1,128 @@
+PD_APP_PROBE_BEGIN
+ProductName:	PureDarwin
+ProductVersion:	26.5
+BuildVersion:	25F74
+=== DOCTOR Ghostty ===
+Ghostty.app 1.4.0 (x86_64)
+system-file          loader    /usr/lib/dyld
+system-file          required  /usr/lib/libc++.1.dylib
+bundled              required  @rpath/Sparkle.framework/Versions/B/Sparkle
+system-file          required  /System/Library/Frameworks/Carbon.framework/Versions/A/Carbon
+system-file          required  /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation
+system-file          required  /usr/lib/libobjc.A.dylib
+system-file          required  /usr/lib/libSystem.B.dylib
+not-found-on-disk    required  /System/Library/Frameworks/AppIntents.framework/Versions/A/AppIntents
+system-file          required  /System/Library/Frameworks/AppKit.framework/Versions/C/AppKit
+system-file          required  /System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices
+system-file          required  /System/Library/Frameworks/ColorSync.framework/Versions/A/ColorSync
+not-found-on-disk    required  /System/Library/Frameworks/Combine.framework/Versions/A/Combine
+system-file          required  /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation
+system-file          required  /System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics
+system-file          required  /System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices
+system-file          required  /System/Library/Frameworks/CoreText.framework/Versions/A/CoreText
+not-found-on-disk    required  /System/Library/Frameworks/CoreTransferable.framework/Versions/A/CoreTransferable
+system-file          required  /System/Library/Frameworks/CoreVideo.framework/Versions/A/CoreVideo
+system-file          required  /System/Library/Frameworks/IOSurface.framework/Versions/A/IOSurface
+system-file          required  /System/Library/Frameworks/Metal.framework/Versions/A/Metal
+system-file          required  /System/Library/Frameworks/MetalKit.framework/Versions/A/MetalKit
+system-file          required  /System/Library/Frameworks/QuartzCore.framework/Versions/A/QuartzCore
+not-found-on-disk    required  /System/Library/Frameworks/SwiftUI.framework/Versions/A/SwiftUI
+system-file          required  /System/Library/Frameworks/UserNotifications.framework/Versions/A/UserNotifications
+system-file          required  /usr/lib/swift/libswiftCore.dylib
+system-file          weak      /usr/lib/swift/libswiftCoreAudio.dylib
+system-file          required  /usr/lib/swift/libswiftCoreFoundation.dylib
+system-file          weak      /usr/lib/swift/libswiftCoreImage.dylib
+not-found-on-disk    weak      /usr/lib/swift/libswiftCoreLocation.dylib
+system-file          required  /usr/lib/swift/libswiftDarwin.dylib
+system-file          required  /usr/lib/swift/libswiftDispatch.dylib
+system-file          weak      /usr/lib/swift/libswiftIOKit.dylib
+system-file          weak      /usr/lib/swift/libswiftMetal.dylib
+not-found-on-disk    weak      /usr/lib/swift/libswiftMetalKit.dylib
+not-found-on-disk    weak      /usr/lib/swift/libswiftModelIO.dylib
+system-file          weak      /usr/lib/swift/libswiftOSLog.dylib
+system-file          required  /usr/lib/swift/libswiftObjectiveC.dylib
+system-file          weak      /usr/lib/swift/libswiftQuartzCore.dylib
+not-found-on-disk    weak      /usr/lib/swift/libswiftSpatial.dylib
+not-found-on-disk    required  /usr/lib/swift/libswiftSystem.dylib
+not-found-on-disk    required  /usr/lib/swift/libswiftUniformTypeIdentifiers.dylib
+system-file          weak      /usr/lib/swift/libswiftXPC.dylib
+system-file          required  /usr/lib/swift/libswift_Concurrency.dylib
+not-found-on-disk    required  /usr/lib/swift/libswift_StringProcessing.dylib
+not-found-on-disk    required  /usr/lib/swift/libswiftos.dylib
+system-file          weak      /usr/lib/swift/libswiftsimd.dylib
+not-found-on-disk    required  /usr/lib/swift/libswiftAppKit.dylib
+not-found-on-disk    required  /usr/lib/swift/libswiftCoreGraphics.dylib
+Static file check only. Symbols, cache-only libraries, transitive dependencies and launch are not verified.
+DOCTOR_STATUS 2
+x86_64 executable: /opt/pd-probe/Ghostty.app/Contents/MacOS/ghostty
+CHECK_STATUS 0
+=== LAUNCH Ghostty ===
+dyld: dyld cache load error: shared cache file open() failed
+dyld: Library not loaded: /System/Library/Frameworks/AppIntents.framework/Versions/A/AppIntents
+  Referenced from: /opt/pd-probe/Ghostty.app/Contents/MacOS/ghostty
+  Reason: image not found
+/opt/pd-probe/run-probe: line 25:    64 Abort trap: 6              /usr/bin/pd-app run "$PWD/$app.app"
+LAUNCH_STATUS 134
+=== DOCTOR NetNewsWire ===
+NetNewsWire.app 7.2.1 (x86_64)
+system-file          loader    /usr/lib/dyld
+system-file          required  /usr/lib/libc++.1.dylib
+system-file          required  /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation
+system-file          required  /usr/lib/libz.1.dylib
+bundled              required  @rpath/RSParser.framework/Versions/A/RSParser
+bundled              required  @rpath/SyncDatabase.framework/Versions/A/SyncDatabase
+bundled              required  @rpath/Sparkle.framework/Versions/B/Sparkle
+bundled              required  @rpath/Articles.framework/Versions/A/Articles
+bundled              required  @rpath/RSDatabase.framework/Versions/A/RSDatabase
+bundled              required  @rpath/RSTree.framework/Versions/A/RSTree
+bundled              required  @rpath/ArticlesDatabase.framework/Versions/A/ArticlesDatabase
+bundled              required  @rpath/Secrets.framework/Versions/A/Secrets
+bundled              required  @rpath/Account.framework/Versions/A/Account
+bundled              required  @rpath/ErrorLog.framework/Versions/A/ErrorLog
+bundled              required  @rpath/RSCore.framework/Versions/A/RSCore
+bundled              required  @rpath/RSWeb.framework/Versions/A/RSWeb
+bundled              required  @rpath/HTMLMetadata.framework/Versions/A/HTMLMetadata
+bundled              required  @rpath/ActivityLog.framework/Versions/A/ActivityLog
+bundled              required  @rpath/Images.framework/Versions/A/Images
+system-file          required  /usr/lib/libobjc.A.dylib
+system-file          required  /usr/lib/libSystem.B.dylib
+system-file          required  /System/Library/Frameworks/AppKit.framework/Versions/C/AppKit
+not-found-on-disk    required  /System/Library/Frameworks/CloudKit.framework/Versions/A/CloudKit
+system-file          required  /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation
+system-file          required  /System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics
+not-found-on-disk    required  /System/Library/Frameworks/CoreSpotlight.framework/Versions/A/CoreSpotlight
+not-found-on-disk    required  /System/Library/Frameworks/SwiftUI.framework/Versions/A/SwiftUI
+system-file          required  /System/Library/Frameworks/UserNotifications.framework/Versions/A/UserNotifications
+system-file          required  /System/Library/Frameworks/WebKit.framework/Versions/A/WebKit
+system-file          required  /usr/lib/swift/libswiftCore.dylib
+system-file          weak      /usr/lib/swift/libswiftCoreAudio.dylib
+system-file          required  /usr/lib/swift/libswiftCoreFoundation.dylib
+system-file          weak      /usr/lib/swift/libswiftCoreImage.dylib
+not-found-on-disk    weak      /usr/lib/swift/libswiftCoreLocation.dylib
+system-file          required  /usr/lib/swift/libswiftDispatch.dylib
+system-file          weak      /usr/lib/swift/libswiftIOKit.dylib
+not-found-on-disk    weak      /usr/lib/swift/libswiftIntents.dylib
+system-file          weak      /usr/lib/swift/libswiftMetal.dylib
+system-file          weak      /usr/lib/swift/libswiftOSLog.dylib
+system-file          required  /usr/lib/swift/libswiftObjectiveC.dylib
+not-found-on-disk    required  /usr/lib/swift/libswiftObservation.dylib
+system-file          weak      /usr/lib/swift/libswiftQuartzCore.dylib
+not-found-on-disk    weak      /usr/lib/swift/libswiftSpatial.dylib
+not-found-on-disk    required  /usr/lib/swift/libswiftUniformTypeIdentifiers.dylib
+system-file          weak      /usr/lib/swift/libswiftXPC.dylib
+system-file          weak      /usr/lib/swift/libswift_Builtin_float.dylib
+system-file          required  /usr/lib/swift/libswift_Concurrency.dylib
+not-found-on-disk    required  /usr/lib/swift/libswiftos.dylib
+system-file          weak      /usr/lib/swift/libswiftsimd.dylib
+Static file check only. Symbols, cache-only libraries, transitive dependencies and launch are not verified.
+DOCTOR_STATUS 2
+x86_64 executable: /opt/pd-probe/NetNewsWire.app/Contents/MacOS/NetNewsWire
+CHECK_STATUS 0
+=== LAUNCH NetNewsWire ===
+dyld: dyld cache load error: shared cache file open() failed
+dyld: Library not loaded: /System/Library/Frameworks/CloudKit.framework/Versions/A/CloudKit
+  Referenced from: /opt/pd-probe/NetNewsWire.app/Contents/MacOS/NetNewsWire
+  Reason: image not found
+/opt/pd-probe/run-probe: line 25:    73 Abort trap: 6              /usr/bin/pd-app run "$PWD/$app.app"
+LAUNCH_STATUS 134
+PD_APP_PROBE_DONE

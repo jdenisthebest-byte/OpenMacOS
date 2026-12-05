@@ -4,19 +4,23 @@
 
 OpenMac OS is our independent operating system project, based on a fork of the upstream PureDarwin project. Our mission is to build a Darwin/XNU-based desktop capable of running macOS applications on compatible hardware.
 
-> **Development status:** Experimental. This repository introduces the project; it does not yet contain a verified bootable release.
+> **Development status:** Experimental. OpenMac 0.11 boots in an x86_64 QEMU VM. Boot and hardware support on the Acer Aspire A315-24P remain unverified.
+
+The [checkpoint index](docs/checkpoints.md) links to the runtime updates, source patches, fixtures, test evidence and Acer work. The [0.11 compatibility kit](compatibility/0.11/) documents the VM and its build inputs.
 
 ## Current application compatibility
 
-Reported by the project developer; independent verification and reproducible test logs are pending.
+The table summarizes developer reports and saved VM results. The [0.11 test report](compatibility/0.11/RESULTS.md) describes the test environment and remaining work.
 
 | Application | Current status |
 | --- | --- |
-| Ghostty | Main interface launches; terminal sessions are not functional yet. |
+| Ghostty | Starts a shell on a real pseudoterminal in the VM. A usable terminal window is still unverified. |
 | Keka | Runs smoothly in current reported testing. |
 | Itsycal | Launches to its move-to-Applications prompt. | 
-| Claude Code 2.1.330 | Version command returns output; full CLI operation is not yet verified. |
+| Claude Code 2.1.330 | Prints its version and reads a generated file against a local API fixture. |
 | Firefox | Local browser fixture renders and displays JavaScript arithmetic result 42; broader browsing is unverified. |
+| Google Chrome for Testing 158.0.8127.107 | Intel build under test in the OpenMac VM. Headless page rendering is unverified. |
+| Microsoft Word 16.115.3 | Intel build under test in the OpenMac VM. Document editing and activation are unverified. |
 
 ### Compatibility demonstrated in related Darwin projects
 
@@ -63,10 +67,15 @@ Compression settings and preferences windows render; the developer reports smoot
 
 ### December 5, 2026 — new VM tests
 
-- **Claude Code 2.1.330:** version output visible; fixture completion not shown.
-- **Firefox:** localhost page renders with JavaScript test result 42.
+#### Claude Code 2.1.330
 
-Screenshot files are pending upload.
+![Claude Code version output in the OpenMac VM](OpenMac-Claude-Code-2.1.330.webp)
+
+#### Firefox 161.0
+
+![Firefox evaluating JavaScript in the OpenMac VM](OpenMac-Firefox-161.0-Window.webp)
+
+The local page displayed the JavaScript result `42`.
 
 ## Roadmap
 

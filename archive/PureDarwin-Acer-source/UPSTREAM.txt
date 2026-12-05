@@ -1,0 +1,3 @@
+PureDarwin 4edd63a20f65ca941233ee7cd4da01fe5e4f0953 https://github.com/PureDarwin/PureDarwin
+InstaDock 797014a7d859deb5b7dce0dc6b0479cb53433c2e https://github.com/hariel1985/pd-instadock
+pearOS apps 43eed993e8d45c657ef5d79aaff766c4f1971c52 https://github.com/pearOS-bsd/apps

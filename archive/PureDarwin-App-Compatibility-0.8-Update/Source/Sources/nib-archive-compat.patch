@@ -1,0 +1,11 @@
+--- a/src/Frameworks/AppKit/nib.subproj/NSNibArchiveUnarchiver.m
++++ b/src/Frameworks/AppKit/nib.subproj/NSNibArchiveUnarchiver.m
+@@ -414,7 +414,7 @@
+     object = [cls respondsToSelector:@selector(allocWithKeyedUnarchiver:)] ? [cls allocWithKeyedUnarchiver:self] : [cls alloc];
+     // registered before -initWithCoder: so references back to it (cycles) resolve
+     _decoded[n] = object;
+-    object = [object initWithCoder:self];
++    object = [object respondsToSelector:@selector(initWithCoder:)] ? [object initWithCoder:self] : [object init];
+     _decoded[n] = object;
+     if (object && [object respondsToSelector:@selector(awakeAfterUsingCoder:)]) {
+         // the delegate has not seen this object yet: only the replacement is reported, below

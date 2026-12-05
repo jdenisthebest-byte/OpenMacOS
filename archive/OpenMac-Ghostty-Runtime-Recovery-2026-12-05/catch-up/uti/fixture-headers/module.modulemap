@@ -1,0 +1,4 @@
+module PDFilesFixture [system] {
+  header "Bridge.h"
+  export *
+}

@@ -1,0 +1,7 @@
+/System/Library/Frameworks/IOSurface.framework/Versions/A/IOSurface /System/Library/Frameworks/IOSurface.framework/Versions/A/IOSurface
+/System/Library/Frameworks/UserNotifications.framework/Versions/A/UserNotifications /System/Library/Frameworks/UserNotifications.framework/Versions/A/UserNotifications
+/System/Library/Frameworks/SwiftUI.framework/Versions/A/SwiftUI
+/usr/lib/libPDAppKitScroll.dylib
+/usr/lib/libPDGray.dylib
+/usr/lib/libPDSurfaceMeta.dylib
+/usr/lib/libPDNotificationActions.dylib

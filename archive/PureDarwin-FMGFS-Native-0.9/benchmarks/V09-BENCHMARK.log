@@ -1,0 +1,112 @@
+0 DEB zstd6 1680.324
+0 FMG compact reference 339.404
+0 FMG compact native 168.513
+0 FMG fast reference 213.668
+0 FMG fast native 145.182
+1 FMG compact reference 344.481
+1 FMG compact native 154.14
+1 FMG fast reference 173.576
+1 FMG fast native 117.91
+1 DEB zstd6 1212.247
+2 FMG compact native 193.16
+2 FMG fast reference 183.089
+2 FMG fast native 122.26
+2 DEB zstd6 893.3
+2 FMG compact reference 280.169
+3 FMG fast reference 164.637
+3 FMG fast native 114.807
+3 DEB zstd6 991.677
+3 FMG compact reference 291.195
+3 FMG compact native 179.484
+4 FMG fast native 127.368
+4 DEB zstd6 951.454
+4 FMG compact reference 273.965
+4 FMG compact native 143.97
+4 FMG fast reference 215.903
+{
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "cpu_quota": "400000 100000",
+  "payload_bytes": 352489189,
+  "version": "Chromium 144.0.7559.96",
+  "runs": 5,
+  "target_ms": 49,
+  "formats": {
+    "DEB zstd6": {
+      "bytes": 126258138,
+      "archive_sha256": "377d407e85dc1607c84ff2dbb437f3e47bd814c7cd832ca7baf9a5a427569d0f",
+      "samples_ms": [
+        1680.324,
+        1212.247,
+        893.3,
+        991.677,
+        951.454
+      ],
+      "sha256_all_files_match": true,
+      "median_ms": 991.677,
+      "best_ms": 893.3,
+      "target_met_median": false
+    },
+    "FMG compact reference": {
+      "bytes": 114220888,
+      "archive_sha256": "edacbeac6cbdd76c3adb29082dd58c46628d23b100b216c187cc58e120bd02c8",
+      "samples_ms": [
+        339.404,
+        344.481,
+        280.169,
+        291.195,
+        273.965
+      ],
+      "sha256_all_files_match": true,
+      "median_ms": 291.195,
+      "best_ms": 273.965,
+      "target_met_median": false
+    },
+    "FMG compact native": {
+      "bytes": 114220888,
+      "archive_sha256": "edacbeac6cbdd76c3adb29082dd58c46628d23b100b216c187cc58e120bd02c8",
+      "samples_ms": [
+        168.513,
+        154.14,
+        193.16,
+        179.484,
+        143.97
+      ],
+      "sha256_all_files_match": true,
+      "median_ms": 168.513,
+      "best_ms": 143.97,
+      "target_met_median": false
+    },
+    "FMG fast reference": {
+      "bytes": 122822257,
+      "archive_sha256": "7e88435d75530888531fea5fe231b1fade10976dcb96f8928b192faca228512b",
+      "samples_ms": [
+        213.668,
+        173.576,
+        183.089,
+        164.637,
+        215.903
+      ],
+      "sha256_all_files_match": true,
+      "median_ms": 183.089,
+      "best_ms": 164.637,
+      "target_met_median": false
+    },
+    "FMG fast native": {
+      "bytes": 122822257,
+      "archive_sha256": "7e88435d75530888531fea5fe231b1fade10976dcb96f8928b192faca228512b",
+      "samples_ms": [
+        145.182,
+        117.91,
+        122.26,
+        114.807,
+        127.368
+      ],
+      "sha256_all_files_match": true,
+      "median_ms": 122.26,
+      "best_ms": 114.807,
+      "target_met_median": false
+    }
+  },
+  "method": "Warm OS cache, rotated order, fresh output directories. All files, path tree and executable bits checked against original outside timed interval. Four FMG workers, native versus Python on exactly the same archives. FMG verifies block and file CRC during extraction; DEB does not do equivalent CRC verification. No fsync, cold-cache, trusted-install SHA-256, browser launch, page rendering or XNU test."
+}

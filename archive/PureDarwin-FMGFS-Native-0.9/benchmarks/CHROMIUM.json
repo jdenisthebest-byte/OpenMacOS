@@ -1,0 +1,23 @@
+{
+  "sandbox_disabled": false,
+  "host_only": true,
+  "render_passed": false,
+  "mode": "X11 software diagnostic with CDP, local data URL",
+  "audit_passed": true,
+  "version": "Chromium 144.0.7559.96",
+  "version_exit": 0,
+  "flags": [
+    "--",
+    "--",
+    "--ozone-platform=x11",
+    "--disable-gpu",
+    "--no-first-run",
+    "--no-default-browser-check",
+    "--remote-debugging-port=0",
+    "--remote-debugging-address=127.0.0.1",
+    "--user-data-dir=/tmp/fmg-render-qcltai0h/profile"
+  ],
+  "devtools_ready_ms": 1407.83,
+  "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at data:text/html,<html><body style=\"background:white;color:black\"><h1>FMG Chromium render test</h1><p id=\"result\">waiting</p><script>document.querySelector(\"p\").textContent=String(6*7)</script></body></html>\nCall log:\n  - navigating to \"data:text/html,<html><body style=\"background:white;color:black\"><h1>FMG Chromium render test</h1><p id=\"result\">waiting</p><script>document.querySelector(\"p\").textContent=String(6*7)</script></body></html>\", waiting until \"load\"\n",
+  "log_tail": "\nDevTools listening on ws://127.0.0.1:42233/devtools/browser/f1001816-b83c-4b46-945f-99f1b0725bdb\ndbus-daemon[2141]: [session uid=1000 pid=2141 pidfd=5] Activating service name='org.a11y.Bus' requested by ':1.1' (uid=1000 pid=2155 comm=\"/tmp/fmg-render-qcltai0h/runtime/chromium --ozone-\" label=\"kernel\")\ndbus-daemon[2141]: [session uid=1000 pid=2141 pidfd=5] Successfully activated service 'org.a11y.Bus'\n[2155:2155:1204/165041.081063:ERROR:dbus/object_proxy.cc:573] Failed to call method: org.freedesktop.DBus.Properties.GetAll: object_path= /org/freedesktop/UPower/devices/DisplayDevice: org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.UPower was not provided by any .service files\nFontconfig error: Cannot load default config file: No such file: (null)\n\nSession terminated, killing shell...[2155:2174:1204/165041.514304:FATAL:dbus/bus.cc:1246] D-Bus connection was disconnected. Aborting.\n[1204/165041.528237:ERROR:third_party/crashpad/crashpad/util/linux/scoped_ptrace_attach.cc:27] ptrace: No such process (3)\n[1204/165041.535054:ERROR:third_party/crashpad/crashpad/util/file/file_io_posix.cc:145] open /sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq: No such file or directory (2)\n[1204/165041.535069:ERROR:third_party/crashpad/crashpad/util/file/file_io_posix.cc:145] open /sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq: No such file or directory (2)\n ...killed.\n"
+}

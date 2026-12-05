@@ -1,0 +1,9 @@
+MacOS/NetNewsWire: 1/1 CloudKit imports have matching exported symbols
+Frameworks/Account.framework/Versions/A/Account: 17/22 CloudKit imports have matching exported symbols
+Unresolved in this build:
+  _OBJC_CLASS_$_CKFetchRecordZoneChangesOperation
+  _OBJC_CLASS_$_CKModifyRecordsOperation
+  _OBJC_CLASS_$_CKQueryOperation
+  _OBJC_CLASS_$_CKRecordZoneNotification
+  _OBJC_CLASS_$_CKServerChangeToken
+Symbol-name audit only; it does not prove method, runtime, or application compatibility.

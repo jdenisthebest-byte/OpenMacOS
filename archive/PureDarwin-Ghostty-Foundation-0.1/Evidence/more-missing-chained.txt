@@ -1,0 +1,96 @@
+static Foundation.Notification._unconditionallyBridgeFromObjectiveC(__C.NSNotification?) -> Foundation.Notification
+Foundation.Notification.init(name: __C.NSNotificationName, object: Any?, userInfo: [Swift.AnyHashable : Any]?) -> Foundation.Notification
+Foundation.Notification.object.getter : Any?
+Foundation.Notification.userInfo.getter : [Swift.AnyHashable : Any]?
+type metadata accessor for Foundation.Notification
+Foundation.AttributedString.characters.getter : Foundation.AttributedString.CharacterView
+Foundation.AttributedString.startIndex.getter : Foundation.AttributedString.Index
+type metadata accessor for Foundation.AttributedString.CharacterView
+nominal type descriptor for Foundation.AttributedString.CharacterView
+protocol conformance descriptor for Foundation.AttributedString.CharacterView : Swift.Collection in Foundation
+enum case for Foundation.AttributedString.MarkdownParsingOptions.FailurePolicy.throwError(Foundation.AttributedString.MarkdownParsingOptions.FailurePolicy.Type) -> Foundation.AttributedString.MarkdownParsingOptions.FailurePolicy
+type metadata accessor for Foundation.AttributedString.MarkdownParsingOptions.FailurePolicy
+enum case for Foundation.AttributedString.MarkdownParsingOptions.InterpretedSyntax.full(Foundation.AttributedString.MarkdownParsingOptions.InterpretedSyntax.Type) -> Foundation.AttributedString.MarkdownParsingOptions.InterpretedSyntax
+type metadata accessor for Foundation.AttributedString.MarkdownParsingOptions.InterpretedSyntax
+Foundation.AttributedString.MarkdownParsingOptions.init(allowsExtendedAttributes: Swift.Bool, interpretedSyntax: Foundation.AttributedString.MarkdownParsingOptions.InterpretedSyntax, failurePolicy: Foundation.AttributedString.MarkdownParsingOptions.FailurePolicy, languageCode: Swift.String?) -> Foundation.AttributedString.MarkdownParsingOptions
+type metadata accessor for Foundation.AttributedString.MarkdownParsingOptions
+type metadata accessor for Foundation.AttributedString.Index
+nominal type descriptor for Foundation.AttributedString.Index
+protocol conformance descriptor for Foundation.AttributedString.Index : Swift.Comparable in Foundation
+protocol conformance descriptor for Foundation.AttributedString.Index : Swift.Equatable in Foundation
+Foundation.AttributedString.init(markdown: Swift.String, options: Foundation.AttributedString.MarkdownParsingOptions, baseURL: Foundation.URL?) throws -> Foundation.AttributedString
+Foundation.AttributedString.init(localized: Foundation.LocalizedStringResource) -> Foundation.AttributedString
+protocol conformance descriptor for Foundation.AttributedString : Foundation.AttributedStringProtocol in Foundation
+type metadata accessor for Foundation.AttributedString
+nominal type descriptor for Foundation.AttributedString
+Foundation.AttributedString.init(_: Swift.String, attributes: Foundation.AttributeContainer) -> Foundation.AttributedString
+Foundation.AttributedString.subscript.modify : <A where A: Swift.RangeExpression, A.Bound == Foundation.AttributedString.Index>(A) -> Foundation.AttributedSubstring
+Foundation.URLResourceValues.isDirectory.getter : Swift.Bool?
+Foundation.URLResourceValues.isExecutable.getter : Swift.Bool?
+Foundation.URLResourceValues.isRegularFile.getter : Swift.Bool?
+type metadata accessor for Foundation.URLResourceValues
+Foundation.AttributeContainer.init() -> Foundation.AttributeContainer
+type metadata accessor for Foundation.AttributeContainer
+Foundation.AttributedSubstring.subscript.setter : <A where A: Foundation.AttributedStringKey>(A.Type) -> A.Value?
+dispatch thunk of Foundation.NSKeyValueObservation.invalidate() -> ()
+nominal type descriptor for Foundation.NSKeyValueObservation
+Foundation._convertErrorToNSError(Swift.Error) -> __C.NSError
+Foundation._convertNSErrorToError(__C.NSError?) -> Swift.Error
+(extension in Foundation):Foundation.AttributedStringProtocol.index(_: Foundation.AttributedString.Index, offsetByCharacters: Swift.Int) -> Foundation.AttributedString.Index
+Foundation.NSKeyValueObservedChange.newValue.getter : A?
+nominal type descriptor for Foundation.NSKeyValueObservedChange
+(extension in Foundation):Foundation._KeyValueCodingAndObserving.observe<A>(_: Swift.KeyPath<A, A1>, options: __C.NSKeyValueObservingOptions, changeHandler: (A, Foundation.NSKeyValueObservedChange<A1>) -> ()) -> Foundation.NSKeyValueObservation
+Foundation.URL.resourceValues(forKeys: Swift.Set<__C.NSURLResourceKey>) throws -> Foundation.URLResourceValues
+Foundation.URL.path(percentEncoded: Swift.Bool) -> Swift.String
+static Foundation.Date.FormatStyle.TimeStyle.omitted.getter : Foundation.Date.FormatStyle.TimeStyle
+type metadata accessor for Foundation.Date.FormatStyle.TimeStyle
+static Foundation.Date.FormatStyle.DateStyle.abbreviated.getter : Foundation.Date.FormatStyle.DateStyle
+type metadata accessor for Foundation.Date.FormatStyle.DateStyle
+Foundation.Date.formatted(date: Foundation.Date.FormatStyle.DateStyle, time: Foundation.Date.FormatStyle.TimeStyle) -> Swift.String
+(extension in Foundation):Swift.Dictionary._bridgeToObjectiveC() -> __C.NSDictionary
+static (extension in Foundation):Swift.Dictionary._conditionallyBridgeFromObjectiveC(_: __C.NSDictionary, result: inout [A : B]?) -> Swift.Bool
+static (extension in Foundation):Swift.Dictionary._unconditionallyBridgeFromObjectiveC(__C.NSDictionary?) -> [A : B]
+(extension in Foundation):Swift.String.init(_characters: Foundation.AttributedString.CharacterView) -> Swift.String
+(extension in Foundation):Swift.String.init(data: __shared Foundation.Data, encoding: (extension in Foundation):Swift.String.Encoding) -> Swift.String?
+(extension in Foundation):Swift.String.init(format: __shared Swift.String, _: Swift.CVarArg...) -> Swift.String
+(extension in Foundation):Swift.String.init(cString: Swift.UnsafePointer<Swift.Int8>, encoding: (extension in Foundation):Swift.String.Encoding) -> Swift.String?
+(extension in Foundation):Swift.String.init(Swift.Slice<Foundation.AttributedString.CharacterView>) -> Swift.String
+(extension in Foundation):Swift.Bool._bridgeToObjectiveC() -> __C.NSNumber
+(extension in Foundation):Swift.Set._bridgeToObjectiveC() -> __C.NSSet
+static (extension in Foundation):Swift.Set._unconditionallyBridgeFromObjectiveC(__C.NSSet?) -> Swift.Set<A>
+(extension in Foundation):Swift.Int._bridgeToObjectiveC() -> __C.NSNumber
+static (extension in Foundation):Swift.Int._forceBridgeFromObjectiveC(_: __C.NSNumber, result: inout Swift.Int?) -> ()
+static (extension in Foundation):Swift.Int._conditionallyBridgeFromObjectiveC(_: __C.NSNumber, result: inout Swift.Int?) -> Swift.Bool
+static (extension in Foundation):Swift.Int._unconditionallyBridgeFromObjectiveC(__C.NSNumber?) -> Swift.Int
+(extension in Foundation):Swift.Range< where A == Swift.String.Index>.init(_: __C._NSRange, in: __shared Swift.String) -> Swift.Range<Swift.String.Index>?
+(extension in Foundation):__C.NSUndoManager.registerUndo<A where A: AnyObject>(withTarget: A, handler: (A) -> ()) -> ()
+(extension in Foundation):__C.NSKeyedArchiver.encodeEncodable<A where A: Swift.Encodable>(_: A, forKey: Swift.String) throws -> ()
+(extension in Foundation):__C.NSKeyedUnarchiver.decodeDecodable<A where A: Swift.Decodable>(_: A.Type, forKey: Swift.String) -> A?
+static (extension in Foundation):__C.NSKeyedUnarchiver.unarchivedObject<A where A: __C.NSObject, A: __C.NSCoding>(ofClass: A.Type, from: Foundation.Data) throws -> A?
+protocol conformance descriptor for (extension in Foundation):__C.NSNotificationCenter.Publisher : Combine.Publisher in Foundation
+type metadata accessor for (extension in Foundation):__C.NSNotificationCenter.Publisher
+nominal type descriptor for (extension in Foundation):__C.NSNotificationCenter.Publisher
+(extension in Foundation):__C.NSNotificationCenter.publisher(for: __C.NSNotificationName, object: Swift.AnyObject?) -> (extension in Foundation):__C.NSNotificationCenter.Publisher
+(extension in Foundation):__C.NSCoder.decodeObject<A where A: __C.NSObject, A: __C.NSCoding>(of: A.Type, forKey: Swift.String) -> A?
+protocol conformance descriptor for (extension in Foundation):__C.NSTimer.TimerPublisher : Combine.ConnectablePublisher in Foundation
+type metadata accessor for (extension in Foundation):__C.NSTimer.TimerPublisher
+nominal type descriptor for (extension in Foundation):__C.NSTimer.TimerPublisher
+static (extension in Foundation):__C.NSTimer.publish(every: Swift.Double, tolerance: Swift.Double?, on: __C.NSRunLoop, in: __C.NSRunLoopMode, options: (extension in Foundation):__C.NSRunLoop.SchedulerOptions?) -> (extension in Foundation):__C.NSTimer.TimerPublisher
+protocol witness table for __C.NSObject : Foundation._KeyValueCodingAndObserving in Foundation
+type metadata accessor for (extension in Foundation):__C.NSRunLoop.SchedulerOptions
+nominal type descriptor for (extension in Foundation):__C.NSRunLoop.SchedulerOptions
+(extension in Foundation):Swift.StringProtocol.capitalized.getter : Swift.String
+(extension in Foundation):Swift.StringProtocol.lengthOfBytes(using: (extension in Foundation):Swift.String.Encoding) -> Swift.Int
+(extension in Foundation):Swift.StringProtocol.replacingOccurrences<A, B where A1: Swift.StringProtocol, B1: Swift.StringProtocol>(of: A1, with: B1, options: __C.NSStringCompareOptions, range: Swift.Range<Swift.String.Index>?) -> Swift.String
+(extension in Foundation):Swift.StringProtocol.caseInsensitiveCompare<A where A1: Swift.StringProtocol>(A1) -> __C.NSComparisonResult
+(extension in Foundation):Swift.StringProtocol.localizedCaseInsensitiveCompare<A where A1: Swift.StringProtocol>(A1) -> __C.NSComparisonResult
+(extension in Foundation):Swift.StringProtocol.localizedCaseInsensitiveContains<A where A1: Swift.StringProtocol>(A1) -> Swift.Bool
+(extension in Foundation):Swift.StringProtocol.range<A where A1: Swift.StringProtocol>(of: A1, options: __C.NSStringCompareOptions, range: Swift.Range<Swift.String.Index>?, locale: Foundation.Locale?) -> Swift.Range<Swift.String.Index>?
+(extension in Foundation):Swift.StringProtocol.contains<A where A1: Swift.StringProtocol>(A1) -> Swift.Bool
+(extension in Foundation):Swift.Error.localizedDescription.getter : Swift.String
+NSEdgeInsetsZero
+OBJC_CLASS_$_NSScriptClassDescription
+OBJC_CLASS_$_NSUniqueIDSpecifier
+OBJC_CLASS_$_NSItemProvider
+OBJC_CLASS_$_NSScriptCommand
+OBJC_METACLASS_$_NSScriptCommand

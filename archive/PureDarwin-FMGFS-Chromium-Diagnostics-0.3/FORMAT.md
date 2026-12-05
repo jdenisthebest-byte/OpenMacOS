@@ -1,0 +1,13 @@
+# FMGFS v1 format
+
+Little-endian, immutable indexed userspace filesystem image. No partition table or kernel mount; backing store may be ext4, APFS, HFS+, or another filesystem. File contents are uncompressed. Maximum 100,000 entries, 32 MiB index, 8 MiB symlink target data, 4096-byte paths. Readers must fail closed on unknown flags or malformed structure.
+
+Header (32 bytes): magic `46 4d 47 46 53 31 00 00` (FMGFS1), count u32, reserved u32 zero, index length u64, payload length u64. Physical file length equals 32 + index length + payload length.
+
+Index: count records, sorted by UTF-8 path bytes, with no duplicates. Record fixed prefix 32 bytes: kind u8 (1 dir, 2 file, 3 symlink), 3 reserved zero bytes, mode u32 (only lower 9 permission bits), path byte length u32, payload relative offset u64, payload length u64, standard IEEE CRC-32 u32; then UTF-8 path bytes. Paths are relative and contain no empty, dot, dot-dot, control or backslash components. Parent directory records must exist. Offsets are contiguous in index order, directories have length and CRC zero. A symlink's payload is a UTF-8 relative target. Link chains must terminate within the image, cannot traverse outside it or loop, and cannot resolve via missing entries. Max 40 link traversals. Special files are not supported.
+
+Payload: file bytes and link target bytes, contiguous, no padding. CRC covers each payload, not the metadata, and detects accidental corruption, not malicious tampering. Use independently trusted whole-image SHA-256 and software signature/provenance verification for trusted packages. FMG is not an application security boundary: installed programs execute with user permissions.
+
+No xattrs, ACLs, ownership, timestamps, hardlink identity, encryption, compression, journal, block allocation, writable mount, kernel VFS registration or FUSE driver yet. Extraction normalizes permissions to remove group/other write access and guarantees owner readability/traversability. Extraction is into a fresh private directory under a trusted parent; do not use shared writable parents or concurrently mutate pack sources. The pack operation publishes by same-filesystem hard link and needs a backing filesystem with hardlink support. Interrupted installation can leave temporary files; no crash-consistent on-disk journal is promised. Use a non-root account for launching programs.
+
+Engine release 0.2 retains this exact format. The reference reader uses reusable 1 MiB buffers and sequential verification; the Rust source uses 1 MiB buffers and slicing-by-eight CRC-32. The Python `audit IMAGE DIR` command compares the extracted tree to the image, including normalized permissions and byte contents. None of these changes alters the disk layout.

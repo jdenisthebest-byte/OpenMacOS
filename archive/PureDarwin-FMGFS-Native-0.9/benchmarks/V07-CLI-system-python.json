@@ -1,0 +1,71 @@
+{
+  "method": "interleaved full-process dry-run; same installed runtime, URL and persistent cache profile; no browser process launched or URL requested",
+  "runs_per_version": 24,
+  "samples_ms": {
+    "v0.6 Python": [
+      39.696,
+      54.37,
+      41.486,
+      43.176,
+      51.279,
+      65.355,
+      41.855,
+      55.453,
+      46.829,
+      45.019,
+      44.262,
+      58.52,
+      42.241,
+      50.155,
+      40.183,
+      50.743,
+      43.296,
+      47.431,
+      48.937,
+      48.781,
+      39.013,
+      46.028,
+      37.522,
+      43.85
+    ],
+    "v0.7 native": [
+      0.945,
+      1.084,
+      0.97,
+      0.941,
+      1.686,
+      1.368,
+      1.098,
+      0.842,
+      1.339,
+      0.992,
+      1.214,
+      1.107,
+      1.486,
+      0.888,
+      1.017,
+      1.171,
+      1.212,
+      0.952,
+      1.419,
+      1.062,
+      1.169,
+      0.92,
+      1.221,
+      0.975
+    ]
+  },
+  "median_ms": {
+    "v0.6 Python": 45.523,
+    "v0.7 native": 1.091
+  },
+  "min_ms": {
+    "v0.6 Python": 37.522,
+    "v0.7 native": 0.842
+  },
+  "max_ms": {
+    "v0.6 Python": 65.355,
+    "v0.7 native": 1.686
+  },
+  "python": "/usr/bin/python3"
+}

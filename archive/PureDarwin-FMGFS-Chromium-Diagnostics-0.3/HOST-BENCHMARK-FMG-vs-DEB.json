@@ -1,0 +1,14 @@
+{
+  "payload": "identical /usr/lib/chromium tree",
+  "payload_bytes": 352489189,
+  "fmg_image_bytes": 352490231,
+  "deb_image_bytes": 126301872,
+  "fmg_pack_ms": 316.22,
+  "deb_pack_ms": 1833.76,
+  "fmg_verify_ms": 109.76,
+  "fmg_extract_ms": [217.21, 146.83, 159.3],
+  "deb_extract_ms": [855.07, 803.59, 774.17],
+  "fmg_extract_median_ms": 159.3,
+  "deb_extract_median_ms": 803.59,
+  "note": "single Linux host, warm cache; DEB uses dpkg-deb zstd level 6; FMG uses uncompressed payload and CRC32 integrity; package metadata excluded from FMG; no XNU or browser page rendering verified"
+}

@@ -1,0 +1,32 @@
+{
+  "provider": "libswiftos",
+  "imports_by_consumer": {
+    "pd-candidate/Ghostty.app/Contents/MacOS/ghostty": [
+      "_$s2os0A4_log_3dso0B0__ySo0a1_B7_type_ta_SVSo03OS_a1_B0Cs12StaticStringVs7CVarArg_pdtF",
+      "_$s2os6LoggerV9logObjectSo03OS_a1_C0Cvg",
+      "_$s2os6LoggerV9subsystem8categoryACSS_SStcfC",
+      "_$s2os6LoggerVMa",
+      "_$sSo13os_log_type_ta0A0E4infoABvgZ",
+      "_$sSo13os_log_type_ta0A0E5debugABvgZ",
+      "_$sSo13os_log_type_ta0A0E5errorABvgZ",
+      "_$sSo13os_log_type_ta0A0E5faultABvgZ",
+      "__swift_FORCE_LOAD_$_swiftos"
+    ]
+  },
+  "unique_import_count": 9,
+  "candidate_checked": true,
+  "matched": [
+    "_$s2os0A4_log_3dso0B0__ySo0a1_B7_type_ta_SVSo03OS_a1_B0Cs12StaticStringVs7CVarArg_pdtF",
+    "_$s2os6LoggerV9logObjectSo03OS_a1_C0Cvg",
+    "_$s2os6LoggerV9subsystem8categoryACSS_SStcfC",
+    "_$s2os6LoggerVMa",
+    "_$sSo13os_log_type_ta0A0E4infoABvgZ",
+    "_$sSo13os_log_type_ta0A0E5debugABvgZ",
+    "_$sSo13os_log_type_ta0A0E5errorABvgZ",
+    "_$sSo13os_log_type_ta0A0E5faultABvgZ"
+  ],
+  "unmatched": [
+    "__swift_FORCE_LOAD_$_swiftos"
+  ],
+  "scope": "Direct Intel symbol names only. Matching names are not ABI or launch proof."
+}

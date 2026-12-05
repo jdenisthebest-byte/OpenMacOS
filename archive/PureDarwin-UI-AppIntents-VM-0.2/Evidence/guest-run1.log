@@ -1,0 +1,30 @@
+PD_FRAMEWORKS_BEGIN
+ProductName:	PureDarwin
+ProductVersion:	26.5
+BuildVersion:	25F74
+=== FIXTURE DarwinTarget ===
+PUREDARWIN_X86_TARGET_OK
+FIXTURE_STATUS 0
+=== FIXTURE CloudKit ===
+/opt/pd-probe/run-probe: line 7:    52 Bus error: 10              "./$cmd" "$@"
+FIXTURE_STATUS 138
+=== FIXTURE AppIntents ===
+PD_APPINTENTS_REJECTION_OK
+PD_APPINTENTS_STATE_OK
+PD_APPINTENTS_FIXTURE_PASS
+FIXTURE_STATUS 0
+=== FIXTURE SwiftUI ===
+PD_SWIFTUI_APPKIT_OK
+FIXTURE_STATUS 0
+=== ORIGINAL APP NetNewsWire ===
+x86_64 executable: /opt/pd-probe/NetNewsWire.app/Contents/MacOS/NetNewsWire
+CHECK_STATUS 0
+dyld: dyld cache load error: shared cache file open() failed
+dyld: Library not loaded: /System/Library/Frameworks/CoreSpotlight.framework/Versions/A/CoreSpotlight
+  Referenced from: /opt/pd-probe/NetNewsWire.app/Contents/MacOS/NetNewsWire
+  Reason: image not found
+/opt/pd-probe/run-probe: line 37:    72 Abort trap: 6              /usr/bin/pd-app run "/opt/pd-probe/$app.app"
+LAUNCH_STATUS 134
+=== ORIGINAL APP Ghostty ===
+x86_64 executable: /opt/pd-probe/Ghostty.app/Contents/MacOS/ghostty
+CHECK_STATUS 0

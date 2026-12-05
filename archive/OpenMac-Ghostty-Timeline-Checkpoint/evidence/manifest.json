@@ -1,0 +1,65 @@
+[
+  {
+    "bundle": "Firefox.app",
+    "version": "161.0",
+    "build": "16126.11.18",
+    "x86_64": true,
+    "executable": "firefox",
+    "sha256": "25c76eab2a47c589ef8baaf83539a3f958004490be0d424ffe5bad2617b24109",
+    "relative_path": "bundles/Firefox-161.0/Firefox/Firefox.app"
+  },
+  {
+    "bundle": "Pika.app",
+    "version": "2.0.3",
+    "build": "114",
+    "x86_64": true,
+    "executable": "Pika",
+    "sha256": "2731cf25197df4ad85c3381403c449bee3a584dcc72ac94d29fa65f4bd5ec68a",
+    "relative_path": "bundles/Pika-2.0.3/Pika.app"
+  },
+  {
+    "bundle": "SwiftBar.app",
+    "version": "2.1.1",
+    "build": "597",
+    "x86_64": true,
+    "executable": "SwiftBar",
+    "sha256": "4c8c2475ff591b4ff74914a71273ab0d32c8e4ecb30d939c99fc029f3f2de9a2",
+    "relative_path": "bundles/SwiftBar/SwiftBar.app"
+  },
+  {
+    "bundle": "TextMate.app",
+    "version": "2.0.23",
+    "build": "9800",
+    "x86_64": true,
+    "executable": "TextMate",
+    "sha256": "975cee485ab3267ba6d35a1d27815c20a70e4199ab8be4d7dbaccc8559ea4d7b",
+    "relative_path": "bundles/TextMate/TextMate.app"
+  },
+  {
+    "bundle": "Visual Studio Code.app",
+    "version": "1.147.0",
+    "build": "1.147.0",
+    "x86_64": true,
+    "executable": "Code",
+    "sha256": "3e175e81da4dd6510c65cce2bbc0a4c0f2f2e94ff2e452a43a2a452063015d82",
+    "relative_path": "bundles/VSCode/Visual Studio Code.app"
+  },
+  {
+    "bundle": "REAPER.app",
+    "version": "7.86.0_f6d0464u",
+    "build": "7.86.0_f6d0464u",
+    "x86_64": true,
+    "executable": "REAPER",
+    "sha256": "9bb04baf6b8468eebe97d5c27d58ef37aefbeec9af4db89e2e5bad5680b946b0",
+    "relative_path": "bundles/reaper786_universal/REAPER_INSTALL_UNIVERSAL/REAPER.app"
+  },
+  {
+    "bundle": "VLC.app",
+    "version": "3.0.24",
+    "build": "3.0.24",
+    "x86_64": true,
+    "executable": "VLC",
+    "sha256": "ed7311270e0060dee05346ebaa168995c6b107e22015fac9da2dd542a9987f91",
+    "relative_path": "bundles/vlc-3.0.24-intel64/VLC media player/VLC.app"
+  }
+]

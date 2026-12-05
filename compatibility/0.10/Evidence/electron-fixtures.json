@@ -1,0 +1,29 @@
+{
+  "discord": {
+    "version": "0.0.425",
+    "architectures": [
+      "x86_64",
+      "arm64"
+    ]
+  },
+  "figma": {
+    "version": "126.12.8",
+    "architectures": [
+      "x86_64"
+    ]
+  },
+  "notion": {
+    "version": "7.46.0",
+    "architectures": [
+      "x86_64",
+      "arm64"
+    ]
+  },
+  "slack": {
+    "version": "4.53.292",
+    "architectures": [
+      "x86_64",
+      "arm64"
+    ]
+  }
+}

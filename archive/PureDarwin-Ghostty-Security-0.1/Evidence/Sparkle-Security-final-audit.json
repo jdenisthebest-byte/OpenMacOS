@@ -1,0 +1,25 @@
+{
+  "existing_reexported": [
+    "_AuthorizationCopyRights",
+    "_AuthorizationCreate",
+    "_AuthorizationFree",
+    "_AuthorizationRightGet",
+    "_AuthorizationRightSet",
+    "_SecCodeCopyDesignatedRequirement",
+    "_SecStaticCodeCreateWithPath"
+  ],
+  "implemented": [
+    "_SecDigestTransformCreate",
+    "_SecItemImport",
+    "_SecTransformConnectTransforms",
+    "_SecTransformCreateGroupTransform",
+    "_SecTransformCreateReadTransformWithReadStream",
+    "_SecTransformExecute",
+    "_SecVerifyTransformCreate",
+    "_kSecDigestSHA1",
+    "_kSecTransformInputAttributeName",
+    "_kSecTransformOutputAttributeName"
+  ],
+  "total_direct": 17,
+  "still_unmatched": []
+}

@@ -1,0 +1,3 @@
+4f2bd68b52b88cfcadcb28a3c5ad355bbea45840732045e395db638c1de80e69  build-legacy-fixups/CloudKit.framework/Versions/A/CloudKit
+fd971dbb9d5ab6c22b1027880b2412c0ea14daaa3538f32b8731d13183c89f64  build-legacy-fixups/cloudkit-smoke
+b7663902aa418dd1c00f930fd1931a20b9a8f9b19b0d90954070d7f4269915c1  build-legacy-fixups/cloudkit-triager

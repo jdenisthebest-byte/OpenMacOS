@@ -1,0 +1,51 @@
+Sample 7s, thread 0
+  rip  0x105d5c2ce  libSystem.B.dylib+0xac2ce  _mach_msg2_trap+0xa
+  0  0x105d5af9b  libSystem.B.dylib+0xaaf9b  _mach_msg2+0xeb
+  1  0x105d5ae95  libSystem.B.dylib+0xaae95  _mach_msg_overwrite+0x245
+  2  0x105d5ac47  libSystem.B.dylib+0xaac47  _mach_msg+0x57
+  3  0x109a5c298  libCoreFoundation.dylib+0xe7298  ___CFRunLoopServiceMachPort+0xf8
+  4  0x109a5501f  libCoreFoundation.dylib+0xe001f  ___CFRunLoopRun+0x74f
+  5  0x109a5437d  libCoreFoundation.dylib+0xdf37d  _CFRunLoopRunSpecific+0x2cd
+  6  0x109a557d9  libCoreFoundation.dylib+0xe07d9  _CFRunLoopRunInMode+0x49
+  7  0x109868256  libFoundation.dylib+0xfe256  -[NSRunLoop runMode:beforeDate:]+0x2f6
+  8  0x10c5cc013  AppKit+0x5f013  -[NSDisplay nextEventMatchingMask:untilDate:inMode:dequeue:]+0xf3
+  9  0x10c57eed1  AppKit+0x11ed1  -[NSApplication nextEventMatchingMask:untilDate:inMode:dequeue:]+0x2b1
+  10  0x10c57e578  AppKit+0x11578  -[NSApplication run]+0x118
+  11  0x10c582bfa  AppKit+0x15bfa  _NSApplicationMain+0x39a
+  12  0x10443e4ff  ghostty+0x24ff  _main+0x6f
+  13  0x1091228f0  libdyld.dylib+0x568f0  _start+0x0
+  14  0x1  unknown
+Sample 20s, thread 0
+  rip  0x105d5c2ce  libSystem.B.dylib+0xac2ce  _mach_msg2_trap+0xa
+  0  0x105d5af9b  libSystem.B.dylib+0xaaf9b  _mach_msg2+0xeb
+  1  0x105d5ae95  libSystem.B.dylib+0xaae95  _mach_msg_overwrite+0x245
+  2  0x105d5ac47  libSystem.B.dylib+0xaac47  _mach_msg+0x57
+  3  0x109a5c298  libCoreFoundation.dylib+0xe7298  ___CFRunLoopServiceMachPort+0xf8
+  4  0x109a5501f  libCoreFoundation.dylib+0xe001f  ___CFRunLoopRun+0x74f
+  5  0x109a5437d  libCoreFoundation.dylib+0xdf37d  _CFRunLoopRunSpecific+0x2cd
+  6  0x109a557d9  libCoreFoundation.dylib+0xe07d9  _CFRunLoopRunInMode+0x49
+  7  0x109868256  libFoundation.dylib+0xfe256  -[NSRunLoop runMode:beforeDate:]+0x2f6
+  8  0x10c5cc013  AppKit+0x5f013  -[NSDisplay nextEventMatchingMask:untilDate:inMode:dequeue:]+0xf3
+  9  0x10c57eed1  AppKit+0x11ed1  -[NSApplication nextEventMatchingMask:untilDate:inMode:dequeue:]+0x2b1
+  10  0x10c57e578  AppKit+0x11578  -[NSApplication run]+0x118
+  11  0x10c582bfa  AppKit+0x15bfa  _NSApplicationMain+0x39a
+  12  0x10443e4ff  ghostty+0x24ff  _main+0x6f
+  13  0x1091228f0  libdyld.dylib+0x568f0  _start+0x0
+  14  0x1  unknown
+Sample 37s, thread 0
+  rip  0x105d5c2ce  libSystem.B.dylib+0xac2ce  _mach_msg2_trap+0xa
+  0  0x105d5af9b  libSystem.B.dylib+0xaaf9b  _mach_msg2+0xeb
+  1  0x105d5ae95  libSystem.B.dylib+0xaae95  _mach_msg_overwrite+0x245
+  2  0x105d5ac47  libSystem.B.dylib+0xaac47  _mach_msg+0x57
+  3  0x109a5c298  libCoreFoundation.dylib+0xe7298  ___CFRunLoopServiceMachPort+0xf8
+  4  0x109a5501f  libCoreFoundation.dylib+0xe001f  ___CFRunLoopRun+0x74f
+  5  0x109a5437d  libCoreFoundation.dylib+0xdf37d  _CFRunLoopRunSpecific+0x2cd
+  6  0x109a557d9  libCoreFoundation.dylib+0xe07d9  _CFRunLoopRunInMode+0x49
+  7  0x109868256  libFoundation.dylib+0xfe256  -[NSRunLoop runMode:beforeDate:]+0x2f6
+  8  0x10c5cc013  AppKit+0x5f013  -[NSDisplay nextEventMatchingMask:untilDate:inMode:dequeue:]+0xf3
+  9  0x10c57eed1  AppKit+0x11ed1  -[NSApplication nextEventMatchingMask:untilDate:inMode:dequeue:]+0x2b1
+  10  0x10c57e578  AppKit+0x11578  -[NSApplication run]+0x118
+  11  0x10c582bfa  AppKit+0x15bfa  _NSApplicationMain+0x39a
+  12  0x10443e4ff  ghostty+0x24ff  _main+0x6f
+  13  0x1091228f0  libdyld.dylib+0x568f0  _start+0x0
+  14  0x1  unknown

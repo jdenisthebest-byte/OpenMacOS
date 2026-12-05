@@ -1,0 +1,100 @@
+{
+  "format": 1,
+  "files": [
+    {
+      "file": "AppKit",
+      "target": "/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit",
+      "sha256": "4145095aa9474981c97fafdc56a0050cb7d8a9f64c91cd48f8b6dba057fde772",
+      "previous": "079a852cbef5a9da96164ec0e5e62284d02e11f0d61972780545f0dc4560383a"
+    },
+    {
+      "file": "libPDGhosttyNib.dylib",
+      "target": "/usr/lib/libPDGhosttyNib.dylib",
+      "sha256": "aee4026f83234d16ee78751fed927b154e9abdfb7c14a055441eebd542f95f79"
+    },
+    {
+      "file": "libPDFoundationLegacy.dylib",
+      "target": "/usr/lib/libPDFoundationLegacy.dylib",
+      "sha256": "cc33cead8ff402537eb29d21f1283835c6e74b4039ece1aafcdab77389552e38"
+    },
+    {
+      "file": "Foundation",
+      "target": "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+      "sha256": "032f8427695cd7318c8fc1b488c8818ef7b3869f8691d299e71b37e551439261",
+      "previous": "e41dfa4e4d421acccb57d938384ae6cf1c57fef2cbe1034be0062f47e75fe5eb"
+    },
+    {
+      "file": "libPDScripting.dylib",
+      "target": "/usr/lib/libPDScripting.dylib",
+      "sha256": "a79dbfcaa71b51087b718619ff0ab19a0c01ce21b17f87bca5e03ce9c09d4ce9"
+    },
+    {
+      "file": "libPDWeakMap.dylib",
+      "target": "/usr/lib/libPDWeakMap.dylib",
+      "sha256": "6d3cffbf9675835613391ebaa0f88562373da72b889a1a38d0469b3cf409019c"
+    },
+    {
+      "file": "libswiftDispatch.dylib",
+      "target": "/usr/lib/swift/libswiftDispatch.dylib",
+      "sha256": "57808472b4428bb11bdac5e271e256b96875cc80c9a9bccc96871fe679bef306",
+      "previous": "964dab80d13daa477416844ac7c4e4ff15b46f995235a2a307478ee9c42b3360"
+    },
+    {
+      "file": "libswiftDispatchPD.dylib",
+      "target": "/usr/lib/swift/libswiftDispatchPD.dylib",
+      "sha256": "797ecb35daaf3b8669f076c4727d9aa17190c2e0771257ce7c913dc4b3e5b22a"
+    },
+    {
+      "file": "libPDUTIBase.dylib",
+      "target": "/usr/lib/swift/libPDUTIBase.dylib",
+      "sha256": "cec922781bd282f7f68742525d6375c20dbfc6ea749d52b15f3cae081d3c6668"
+    },
+    {
+      "file": "libswiftUniformTypeIdentifiers.dylib",
+      "target": "/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib",
+      "sha256": "a71081aed94e28554caf4ac1b152507d384605ad87ab7fdc879366bd9e704fb1",
+      "previous": "8fd0da80c65c89a75290f656b25aa5fb435166c172c76b80dbf919b4316a772f"
+    },
+    {
+      "file": "SwiftUI",
+      "target": "/System/Library/Frameworks/SwiftUI.framework/Versions/A/SwiftUI",
+      "sha256": "e408f2a5a0e921566584c0abc24aa458a16b35f2ad946ec136558803bb3dbdeb",
+      "previous": "98d0d6626a59edfcd468d86992258e4cddd346bfa653e7032fe138a16871c07f"
+    },
+    {
+      "file": "libsandbox.1.dylib",
+      "target": "/usr/lib/libsandbox.1.dylib",
+      "sha256": "5cfda79bee5362206d50f7b3600a14aaf3514a6d5b28e0e95aa96fc5ed8255f8"
+    },
+    {
+      "file": "libPDFirefoxAppKit.dylib",
+      "target": "/usr/lib/libPDFirefoxAppKit.dylib",
+      "sha256": "92f04c1b6cc782610b91f30aaa8650023f4087ad5c30c71b6beef090eb964a18"
+    },
+    {
+      "file": "login",
+      "target": "/usr/bin/login",
+      "sha256": "4ef3b1123af3e4066b14ecdfb7a069627bc12f1dc9d300acc608b048ae01f407"
+    },
+    {
+      "file": "Quartz",
+      "target": "/System/Library/Frameworks/Quartz.framework/Versions/A/Quartz",
+      "sha256": "aaaa54a684848973d5d932ce14142e84d29319fd7faa275a7f0565d79560fea2"
+    },
+    {
+      "file": "PDFKit",
+      "target": "/System/Library/Frameworks/PDFKit.framework/Versions/A/PDFKit",
+      "sha256": "6449401964b811f460ebb13fda947be1ce44ca8a65c9d02155218a53f675c719"
+    },
+    {
+      "file": "AVFAudio",
+      "target": "/System/Library/Frameworks/AVFAudio.framework/Versions/A/AVFAudio",
+      "sha256": "d0e551bf4ace30384be3cc8a964768e6544319c630f0c0342f651c2cc7a8c74d"
+    },
+    {
+      "file": "OpenDirectory",
+      "target": "/System/Library/Frameworks/OpenDirectory.framework/Versions/A/OpenDirectory",
+      "sha256": "58a6f0f95b568b4bc071b767b55c64a025330508d00c085c34b220cefd5e57ec"
+    }
+  ]
+}

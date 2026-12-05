@@ -1,0 +1,33 @@
+PD_SWIFT_APPINTENTS_VM_BEGIN
+ProductName:	PureDarwin
+ProductVersion:	26.5
+BuildVersion:	25F74
+=== SwiftTypedResults ===
+PD_SWIFT_APPINTENTS_TYPED_RESULTS_PASS
+EXIT 0
+=== SwiftParametersAndQueries ===
+PD_SWIFT_APPINTENTS_PARAMETERS_AND_ENTITY_QUERIES_PASS
+PD_SWIFT_APPINTENTS_LOCAL_EXECUTION_PASS
+PD_SWIFT_APPINTENTS_ENUM_RESOLVER_PASS
+EXIT 0
+=== SwiftCombinePipeline ===
+PD_COMBINE_OBSERVABLE_OBJECT_PASS
+PD_COMBINE_COMPOSITION_PASS
+PD_COMBINE_ASYNC_VALUES_PASS
+EXIT 0
+=== SwiftCoreTransferable ===
+PD_CORETRANSFERABLE_TYPED_ROUND_TRIP_PASS
+PD_CORETRANSFERABLE_CANCELLATION_PASS
+EXIT 0
+=== NativeSwiftUI ===
+PD_NATIVE_SWIFTUI_VM_PASS window-visible binding-unicode swift-state appkit-button conditional-foreach programmatic-rerender
+EXIT 0
+Ghostty is tested unchanged; later missing frameworks may mask unresolved imports.
+=== OriginalGhostty ===
+dyld: dyld cache load error: shared cache file open() failed
+dyld: Library not loaded: /usr/lib/swift/libswiftSystem.dylib
+  Referenced from: /opt/pd-probe/Ghostty.app/Contents/MacOS/ghostty
+  Reason: image not found
+/opt/pd-probe/run-probe: line 12:    85 Abort trap: 6              "$@"
+EXIT 134
+PD_SWIFT_APPINTENTS_VM_END

@@ -1,0 +1,4 @@
+FMG v1 raw {'bytes': 352490231, 'pack_ms': 446.1, 'extract_ms': []}
+FMG v2 zstd 6 {'bytes': 127598627, 'pack_ms': 4553.279, 'extract_ms': []}
+FMG v2 zstd 9 {'bytes': 124343473, 'pack_ms': 6986.836, 'extract_ms': []}
+DEB zstd 6 {'bytes': 126258120, 'pack_ms': 5335.722, 'extract_ms': []}

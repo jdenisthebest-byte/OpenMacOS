@@ -1,0 +1,19 @@
+{
+  "provider": "libswiftSystem",
+  "imports_by_consumer": {
+    "pd-candidate/Ghostty.app/Contents/MacOS/ghostty": [
+      "_$s6System8FilePathV6stringSSvg",
+      "_$s6System8FilePathVMa",
+      "_$s6System8FilePathVyACSScfC"
+    ]
+  },
+  "unique_import_count": 3,
+  "candidate_checked": true,
+  "matched": [
+    "_$s6System8FilePathV6stringSSvg",
+    "_$s6System8FilePathVMa",
+    "_$s6System8FilePathVyACSScfC"
+  ],
+  "unmatched": [],
+  "scope": "Direct Intel symbol names only. Matching names are not ABI or launch proof."
+}

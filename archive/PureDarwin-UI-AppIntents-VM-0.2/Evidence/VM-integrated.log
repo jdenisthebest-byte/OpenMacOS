@@ -1,0 +1,64 @@
+PD_FRAMEWORKS_BEGIN
+ProductName:	PureDarwin
+ProductVersion:	26.5
+BuildVersion:	25F74
+=== FIXTURE DarwinTarget ===
+PUREDARWIN_X86_TARGET_OK
+FIXTURE_STATUS 0
+=== FIXTURE CloudKitLoader ===
+CK TRIAGE: entered main; CloudKit linked
+FIXTURE_STATUS 0
+=== FIXTURE CloudKitClass ===
+CK TRIAGE: entered main; CloudKit linked
+CK TRIAGE: send NSObject class message
+CK TRIAGE: send NSString isEqualToString
+CK TRIAGE: send CKErrorDomain string message
+CK TRIAGE: allocate CKRecordZoneID
+/opt/pd-probe/run-probe: line 7:    54 Bus error: 10              "./$cmd" "$@"
+FIXTURE_STATUS 138
+=== FIXTURE CloudKitDispatch ===
+CK TRIAGE: entered main; CloudKit linked
+CK TRIAGE: create semaphore
+CK TRIAGE: capture sema in asynchronous block
+CK TRIAGE: wait on semaphore
+CK TRIAGE: dispatch invoked block
+CK TRIAGE: PASS
+FIXTURE_STATUS 0
+=== FIXTURE CloudKit ===
+CK TRACE: main before autorelease pool
+CK TRACE: pool pushed
+CK TRACE: begin / make zone
+/opt/pd-probe/run-probe: line 7:    56 Bus error: 10              "./$cmd" "$@"
+FIXTURE_STATUS 138
+=== FIXTURE AppIntents ===
+PD_APPINTENTS_REJECTION_OK
+PD_APPINTENTS_STATE_OK
+PD_APPINTENTS_FIXTURE_PASS
+FIXTURE_STATUS 0
+=== FIXTURE SwiftUI ===
+PD_SWIFTUI_APPKIT_OK
+FIXTURE_STATUS 0
+=== FIXTURE SwiftUIAndAppIntents ===
+PD_UI_INTENT_NO_ACTIVATION_REJECTED
+PD_SWIFTUI_APPKIT_OK
+PD_UI_INTENT_WINDOW_PASS
+FIXTURE_STATUS 0
+=== ORIGINAL APP NetNewsWire ===
+x86_64 executable: /opt/pd-probe/NetNewsWire.app/Contents/MacOS/NetNewsWire
+CHECK_STATUS 0
+dyld: dyld cache load error: shared cache file open() failed
+dyld: Library not loaded: /System/Library/Frameworks/CoreSpotlight.framework/Versions/A/CoreSpotlight
+  Referenced from: /opt/pd-probe/NetNewsWire.app/Contents/MacOS/NetNewsWire
+  Reason: image not found
+/opt/pd-probe/run-probe: line 41:    76 Abort trap: 6              /usr/bin/pd-app run "/opt/pd-probe/$app.app"
+LAUNCH_STATUS 134
+=== ORIGINAL APP Ghostty ===
+x86_64 executable: /opt/pd-probe/Ghostty.app/Contents/MacOS/ghostty
+CHECK_STATUS 0
+dyld: dyld cache load error: shared cache file open() failed
+dyld: Library not loaded: /System/Library/Frameworks/AppIntents.framework/Versions/A/AppIntents
+  Referenced from: /opt/pd-probe/Ghostty.app/Contents/MacOS/ghostty
+  Reason: image not found
+/opt/pd-probe/run-probe: line 41:    81 Abort trap: 6              /usr/bin/pd-app run "/opt/pd-probe/$app.app"
+LAUNCH_STATUS 134
+PD_FRAMEWORKS_END

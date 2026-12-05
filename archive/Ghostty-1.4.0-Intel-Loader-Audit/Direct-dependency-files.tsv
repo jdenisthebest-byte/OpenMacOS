@@ -1,0 +1,48 @@
+ordinal	install name	load command	staged filesystem check	direct chained imports
+1	/usr/lib/libc++.1.dylib	required	present	97
+2	@rpath/Sparkle.framework/Versions/B/Sparkle	required	bundle-relative, not checked	3
+3	/System/Library/Frameworks/Carbon.framework/Versions/A/Carbon	required	present	7
+4	/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation	required	present	273
+5	/usr/lib/libobjc.A.dylib	required	present	40
+6	/usr/lib/libSystem.B.dylib	required	present	305
+7	/System/Library/Frameworks/AppIntents.framework/Versions/A/AppIntents	required	present	191
+8	/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit	required	present	92
+9	/System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices	required	present	6
+10	/System/Library/Frameworks/ColorSync.framework/Versions/A/ColorSync	required	present	1
+11	/System/Library/Frameworks/Combine.framework/Versions/A/Combine	required	present	92
+12	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation	required	present	62
+13	/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics	required	present	53
+14	/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices	required	present	1
+15	/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText	required	present	60
+16	/System/Library/Frameworks/CoreTransferable.framework/Versions/A/CoreTransferable	required	present	10
+17	/System/Library/Frameworks/CoreVideo.framework/Versions/A/CoreVideo	required	present	7
+18	/System/Library/Frameworks/IOSurface.framework/Versions/A/IOSurface	required	present	10
+19	/System/Library/Frameworks/Metal.framework/Versions/A/Metal	required	present	7
+20	/System/Library/Frameworks/MetalKit.framework/Versions/A/MetalKit	required	present	2
+21	/System/Library/Frameworks/QuartzCore.framework/Versions/A/QuartzCore	required	present	8
+22	/System/Library/Frameworks/SwiftUI.framework/Versions/A/SwiftUI	required	present	716
+23	/System/Library/Frameworks/UserNotifications.framework/Versions/A/UserNotifications	required	present	8
+24	/usr/lib/swift/libswiftCore.dylib	required	present	525
+25	/usr/lib/swift/libswiftCoreAudio.dylib	weak	present	0
+26	/usr/lib/swift/libswiftCoreFoundation.dylib	required	present	9
+27	/usr/lib/swift/libswiftCoreImage.dylib	weak	present	0
+28	/usr/lib/swift/libswiftCoreLocation.dylib	weak	absent from staged filesystem	0
+29	/usr/lib/swift/libswiftDarwin.dylib	required	present	1
+30	/usr/lib/swift/libswiftDispatch.dylib	required	present	34
+31	/usr/lib/swift/libswiftIOKit.dylib	weak	present	0
+32	/usr/lib/swift/libswiftMetal.dylib	weak	present	0
+33	/usr/lib/swift/libswiftMetalKit.dylib	weak	absent from staged filesystem	0
+34	/usr/lib/swift/libswiftModelIO.dylib	weak	absent from staged filesystem	0
+35	/usr/lib/swift/libswiftOSLog.dylib	weak	present	0
+36	/usr/lib/swift/libswiftObjectiveC.dylib	required	present	7
+37	/usr/lib/swift/libswiftQuartzCore.dylib	weak	present	0
+38	/usr/lib/swift/libswiftSpatial.dylib	weak	absent from staged filesystem	0
+39	/usr/lib/swift/libswiftSystem.dylib	required	absent from staged filesystem	3
+40	/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib	required	absent from staged filesystem	18
+41	/usr/lib/swift/libswiftXPC.dylib	weak	present	0
+42	/usr/lib/swift/libswift_Concurrency.dylib	required	present	48
+43	/usr/lib/swift/libswift_StringProcessing.dylib	required	absent from staged filesystem	4
+44	/usr/lib/swift/libswiftos.dylib	required	absent from staged filesystem	8
+45	/usr/lib/swift/libswiftsimd.dylib	weak	present	0
+46	/usr/lib/swift/libswiftAppKit.dylib	required	absent from staged filesystem	2
+47	/usr/lib/swift/libswiftCoreGraphics.dylib	required	absent from staged filesystem	7

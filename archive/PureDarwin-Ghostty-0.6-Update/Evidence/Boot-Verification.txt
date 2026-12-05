@@ -1,0 +1,5 @@
+The updater was executed on the exact published PureDarwin Compat Boot 0.5 raw disk.
+Seven entries were written and read back, then the resulting 0.6 image booted in QEMU with fresh UEFI settings and snapshot writes.
+Observed UEFI -> XNU -> ext4 -> launchd -> Argon compositor. The visible desktop with menu bar and dock was checked against the final raw disk.
+No desktop image is bundled, since it is not a screenshot of Ghostty running.
+The separate diagnostic boot tested the unchanged Intel Ghostty executable and stopped at SwiftUI.ButtonStyle, before a terminal appeared.

@@ -1,0 +1,10 @@
+{
+  "test": "Linux Chromium package/extract/audit/version only; not XNU",
+  "image_bytes": 352490231,
+  "pack_ms": 1139.33,
+  "unpack_ms": 190.39,
+  "tree_audit_passed": true,
+  "version_exit_code": 0,
+  "version": "Chromium 144.0.7559.96",
+  "page_render": "not attempted here; use tests/render_cdp.py, which respects managed browser policies"
+}

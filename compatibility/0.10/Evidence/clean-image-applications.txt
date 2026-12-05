@@ -1,0 +1,4 @@
+ 18  (12) .    2  (12) ..    19  (24) Calculator.app   
+ 30  (24) Image Viewer.app    44  (20) Settings.app   
+ 70  (24) Text Editor.app    83  (20) Utilities    32014  (24) InstaDock.app   
+ 32027  (3924) pearOS Text Editor.app   

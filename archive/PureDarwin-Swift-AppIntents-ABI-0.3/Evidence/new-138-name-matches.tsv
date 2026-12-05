@@ -1,0 +1,139 @@
+linkage	mangled_symbol	demangled_name	kind
+strong-reference	_$s10AppIntents09_SupportsA12DependenciesMp	protocol descriptor for AppIntents._SupportsAppDependencies	protocol descriptor
+strong-reference	_$s10AppIntents0A4EnumMp	protocol descriptor for AppIntents.AppEnum	protocol descriptor
+strong-reference	_$s10AppIntents0A4EnumP8RawValueSY_s25LosslessStringConvertibleTn	associated conformance descriptor for AppIntents.AppEnum.Swift.RawRepresentable.RawValue: Swift.LosslessStringConvertible	associated conformance metadata
+strong-reference	_$s10AppIntents0A4EnumPAA0A5ValueTb	base conformance descriptor for AppIntents.AppEnum: AppIntents.AppValue	other function or data symbol
+strong-reference	_$s10AppIntents0A4EnumPAA26StaticDisplayRepresentableTb	base conformance descriptor for AppIntents.AppEnum: AppIntents.StaticDisplayRepresentable	other function or data symbol
+strong-reference	_$s10AppIntents0A4EnumPSYTb	base conformance descriptor for AppIntents.AppEnum: Swift.RawRepresentable	other function or data symbol
+strong-reference	_$s10AppIntents0A5ValueMp	protocol descriptor for AppIntents.AppValue	protocol descriptor
+strong-reference	_$s10AppIntents0A5ValuePAA07_IntentC0Tb	base conformance descriptor for AppIntents.AppValue: AppIntents._IntentValue	other function or data symbol
+strong-reference	_$s10AppIntents0A5ValuePAA24PersistentlyIdentifiableTb	base conformance descriptor for AppIntents.AppValue: AppIntents.PersistentlyIdentifiable	other function or data symbol
+strong-reference	_$s10AppIntents0A5ValuePAA24TypeDisplayRepresentableTb	base conformance descriptor for AppIntents.AppValue: AppIntents.TypeDisplayRepresentable	other function or data symbol
+strong-reference	_$s10AppIntents0A6EntityMp	protocol descriptor for AppIntents.AppEntity	protocol descriptor
+strong-reference	_$s10AppIntents0A6EntityP12DefaultQueryAC_AA0cE0Tn	associated conformance descriptor for AppIntents.AppEntity.AppIntents.AppEntity.DefaultQuery: AppIntents.EntityQuery	associated conformance metadata
+strong-reference	_$s10AppIntents0A6EntityP12defaultQuery07DefaultE0QzvgZTq	method descriptor for static AppIntents.AppEntity.defaultQuery.getter : A.DefaultQuery	method descriptor
+strong-reference	_$s10AppIntents0A6EntityP2IDs12IdentifiableP_AA0C21IdentifierConvertibleTn	associated conformance descriptor for AppIntents.AppEntity.Swift.Identifiable.ID: AppIntents.EntityIdentifierConvertible	associated conformance metadata
+strong-reference	_$s10AppIntents0A6EntityPAA0A5ValueTb	base conformance descriptor for AppIntents.AppEntity: AppIntents.AppValue	other function or data symbol
+strong-reference	_$s10AppIntents0A6EntityPAA20DisplayRepresentableTb	base conformance descriptor for AppIntents.AppEntity: AppIntents.DisplayRepresentable	other function or data symbol
+strong-reference	_$s10AppIntents0A6EntityPAAE28defaultResolverSpecificationAA05EmptyeF0VyxGvgZ	static (extension in AppIntents):AppIntents.AppEntity.defaultResolverSpecification.getter : AppIntents.EmptyResolverSpecification<A>	other function or data symbol
+strong-reference	_$s10AppIntents0A6EntityPs12IdentifiableTb	base conformance descriptor for AppIntents.AppEntity: Swift.Identifiable	other function or data symbol
+strong-reference	_$s10AppIntents0A6IntentMp	protocol descriptor for AppIntents.AppIntent	protocol descriptor
+strong-reference	_$s10AppIntents0A6IntentP04openA7WhenRunSbvgZTq	method descriptor for static AppIntents.AppIntent.openAppWhenRun.getter : Swift.Bool	method descriptor
+strong-reference	_$s10AppIntents0A6IntentP11descriptionAA0C11DescriptionVSgvgZTq	method descriptor for static AppIntents.AppIntent.description.getter : AppIntents.IntentDescription?	method descriptor
+strong-reference	_$s10AppIntents0A6IntentP13PerformResultAC_AA0cE0Tn	associated conformance descriptor for AppIntents.AppIntent.AppIntents.AppIntent.PerformResult: AppIntents.IntentResult	associated conformance metadata
+strong-reference	_$s10AppIntents0A6IntentP14SummaryContentAC_AA09ParameterD0Tn	associated conformance descriptor for AppIntents.AppIntent.AppIntents.AppIntent.SummaryContent: AppIntents.ParameterSummary	associated conformance metadata
+strong-reference	_$s10AppIntents0A6IntentP16parameterSummary0E7ContentQzvgZTq	method descriptor for static AppIntents.AppIntent.parameterSummary.getter : A.SummaryContent	method descriptor
+strong-reference	_$s10AppIntents0A6IntentP20authenticationPolicyAA0c14AuthenticationE0OvgZTq	method descriptor for static AppIntents.AppIntent.authenticationPolicy.getter : AppIntents.IntentAuthenticationPolicy	method descriptor
+strong-reference	_$s10AppIntents0A6IntentP7perform13PerformResultQzyYaKFTq	method descriptor for AppIntents.AppIntent.perform() async throws -> A.PerformResult	method descriptor
+strong-reference	_$s10AppIntents0A6IntentPAA09_SupportsA12DependenciesTb	base conformance descriptor for AppIntents.AppIntent: AppIntents._SupportsAppDependencies	other function or data symbol
+strong-reference	_$s10AppIntents0A6IntentPAA24PersistentlyIdentifiableTb	base conformance descriptor for AppIntents.AppIntent: AppIntents.PersistentlyIdentifiable	other function or data symbol
+strong-reference	_$s10AppIntents0A6IntentPAAE04openA7WhenRunSbvgZ	static (extension in AppIntents):AppIntents.AppIntent.openAppWhenRun.getter : Swift.Bool	other function or data symbol
+strong-reference	_$s10AppIntents0A6IntentPAAE11descriptionAA0C11DescriptionVSgvgZ	static (extension in AppIntents):AppIntents.AppIntent.description.getter : AppIntents.IntentDescription?	other function or data symbol
+strong-reference	_$s10AppIntents0A6IntentPAAE16parameterSummaryQrvgZ	static (extension in AppIntents):AppIntents.AppIntent.parameterSummary.getter : some	other function or data symbol
+strong-reference	_$s10AppIntents0A6IntentPAAE16parameterSummaryQrvpZQOMQ	opaque type descriptor for <<opaque return type of static (extension in AppIntents):AppIntents.AppIntent.parameterSummary : some>>	other function or data symbol
+strong-reference	_$s10AppIntents0A6IntentPAAE20authenticationPolicyAA0c14AuthenticationE0OvgZ	static (extension in AppIntents):AppIntents.AppIntent.authenticationPolicy.getter : AppIntents.IntentAuthenticationPolicy	other function or data symbol
+strong-reference	_$s10AppIntents0A6IntentPAAE20persistentIdentifierSSvgZ	static (extension in AppIntents):AppIntents.AppIntent.persistentIdentifier.getter : Swift.String	other function or data symbol
+strong-reference	_$s10AppIntents0A6IntentPxycfCTq	method descriptor for AppIntents.AppIntent.init() -> A	method descriptor
+strong-reference	_$s10AppIntents10IntentFileVMa	type metadata accessor for AppIntents.IntentFile	type metadata accessor
+strong-reference	_$s10AppIntents10IntentFileVMn	nominal type descriptor for AppIntents.IntentFile	nominal type descriptor
+strong-reference	_$s10AppIntents11EntityQueryMp	protocol descriptor for AppIntents.EntityQuery	protocol descriptor
+strong-reference	_$s10AppIntents11EntityQueryP0C0AC_AA0aC0Tn	associated conformance descriptor for AppIntents.EntityQuery.AppIntents.EntityQuery.Entity: AppIntents.AppEntity	associated conformance metadata
+strong-reference	_$s10AppIntents11EntityQueryP17suggestedEntities6ResultQzyYaKFTq	method descriptor for AppIntents.EntityQuery.suggestedEntities() async throws -> A.Result	method descriptor
+strong-reference	_$s10AppIntents11EntityQueryP8entities3forSay0C0QzGSayAF_2IDQZG_tYaKFTq	method descriptor for AppIntents.EntityQuery.entities(for: [A.Entity.ID]) async throws -> [A.Entity]	method descriptor
+strong-reference	_$s10AppIntents11EntityQueryPAA22DynamicOptionsProviderTb	base conformance descriptor for AppIntents.EntityQuery: AppIntents.DynamicOptionsProvider	other function or data symbol
+strong-reference	_$s10AppIntents11EntityQueryPAA24PersistentlyIdentifiableTb	base conformance descriptor for AppIntents.EntityQuery: AppIntents.PersistentlyIdentifiable	other function or data symbol
+strong-reference	_$s10AppIntents11EntityQueryPAAE7results6ResultQzyYaKF	(extension in AppIntents):AppIntents.EntityQuery.results() async throws -> A.Result	other function or data symbol
+strong-reference	_$s10AppIntents11EntityQueryPAAE7results6ResultQzyYaKFTu	async function pointer to (extension in AppIntents):AppIntents.EntityQuery.results() async throws -> A.Result	other function or data symbol
+strong-reference	_$s10AppIntents11EntityQueryPxycfCTq	method descriptor for AppIntents.EntityQuery.init() -> A	method descriptor
+strong-reference	_$s10AppIntents12IntentDialogVMa	type metadata accessor for AppIntents.IntentDialog	type metadata accessor
+strong-reference	_$s10AppIntents12IntentDialogVMn	nominal type descriptor for AppIntents.IntentDialog	nominal type descriptor
+strong-reference	_$s10AppIntents14EntityPropertyC12wrappedValuexvg	AppIntents.EntityProperty.wrappedValue.getter : A	other function or data symbol
+strong-reference	_$s10AppIntents14EntityPropertyC12wrappedValuexvs	AppIntents.EntityProperty.wrappedValue.setter : A	other function or data symbol
+strong-reference	_$s10AppIntents14EntityPropertyCMn	nominal type descriptor for AppIntents.EntityProperty	nominal type descriptor
+strong-reference	_$s10AppIntents15IntentParameterC12wrappedValuexvg	AppIntents.IntentParameter.wrappedValue.getter : A	other function or data symbol
+strong-reference	_$s10AppIntents15IntentParameterC12wrappedValuexvs	AppIntents.IntentParameter.wrappedValue.setter : A	other function or data symbol
+strong-reference	_$s10AppIntents15IntentParameterC14projectedValueACyxGvg	AppIntents.IntentParameter.projectedValue.getter : AppIntents.IntentParameter<A>	other function or data symbol
+strong-reference	_$s10AppIntents15IntentParameterC18DoubleControlStyleOMn	nominal type descriptor for AppIntents.IntentParameter.DoubleControlStyle	nominal type descriptor
+strong-reference	_$s10AppIntents15IntentParameterCMn	nominal type descriptor for AppIntents.IntentParameter	nominal type descriptor
+strong-reference	_$s10AppIntents16ParameterSummaryMp	protocol descriptor for AppIntents.ParameterSummary	protocol descriptor
+strong-reference	_$s10AppIntents17EntityStringQueryMp	protocol descriptor for AppIntents.EntityStringQuery	protocol descriptor
+strong-reference	_$s10AppIntents17EntityStringQueryP8entities8matching6ResultQzSS_tYaKFTq	method descriptor for AppIntents.EntityStringQuery.entities(matching: Swift.String) async throws -> A.Result	method descriptor
+strong-reference	_$s10AppIntents17EntityStringQueryPAA0cE0Tb	base conformance descriptor for AppIntents.EntityStringQuery: AppIntents.EntityQuery	other function or data symbol
+strong-reference	_$s10AppIntents20DisplayRepresentableMp	protocol descriptor for AppIntents.DisplayRepresentable	protocol descriptor
+strong-reference	_$s10AppIntents20DisplayRepresentablePAA04TypecD0Tb	base conformance descriptor for AppIntents.DisplayRepresentable: AppIntents.TypeDisplayRepresentable	other function or data symbol
+strong-reference	_$s10AppIntents20DisplayRepresentablePAA08InstancecD0Tb	base conformance descriptor for AppIntents.DisplayRepresentable: AppIntents.InstanceDisplayRepresentable	other function or data symbol
+strong-reference	_$s10AppIntents21DisplayRepresentationV13stringLiteralACSS_tcfC	AppIntents.DisplayRepresentation.init(stringLiteral: Swift.String) -> AppIntents.DisplayRepresentation	other function or data symbol
+strong-reference	_$s10AppIntents21DisplayRepresentationV5ImageVMa	type metadata accessor for AppIntents.DisplayRepresentation.Image	type metadata accessor
+strong-reference	_$s10AppIntents21DisplayRepresentationV5ImageVMn	nominal type descriptor for AppIntents.DisplayRepresentation.Image	nominal type descriptor
+strong-reference	_$s10AppIntents21DisplayRepresentationV5imageAC5ImageVSgvs	AppIntents.DisplayRepresentation.image.setter : AppIntents.DisplayRepresentation.Image?	other function or data symbol
+strong-reference	_$s10AppIntents21DisplayRepresentationVMa	type metadata accessor for AppIntents.DisplayRepresentation	type metadata accessor
+strong-reference	_$s10AppIntents21DisplayRepresentationVMn	nominal type descriptor for AppIntents.DisplayRepresentation	nominal type descriptor
+strong-reference	_$s10AppIntents22DynamicOptionsProviderMp	protocol descriptor for AppIntents.DynamicOptionsProvider	protocol descriptor
+strong-reference	_$s10AppIntents22DynamicOptionsProviderP12DefaultValueAC_AA07_IntentG0Tn	associated conformance descriptor for AppIntents.DynamicOptionsProvider.AppIntents.DynamicOptionsProvider.DefaultValue: AppIntents._IntentValue	associated conformance metadata
+strong-reference	_$s10AppIntents22DynamicOptionsProviderP13defaultResult12DefaultValueQzSgyYaFTq	method descriptor for AppIntents.DynamicOptionsProvider.defaultResult() async -> A.DefaultValue?	method descriptor
+strong-reference	_$s10AppIntents22DynamicOptionsProviderP6ResultAC_AA17ResultsCollectionTn	associated conformance descriptor for AppIntents.DynamicOptionsProvider.AppIntents.DynamicOptionsProvider.Result: AppIntents.ResultsCollection	associated conformance metadata
+strong-reference	_$s10AppIntents22DynamicOptionsProviderP7results6ResultQzyYaKFTq	method descriptor for AppIntents.DynamicOptionsProvider.results() async throws -> A.Result	method descriptor
+strong-reference	_$s10AppIntents22DynamicOptionsProviderPAA09_SupportsA12DependenciesTb	base conformance descriptor for AppIntents.DynamicOptionsProvider: AppIntents._SupportsAppDependencies	other function or data symbol
+strong-reference	_$s10AppIntents22DynamicOptionsProviderPAAE13defaultResult12DefaultValueQzSgyYaF	(extension in AppIntents):AppIntents.DynamicOptionsProvider.defaultResult() async -> A.DefaultValue?	other function or data symbol
+strong-reference	_$s10AppIntents22DynamicOptionsProviderPAAE13defaultResult12DefaultValueQzSgyYaFTu	async function pointer to (extension in AppIntents):AppIntents.DynamicOptionsProvider.defaultResult() async -> A.DefaultValue?	other function or data symbol
+strong-reference	_$s10AppIntents22IntentParameterSummaryVMn	nominal type descriptor for AppIntents.IntentParameterSummary	nominal type descriptor
+strong-reference	_$s10AppIntents22IntentParameterSummaryV_5tableACyxGAA0dE6StringVyxG_SSSgtcfC	AppIntents.IntentParameterSummary.init(_: AppIntents.ParameterSummaryString<A>, table: Swift.String?) -> AppIntents.IntentParameterSummary<A>	other function or data symbol
+strong-reference	_$s10AppIntents22IntentParameterSummaryVyxGAA0dE0AAMc	protocol conformance descriptor for AppIntents.IntentParameterSummary<A> : AppIntents.ParameterSummary in AppIntents	protocol conformance descriptor
+strong-reference	_$s10AppIntents22ParameterSummaryStringV0E13InterpolationV13appendLiteralyySSF	AppIntents.ParameterSummaryString.StringInterpolation.appendLiteral(Swift.String) -> ()	other function or data symbol
+strong-reference	_$s10AppIntents22ParameterSummaryStringV0E13InterpolationV15literalCapacity18interpolationCountAEyx_GSi_SitcfC	AppIntents.ParameterSummaryString.StringInterpolation.init(literalCapacity: Swift.Int, interpolationCount: Swift.Int) -> AppIntents.ParameterSummaryString<A>.StringInterpolation	other function or data symbol
+strong-reference	_$s10AppIntents22ParameterSummaryStringV0E13InterpolationVMn	nominal type descriptor for AppIntents.ParameterSummaryString.StringInterpolation	nominal type descriptor
+strong-reference	_$s10AppIntents22ParameterSummaryStringV19stringInterpolationACyxGAC0eG0Vyx_G_tcfC	AppIntents.ParameterSummaryString.init(stringInterpolation: AppIntents.ParameterSummaryString<A>.StringInterpolation) -> AppIntents.ParameterSummaryString<A>	other function or data symbol
+strong-reference	_$s10AppIntents22ParameterSummaryStringVMn	nominal type descriptor for AppIntents.ParameterSummaryString	nominal type descriptor
+strong-reference	_$s10AppIntents23InputConnectionBehaviorO7defaultyA2CmFWC	enum case for AppIntents.InputConnectionBehavior.default(AppIntents.InputConnectionBehavior.Type) -> AppIntents.InputConnectionBehavior	other function or data symbol
+strong-reference	_$s10AppIntents23InputConnectionBehaviorOMa	type metadata accessor for AppIntents.InputConnectionBehavior	type metadata accessor
+strong-reference	_$s10AppIntents24CaseDisplayRepresentableMp	protocol descriptor for AppIntents.CaseDisplayRepresentable	protocol descriptor
+strong-reference	_$s10AppIntents24CaseDisplayRepresentableP04caseD15RepresentationsSDyxAA0D14RepresentationVGvgZTq	method descriptor for static AppIntents.CaseDisplayRepresentable.caseDisplayRepresentations.getter : [A : AppIntents.DisplayRepresentation]	method descriptor
+strong-reference	_$s10AppIntents24CaseDisplayRepresentablePSHTb	base conformance descriptor for AppIntents.CaseDisplayRepresentable: Swift.Hashable	other function or data symbol
+strong-reference	_$s10AppIntents24CaseDisplayRepresentablePs0C8IterableTb	base conformance descriptor for AppIntents.CaseDisplayRepresentable: Swift.CaseIterable	other function or data symbol
+strong-reference	_$s10AppIntents24PersistentlyIdentifiableMp	protocol descriptor for AppIntents.PersistentlyIdentifiable	protocol descriptor
+strong-reference	_$s10AppIntents24PersistentlyIdentifiableP20persistentIdentifierSSvgZTq	method descriptor for static AppIntents.PersistentlyIdentifiable.persistentIdentifier.getter : Swift.String	method descriptor
+strong-reference	_$s10AppIntents24PersistentlyIdentifiablePAAE20persistentIdentifierSSvgZ	static (extension in AppIntents):AppIntents.PersistentlyIdentifiable.persistentIdentifier.getter : Swift.String	other function or data symbol
+strong-reference	_$s10AppIntents24TypeDisplayRepresentableMp	protocol descriptor for AppIntents.TypeDisplayRepresentable	protocol descriptor
+strong-reference	_$s10AppIntents24TypeDisplayRepresentableP04typeD14RepresentationAA0cdG0VvgZTq	method descriptor for static AppIntents.TypeDisplayRepresentable.typeDisplayRepresentation.getter : AppIntents.TypeDisplayRepresentation	method descriptor
+strong-reference	_$s10AppIntents25TypeDisplayRepresentationVMa	type metadata accessor for AppIntents.TypeDisplayRepresentation	type metadata accessor
+strong-reference	_$s10AppIntents26StaticDisplayRepresentableMp	protocol descriptor for AppIntents.StaticDisplayRepresentable	protocol descriptor
+strong-reference	_$s10AppIntents26StaticDisplayRepresentablePAA04CasedE0Tb	base conformance descriptor for AppIntents.StaticDisplayRepresentable: AppIntents.CaseDisplayRepresentable	other function or data symbol
+strong-reference	_$s10AppIntents26StaticDisplayRepresentablePAA04TypedE0Tb	base conformance descriptor for AppIntents.StaticDisplayRepresentable: AppIntents.TypeDisplayRepresentable	other function or data symbol
+strong-reference	_$s10AppIntents27EntityIdentifierConvertibleMp	protocol descriptor for AppIntents.EntityIdentifierConvertible	protocol descriptor
+strong-reference	_$s10AppIntents27EntityIdentifierConvertibleP06entityD03forxSgSS_tFZTq	method descriptor for static AppIntents.EntityIdentifierConvertible.entityIdentifier(for: Swift.String) -> A?	method descriptor
+strong-reference	_$s10AppIntents27EntityIdentifierConvertibleP06entityD6StringSSvgTq	method descriptor for AppIntents.EntityIdentifierConvertible.entityIdentifierString.getter : Swift.String	method descriptor
+strong-reference	_$s10AppIntents28InstanceDisplayRepresentableMp	protocol descriptor for AppIntents.InstanceDisplayRepresentable	protocol descriptor
+strong-reference	_$s10AppIntents28InstanceDisplayRepresentableP21displayRepresentationAA0dG0VvgTq	method descriptor for AppIntents.InstanceDisplayRepresentable.displayRepresentation.getter : AppIntents.DisplayRepresentation	method descriptor
+strong-reference	_$s12DefaultQuery10AppIntents0C6EntityPTl	associated type descriptor for AppIntents.AppEntity.DefaultQuery	associated type metadata
+strong-reference	_$s12DefaultValue10AppIntents22DynamicOptionsProviderPTl	associated type descriptor for AppIntents.DynamicOptionsProvider.DefaultValue	associated type metadata
+strong-reference	_$s13PerformResult10AppIntents0C6IntentPTl	associated type descriptor for AppIntents.AppIntent.PerformResult	associated type metadata
+strong-reference	_$s14SummaryContent10AppIntents0C6IntentPTl	associated type descriptor for AppIntents.AppIntent.SummaryContent	associated type metadata
+strong-reference	_$s6Entity10AppIntents0A5QueryPTl	associated type descriptor for AppIntents.EntityQuery.Entity	associated type metadata
+strong-reference	_$s6Result10AppIntents22DynamicOptionsProviderPTl	associated type descriptor for AppIntents.DynamicOptionsProvider.Result	associated type metadata
+strong-reference	_$sSS10AppIntentsE18IntentInputOptionsV12KeyboardTypeO12asciiCapableyA2EmFWC	enum case for (extension in AppIntents):Swift.String.IntentInputOptions.KeyboardType.asciiCapable((extension in AppIntents):Swift.String.IntentInputOptions.KeyboardType.Type) -> (extension in AppIntents):Swift.String.IntentInputOptions.KeyboardType	other function or data symbol
+strong-reference	_$sSS10AppIntentsE18IntentInputOptionsV12KeyboardTypeOMa	type metadata accessor for (extension in AppIntents):Swift.String.IntentInputOptions.KeyboardType	type metadata accessor
+strong-reference	_$sSS10AppIntentsE18IntentInputOptionsV18CapitalizationTypeO4noneyA2EmFWC	enum case for (extension in AppIntents):Swift.String.IntentInputOptions.CapitalizationType.none((extension in AppIntents):Swift.String.IntentInputOptions.CapitalizationType.Type) -> (extension in AppIntents):Swift.String.IntentInputOptions.CapitalizationType	other function or data symbol
+strong-reference	_$sSS10AppIntentsE18IntentInputOptionsV18CapitalizationTypeOMa	type metadata accessor for (extension in AppIntents):Swift.String.IntentInputOptions.CapitalizationType	type metadata accessor
+strong-reference	_$sSS10AppIntentsE18IntentInputOptionsVMa	type metadata accessor for (extension in AppIntents):Swift.String.IntentInputOptions	type metadata accessor
+strong-reference	_$sSS10AppIntentsE18IntentInputOptionsVMn	nominal type descriptor for (extension in AppIntents):Swift.String.IntentInputOptions	nominal type descriptor
+strong-reference	_$sSayxG10AppIntents17ResultsCollectionA2B12_IntentValueRzlMc	protocol conformance descriptor for <A where A: AppIntents._IntentValue> [A] : AppIntents.ResultsCollection in AppIntents	protocol conformance descriptor
+strong-reference	_$sSb10AppIntentsE17IntentDisplayNameVMa	type metadata accessor for (extension in AppIntents):Swift.Bool.IntentDisplayName	type metadata accessor
+strong-reference	_$sSb10AppIntentsE17IntentDisplayNameVMn	nominal type descriptor for (extension in AppIntents):Swift.Bool.IntentDisplayName	nominal type descriptor
+weak-reference	_$s10AppIntents0A6IntentP14isDiscoverableSbvgZTq	method descriptor for static AppIntents.AppIntent.isDiscoverable.getter : Swift.Bool	method descriptor
+weak-reference	_$s10AppIntents0A6IntentP14supportedModesAA0cE0VvgZTq	method descriptor for static AppIntents.AppIntent.supportedModes.getter : AppIntents.IntentModes	method descriptor
+weak-reference	_$s10AppIntents0A6IntentP23allowedExecutionTargetsAA0ceF0VvgZTq	method descriptor for static AppIntents.AppIntent.allowedExecutionTargets.getter : AppIntents.IntentExecutionTargets	method descriptor
+weak-reference	_$s10AppIntents0A6IntentPAAE14isDiscoverableSbvgZ	static (extension in AppIntents):AppIntents.AppIntent.isDiscoverable.getter : Swift.Bool	other function or data symbol
+weak-reference	_$s10AppIntents0A6IntentPAAE23allowedExecutionTargetsAA0ceF0VvgZ	static (extension in AppIntents):AppIntents.AppIntent.allowedExecutionTargets.getter : AppIntents.IntentExecutionTargets	other function or data symbol
+weak-reference	_$s10AppIntents11EntityQueryP22displayRepresentations3forSDy0C0_2IDQZAA21DisplayRepresentationVGSayAHG_tYaKFTq	method descriptor for AppIntents.EntityQuery.displayRepresentations(for: [A.Entity.ID]) async throws -> [A.Entity.ID : AppIntents.DisplayRepresentation]	method descriptor
+weak-reference	_$s10AppIntents11EntityQueryP23allowedExecutionTargetsAA06IntentfG0VvgZTq	method descriptor for static AppIntents.EntityQuery.allowedExecutionTargets.getter : AppIntents.IntentExecutionTargets	method descriptor
+weak-reference	_$s10AppIntents11EntityQueryPAAE22displayRepresentations3forSDy0C0_2IDQZAA21DisplayRepresentationVGSayAHG_tYaKF	(extension in AppIntents):AppIntents.EntityQuery.displayRepresentations(for: [A.Entity.ID]) async throws -> [A.Entity.ID : AppIntents.DisplayRepresentation]	other function or data symbol
+weak-reference	_$s10AppIntents11EntityQueryPAAE22displayRepresentations3forSDy0C0_2IDQZAA21DisplayRepresentationVGSayAHG_tYaKFTu	async function pointer to (extension in AppIntents):AppIntents.EntityQuery.displayRepresentations(for: [A.Entity.ID]) async throws -> [A.Entity.ID : AppIntents.DisplayRepresentation]	other function or data symbol
+weak-reference	_$s10AppIntents11EntityQueryPAAE23allowedExecutionTargetsAA06IntentfG0VvgZ	static (extension in AppIntents):AppIntents.EntityQuery.allowedExecutionTargets.getter : AppIntents.IntentExecutionTargets	other function or data symbol
+weak-reference	_$s10AppIntents16IntentProjectionC13dynamicMember13UnwrappedTypeQyd__s7KeyPathCyxqd__G_tcAA01_C5ValueRd__luig	AppIntents.IntentProjection.subscript.getter : <A where A1: AppIntents._IntentValue>(dynamicMember: Swift.KeyPath<A, A1>) -> A1.UnwrappedType	other function or data symbol
+weak-reference	_$s10AppIntents21EnumerableEntityQueryMp	protocol descriptor for AppIntents.EnumerableEntityQuery	protocol descriptor
+weak-reference	_$s10AppIntents21EnumerableEntityQueryP11allEntities6ResultQzyYaKFTq	method descriptor for AppIntents.EnumerableEntityQuery.allEntities() async throws -> A.Result	method descriptor
+weak-reference	_$s10AppIntents21EnumerableEntityQueryP21findIntentDescriptionAA0gH0VSgvgZTq	method descriptor for static AppIntents.EnumerableEntityQuery.findIntentDescription.getter : AppIntents.IntentDescription?	method descriptor
+weak-reference	_$s10AppIntents21EnumerableEntityQueryPAA0dE0Tb	base conformance descriptor for AppIntents.EnumerableEntityQuery: AppIntents.EntityQuery	other function or data symbol
+weak-reference	_$s10AppIntents21EnumerableEntityQueryPAAE21findIntentDescriptionAA0gH0VSgvgZ	static (extension in AppIntents):AppIntents.EnumerableEntityQuery.findIntentDescription.getter : AppIntents.IntentDescription?	other function or data symbol
+weak-reference	_$s10AppIntents25IntentParameterDependencyC12wrappedValueAA0C10ProjectionCyxGSgvg	AppIntents.IntentParameterDependency.wrappedValue.getter : AppIntents.IntentProjection<A>?	other function or data symbol
+weak-reference	_$s10AppIntents25IntentParameterDependencyCMn	nominal type descriptor for AppIntents.IntentParameterDependency	nominal type descriptor

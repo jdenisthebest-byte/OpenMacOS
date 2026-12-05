@@ -1,0 +1,73 @@
+PD_SWIFT_APPINTENTS_VM_BEGIN
+ProductName:	PureDarwin
+ProductVersion:	26.5
+BuildVersion:	25F74
+=== SwiftTypedResults ===
+PD_SWIFT_APPINTENTS_TYPED_RESULTS_PASS
+EXIT 0
+=== SwiftParametersAndQueries ===
+PD_SWIFT_APPINTENTS_PARAMETERS_AND_ENTITY_QUERIES_PASS
+PD_SWIFT_APPINTENTS_LOCAL_EXECUTION_PASS
+PD_SWIFT_APPINTENTS_ENUM_RESOLVER_PASS
+EXIT 0
+=== SwiftCombinePipeline ===
+PD_COMBINE_OBSERVABLE_OBJECT_PASS
+PD_COMBINE_COMPOSITION_PASS
+PD_COMBINE_ASYNC_VALUES_PASS
+EXIT 0
+=== SwiftCoreTransferable ===
+PD_CORETRANSFERABLE_TYPED_ROUND_TRIP_PASS
+PD_CORETRANSFERABLE_CANCELLATION_PASS
+EXIT 0
+=== NativeSwiftUI ===
+PD_NATIVE_SWIFTUI_VM_PASS window-visible binding-unicode swift-state appkit-button conditional-foreach programmatic-rerender
+EXIT 0
+=== SwiftSystemFilePath ===
+PD_SWIFT_SYSTEM_FILEPATH_PASS normalize unicode raw-bytes metadata
+EXIT 0
+=== SwiftUTType ===
+PD_SWIFT_UTTYPE_PASS extension-mime conformance exported-type ObjC-bridge
+EXIT 0
+=== SwiftRegex ===
+PD_SWIFT_REGEX_PASS compiler-literal dynamic-regex unicode
+EXIT 0
+=== SwiftAppKitBeep ===
+PD_SWIFT_APPKIT_BEEP_PASS
+EXIT 0
+=== SwiftAppKitMain ===
+2026-12-04 18:16:41.227 swiftappkit-fixture[94] Unable to load main nib file (null)
+PD_SWIFT_APPKIT_APPLICATION_MAIN_PASS
+EXIT 0
+=== SwiftOSLogging ===
+PD_SWIFT_OSLOG_CALLS_PASS
+EXIT 0
+=== SwiftCoreGraphics ===
+PD_SWIFT_COREGRAPHICS_PASS geometry-equality coding-conformance clear-alpha
+EXIT 0
+=== SparkleSecurity ===
+PD_SECURITY_SPARKLE_DSA_PASS valid accepted; tampered, wrong key and malformed DER rejected; base Security callable
+EXIT 0
+=== SparkleWebKitRules ===
+PD_WEBKIT_SPARKLE_RULE_PASS async compile; unsupported rejected; WKWebView remote and file gates; lookup and detach
+EXIT 0
+=== FoundationDurationUUID ===
+PD_DURATION_EN 1 hr, 1 min, 1 sec
+PD_DURATION_FR 1,5s
+PD_FOUNDATION_JSON {"counts":[1,2,3],"data":"QUJD","message":"cafC)"}
+PD_FOUNDATION_DATA_JSON_MEASUREMENT_PASS Swift storage COW Codable native data URL file round-trip duration conversion
+PD_FOUNDATION_DURATION_UUID_PASS localized units rounding UUID round-trip
+EXIT 0
+Ghostty is tested unchanged; later missing frameworks may mask unresolved imports.
+=== OriginalGhostty ===
+dyld: throwf: Symbol not found: _$s10Foundation12CharacterSetV11whitespacesACvgZ
+  Referenced from: /opt/pd-probe/Ghostty.app/Contents/MacOS/ghostty
+  Expected in: /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation
+
+dyld: dyld cache load error: shared cache file open() failed
+dyld: Symbol not found: _$s10Foundation12CharacterSetV11whitespacesACvgZ
+  Referenced from: /opt/pd-probe/Ghostty.app/Contents/MacOS/ghostty
+  Expected in: /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation
+
+/opt/pd-probe/run-probe: line 12:   111 Abort trap: 6              "$@"
+EXIT 134
+PD_SWIFT_APPINTENTS_VM_END

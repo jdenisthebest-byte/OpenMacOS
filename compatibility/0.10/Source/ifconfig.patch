@@ -1,0 +1,21 @@
+--- a/ifconfig.c
++++ b/ifconfig.c
+@@ -1138,8 +1138,3 @@
+-			if (strcmp(*argv, "nlc") == 0) {
+-				p->ifnetem_model = IF_NETEM_MODEL_NLC;
+-			} else if (strcmp(*argv, "iod") == 0) {
+-				p->ifnetem_model = IF_NETEM_MODEL_IOD;
+-			} else if (strcmp(*argv, "fpd") == 0) {
+-				p->ifnetem_model = IF_NETEM_MODEL_FPD;
+-			} else {
+-				err(1, "Invalid model '%s'", *argv);
++			/* This kernel exposes only the network link conditioner model. */
++			if (argc <= 0 || strcmp(*argv, "nlc") != 0) {
++				errx(1, "Expected network emulation model 'nlc'");
+@@ -1299,6 +1293,0 @@
+-			break;
+-		case IF_NETEM_MODEL_IOD:
+-			return ("In-order delivery");
+-			break;
+-		case IF_NETEM_MODEL_FPD:
+-			return ("Fast packet delivery");

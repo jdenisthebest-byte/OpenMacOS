@@ -1,0 +1,8 @@
+#!/usr/bin/env python3
+"""Install and run trusted x86-64 Linux Chromium runtime images. Linux host only."""
+import pathlib,sys
+HERE=pathlib.Path(__file__).resolve().parent
+for p in (HERE,HERE.parent/'share'/'fmg'):
+    if (p/'fmg_chromium.py').is_file():sys.path.insert(0,str(p));break
+from fmg_chromium import main
+if __name__=='__main__':main()

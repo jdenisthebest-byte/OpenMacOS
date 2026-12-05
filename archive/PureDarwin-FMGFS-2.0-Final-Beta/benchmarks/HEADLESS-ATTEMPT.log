@@ -1,0 +1,8 @@
+dbus-daemon[1673]: [session uid=1000 pid=1673 pidfd=5] Activating service name='org.a11y.Bus' requested by ':1.1' (uid=1000 pid=1674 comm="/usr/lib/chromium/chromium --headless --disable-gp" label="kernel")
+dbus-daemon[1673]: [session uid=1000 pid=1673 pidfd=5] Successfully activated service 'org.a11y.Bus'
+[1674:1674:1204/164707.567943:ERROR:dbus/object_proxy.cc:573] Failed to call method: org.freedesktop.DBus.Properties.GetAll: object_path= /org/freedesktop/UPower/devices/DisplayDevice: org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.UPower was not provided by any .service files
+Fontconfig error: Cannot load default config file: No such file: (null)
+[1674:1674:1204/164732.133082:ERROR:content/common/zygote/zygote_communication_linux.cc:293] Failed to send GetTerminationStatus message to zygote
+[1674:1695:1204/164732.136291:FATAL:dbus/bus.cc:1246] D-Bus connection was disconnected. Aborting.
+[1204/164732.161946:ERROR:third_party/crashpad/crashpad/util/file/file_io_posix.cc:145] open /sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq: No such file or directory (2)
+[1204/164732.162035:ERROR:third_party/crashpad/crashpad/util/file/file_io_posix.cc:145] open /sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq: No such file or directory (2)

@@ -1,0 +1,5 @@
+Ghostty.app 1.4.0: 0 → 0 missing direct non-weak file edges; 2 reachable / 7 Intel images
+NetNewsWire.app 7.2.1: 3 → 1 missing direct non-weak file edges; 17 reachable / 23 Intel images
+CotEditor.app 7.1.2: 10 → 9 missing direct non-weak file edges; 2 reachable / 6 Intel images
+Sloth.app 3.6: 0 → 0 missing direct non-weak file edges; 2 reachable / 6 Intel images
+IINA.app 1.5.1: 8 → 8 missing direct non-weak file edges; 46 reachable / 55 Intel images

@@ -1,0 +1,16 @@
+#!/bin/sh
+# Development compiler driver. PD_SYSROOT must point at headers/libraries from the tested PureDarwin build.
+set -eu
+: "${PD_CLANG:?set PD_CLANG to a Mach-O-capable Clang executable}"
+: "${PD_LD64:?set PD_LD64 to a Mach-O lld executable}"
+: "${PD_SYSROOT:?set PD_SYSROOT to a PureDarwin sysroot}"
+version=${PD_TARGET_VERSION:-26.5}
+for opt do
+    case "$opt" in
+        -E|-M|-MM|-S|-c|-fsyntax-only)
+            exec "$PD_CLANG" "--target=x86_64-apple-macos$version" -isysroot "$PD_SYSROOT" "$@"
+            ;;
+    esac
+done
+exec "$PD_CLANG" "--target=x86_64-apple-macos$version" -isysroot "$PD_SYSROOT" \
+    "-fuse-ld=$PD_LD64" "-Wl,-platform_version,macos,$version,$version" -Wl,-no_fixup_chains "$@"

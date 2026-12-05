@@ -1,0 +1,7 @@
+#!/usr/bin/env python3
+import pathlib,sys
+HERE=pathlib.Path(__file__).resolve().parent
+for p in (HERE,HERE.parent/'share'/'fmg'):
+    if (p/'fmg_browser.py').is_file(): sys.path.insert(0,str(p)); break
+from fmg_browser import *
+if __name__=='__main__': cli('firefox')

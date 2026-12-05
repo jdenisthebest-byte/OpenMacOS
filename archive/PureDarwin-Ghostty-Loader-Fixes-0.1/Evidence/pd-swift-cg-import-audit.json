@@ -1,0 +1,27 @@
+{
+  "provider": "libswiftCoreGraphics",
+  "imports_by_consumer": {
+    "pd-candidate/Ghostty.app/Contents/MacOS/ghostty": [
+      "_$sSo10CGColorRefa12CoreGraphicsE5clearABvgZ",
+      "_$sSo12CGContextRefa12CoreGraphicsE4draw_2in8byTilingySo07CGImageB0a_So6CGRectVSbtF",
+      "_$sSo6CGRectVSE12CoreGraphicsMc",
+      "_$sSo6CGRectVSe12CoreGraphicsMc",
+      "_$sSo6CGSizeVSE12CoreGraphicsMc",
+      "_$sSo6CGSizeVSQ12CoreGraphicsMc",
+      "_$sSo6CGSizeVSe12CoreGraphicsMc"
+    ]
+  },
+  "unique_import_count": 7,
+  "candidate_checked": true,
+  "matched": [
+    "_$sSo10CGColorRefa12CoreGraphicsE5clearABvgZ",
+    "_$sSo12CGContextRefa12CoreGraphicsE4draw_2in8byTilingySo07CGImageB0a_So6CGRectVSbtF",
+    "_$sSo6CGRectVSE12CoreGraphicsMc",
+    "_$sSo6CGRectVSe12CoreGraphicsMc",
+    "_$sSo6CGSizeVSE12CoreGraphicsMc",
+    "_$sSo6CGSizeVSQ12CoreGraphicsMc",
+    "_$sSo6CGSizeVSe12CoreGraphicsMc"
+  ],
+  "unmatched": [],
+  "scope": "Direct Intel symbol names only. Matching names are not ABI or launch proof."
+}

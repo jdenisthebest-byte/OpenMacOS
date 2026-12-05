@@ -1,0 +1,662 @@
+provider	import strength	exact Mach-O spelling	demangled signature	reason
+SwiftUI	strong	_$s10Foundation15AttributeScopesO7SwiftUIE0D12UIAttributesV015ForegroundColorB0OAA19AttributedStringKeyADMc	protocol conformance descriptor for (extension in SwiftUI):Foundation.AttributeScopes.SwiftUIAttributes.ForegroundColorAttribute : Foundation.AttributedStringKey in SwiftUI	missing export
+SwiftUI	strong	_$s10Foundation15AttributeScopesO7SwiftUIE0D12UIAttributesV015ForegroundColorB0ON	type metadata for (extension in SwiftUI):Foundation.AttributeScopes.SwiftUIAttributes.ForegroundColorAttribute	missing export
+SwiftUI	strong	_$s10Foundation15AttributeScopesO7SwiftUIE0D12UIAttributesV04FontB0OAA19AttributedStringKeyADMc	protocol conformance descriptor for (extension in SwiftUI):Foundation.AttributeScopes.SwiftUIAttributes.FontAttribute : Foundation.AttributedStringKey in SwiftUI	missing export
+SwiftUI	strong	_$s10Foundation15AttributeScopesO7SwiftUIE0D12UIAttributesV04FontB0ON	type metadata for (extension in SwiftUI):Foundation.AttributeScopes.SwiftUIAttributes.FontAttribute	missing export
+SwiftUI	strong	_$s10NSViewType7SwiftUI0A13RepresentablePTl	associated type descriptor for SwiftUI.NSViewRepresentable.NSViewType	missing export
+SwiftUI	strong	_$s11Coordinator7SwiftUI19NSViewRepresentablePTl	associated type descriptor for SwiftUI.NSViewRepresentable.Coordinator	missing export
+SwiftUI	strong	_$s4Body7SwiftUI11ButtonStylePTl	associated type descriptor for SwiftUI.ButtonStyle.Body	missing export
+SwiftUI	strong	_$s5Value7SwiftUI07FocusedA3KeyPTl	associated type descriptor for SwiftUI.FocusedValueKey.Value	missing export
+SwiftUI	strong	_$s5Value7SwiftUI13PreferenceKeyPTl	associated type descriptor for SwiftUI.PreferenceKey.Value	missing export
+SwiftUI	strong	_$s5Value7SwiftUI14EnvironmentKeyPTl	associated type descriptor for SwiftUI.EnvironmentKey.Value	missing export
+SwiftUI	strong	_$s7Combine16ObservableObjectP7SwiftUIE16environmentStores15WritableKeyPathCyAD17EnvironmentValuesVxSgGvgZ	static (extension in SwiftUI):Combine.ObservableObject.environmentStore.getter : Swift.WritableKeyPath<SwiftUI.EnvironmentValues, A?>	missing export
+SwiftUI	strong	_$s7SwiftUI10EdgeInsetsV4_allAC12CoreGraphics7CGFloatV_tcfC	SwiftUI.EdgeInsets.init(_all: CoreGraphics.CGFloat) -> SwiftUI.EdgeInsets	missing export
+SwiftUI	strong	_$s7SwiftUI10FocusStateV12wrappedValuexvg	SwiftUI.FocusState.wrappedValue.getter : A	missing export
+SwiftUI	strong	_$s7SwiftUI10FocusStateV12wrappedValuexvs	SwiftUI.FocusState.wrappedValue.setter : A	missing export
+SwiftUI	strong	_$s7SwiftUI10FocusStateV14projectedValueAC7BindingVyx_Gvg	SwiftUI.FocusState.projectedValue.getter : SwiftUI.FocusState<A>.Binding	missing export
+SwiftUI	strong	_$s7SwiftUI10FocusStateVACySbGycSbRszrlufC	SwiftUI.FocusState.init< where A == Swift.Bool>() -> SwiftUI.FocusState<Swift.Bool>	missing export
+SwiftUI	strong	_$s7SwiftUI10FocusStateVMn	nominal type descriptor for SwiftUI.FocusState	missing export
+SwiftUI	strong	_$s7SwiftUI10ScrollViewVMn	nominal type descriptor for SwiftUI.ScrollView	missing export
+SwiftUI	strong	_$s7SwiftUI10ScrollViewV_15showsIndicators7contentACyxGAA4AxisO3SetV_SbxyXEtcfC	SwiftUI.ScrollView.init(_: SwiftUI.Axis.Set, showsIndicators: Swift.Bool, content: () -> A) -> SwiftUI.ScrollView<A>	missing export
+SwiftUI	strong	_$s7SwiftUI10TextEditorV4textAcA7BindingVySSG_tcfC	SwiftUI.TextEditor.init(text: SwiftUI.Binding<Swift.String>) -> SwiftUI.TextEditor	missing export
+SwiftUI	strong	_$s7SwiftUI10TextEditorVAA4ViewAAMc	protocol conformance descriptor for SwiftUI.TextEditor : SwiftUI.View in SwiftUI	missing export
+SwiftUI	strong	_$s7SwiftUI10TextEditorVMa	type metadata accessor for SwiftUI.TextEditor	missing export
+SwiftUI	strong	_$s7SwiftUI10TextEditorVMn	nominal type descriptor for SwiftUI.TextEditor	missing export
+SwiftUI	strong	_$s7SwiftUI10_ShapeViewVMn	nominal type descriptor for SwiftUI._ShapeView	missing export
+SwiftUI	strong	_$s7SwiftUI10_ShapeViewVyxq_GAA0D0AAMc	protocol conformance descriptor for SwiftUI._ShapeView<A, B> : SwiftUI.View in SwiftUI	missing export
+SwiftUI	strong	_$s7SwiftUI11ButtonStyleMp	protocol descriptor for SwiftUI.ButtonStyle	missing export
+SwiftUI	strong	_$s7SwiftUI11ButtonStyleP4BodyAC_AA4ViewTn	associated conformance descriptor for SwiftUI.ButtonStyle.SwiftUI.ButtonStyle.Body: SwiftUI.View	missing export
+SwiftUI	strong	_$s7SwiftUI11ButtonStyleP8makeBody13configuration0F0QzAA0cD13ConfigurationV_tFTq	method descriptor for SwiftUI.ButtonStyle.makeBody(configuration: SwiftUI.ButtonStyleConfiguration) -> A.Body	missing export
+SwiftUI	strong	_$s7SwiftUI11ColorSchemeO4darkyA2CmFWC	enum case for SwiftUI.ColorScheme.dark(SwiftUI.ColorScheme.Type) -> SwiftUI.ColorScheme	missing export
+SwiftUI	strong	_$s7SwiftUI11ColorSchemeO5lightyA2CmFWC	enum case for SwiftUI.ColorScheme.light(SwiftUI.ColorScheme.Type) -> SwiftUI.ColorScheme	missing export
+SwiftUI	strong	_$s7SwiftUI11ColorSchemeOMa	type metadata accessor for SwiftUI.ColorScheme	missing export
+SwiftUI	strong	_$s7SwiftUI11ColorSchemeOMn	nominal type descriptor for SwiftUI.ColorScheme	missing export
+SwiftUI	strong	_$s7SwiftUI11ControlSizeO5largeyA2CmFWC	enum case for SwiftUI.ControlSize.large(SwiftUI.ControlSize.Type) -> SwiftUI.ControlSize	missing export
+SwiftUI	strong	_$s7SwiftUI11ControlSizeO5smallyA2CmFWC	enum case for SwiftUI.ControlSize.small(SwiftUI.ControlSize.Type) -> SwiftUI.ControlSize	missing export
+SwiftUI	strong	_$s7SwiftUI11ControlSizeOMa	type metadata accessor for SwiftUI.ControlSize	missing export
+SwiftUI	strong	_$s7SwiftUI11ControlSizeOMn	nominal type descriptor for SwiftUI.ControlSize	missing export
+SwiftUI	strong	_$s7SwiftUI11DragGestureV15minimumDistance15coordinateSpaceAC12CoreGraphics7CGFloatV_AA010CoordinateH0OtcfC	SwiftUI.DragGesture.init(minimumDistance: CoreGraphics.CGFloat, coordinateSpace: SwiftUI.CoordinateSpace) -> SwiftUI.DragGesture	missing export
+SwiftUI	strong	_$s7SwiftUI11DragGestureV5ValueV11translationSo6CGSizeVvg	SwiftUI.DragGesture.Value.translation.getter : __C.CGSize	missing export
+SwiftUI	strong	_$s7SwiftUI11DragGestureV5ValueV8locationSo7CGPointVvg	SwiftUI.DragGesture.Value.location.getter : __C.CGPoint	missing export
+SwiftUI	strong	_$s7SwiftUI11DragGestureV5ValueVMa	type metadata accessor for SwiftUI.DragGesture.Value	missing export
+SwiftUI	strong	_$s7SwiftUI11DragGestureV5ValueVSQAAMc	protocol conformance descriptor for SwiftUI.DragGesture.Value : Swift.Equatable in SwiftUI	missing export
+SwiftUI	strong	_$s7SwiftUI11DragGestureVAA0D0AAMc	protocol conformance descriptor for SwiftUI.DragGesture : SwiftUI.Gesture in SwiftUI	missing export
+SwiftUI	strong	_$s7SwiftUI11DragGestureVMa	type metadata accessor for SwiftUI.DragGesture	missing export
+SwiftUI	strong	_$s7SwiftUI11DragGestureVMn	nominal type descriptor for SwiftUI.DragGesture	missing export
+SwiftUI	strong	_$s7SwiftUI11EnvironmentV7ContentOMa	type metadata accessor for SwiftUI.Environment.Content	missing export
+SwiftUI	strong	_$s7SwiftUI11EnvironmentV7ContentOMn	nominal type descriptor for SwiftUI.Environment.Content	missing export
+SwiftUI	strong	_$s7SwiftUI11EnvironmentVMn	nominal type descriptor for SwiftUI.Environment	missing export
+SwiftUI	strong	_$s7SwiftUI11GestureMaskV3allACvgZ	static SwiftUI.GestureMask.all.getter : SwiftUI.GestureMask	missing export
+SwiftUI	strong	_$s7SwiftUI11StrokeStyleV9lineWidth0E3Cap0E4Join10miterLimit4dash0K5PhaseAC12CoreGraphics7CGFloatV_So06CGLineG0VSo0pH0VALSayALGALtcfC	SwiftUI.StrokeStyle.init(lineWidth: CoreGraphics.CGFloat, lineCap: __C.CGLineCap, lineJoin: __C.CGLineJoin, miterLimit: CoreGraphics.CGFloat, dash: [CoreGraphics.CGFloat], dashPhase: CoreGraphics.CGFloat) -> SwiftUI.StrokeStyle	missing export
+SwiftUI	strong	_$s7SwiftUI11TransactionVN	type metadata for SwiftUI.Transaction	missing export
+SwiftUI	strong	_$s7SwiftUI11_BlurEffectVMn	nominal type descriptor for SwiftUI._BlurEffect	missing export
+SwiftUI	strong	_$s7SwiftUI11_ClipEffectVMn	nominal type descriptor for SwiftUI._ClipEffect	missing export
+SwiftUI	strong	_$s7SwiftUI11_ClipEffectVyxGAA12ViewModifierAAMc	protocol conformance descriptor for SwiftUI._ClipEffect<A> : SwiftUI.ViewModifier in SwiftUI	missing export
+SwiftUI	strong	_$s7SwiftUI11_MaskEffectVMn	nominal type descriptor for SwiftUI._MaskEffect	missing export
+SwiftUI	strong	_$s7SwiftUI11_MaskEffectVyxGAA12ViewModifierAAMc	protocol conformance descriptor for SwiftUI._MaskEffect<A> : SwiftUI.ViewModifier in SwiftUI	missing export
+SwiftUI	strong	_$s7SwiftUI12DropDelegateMp	protocol descriptor for SwiftUI.DropDelegate	missing export
+SwiftUI	strong	_$s7SwiftUI12DropDelegateP07performC04infoSbAA0C4InfoV_tFTq	method descriptor for SwiftUI.DropDelegate.performDrop(info: SwiftUI.DropInfo) -> Swift.Bool	missing export
+SwiftUI	strong	_$s7SwiftUI12DropDelegateP08validateC04infoSbAA0C4InfoV_tFTq	method descriptor for SwiftUI.DropDelegate.validateDrop(info: SwiftUI.DropInfo) -> Swift.Bool	missing export
+SwiftUI	strong	_$s7SwiftUI12DropDelegateP10dropExited4infoyAA0C4InfoV_tFTq	method descriptor for SwiftUI.DropDelegate.dropExited(info: SwiftUI.DropInfo) -> ()	missing export
+SwiftUI	strong	_$s7SwiftUI12DropDelegateP11dropEntered4infoyAA0C4InfoV_tFTq	method descriptor for SwiftUI.DropDelegate.dropEntered(info: SwiftUI.DropInfo) -> ()	missing export
+SwiftUI	strong	_$s7SwiftUI12DropDelegateP11dropUpdated4infoAA0C8ProposalVSgAA0C4InfoV_tFTq	method descriptor for SwiftUI.DropDelegate.dropUpdated(info: SwiftUI.DropInfo) -> SwiftUI.DropProposal?	missing export
+SwiftUI	strong	_$s7SwiftUI12DropProposalV9operationAcA0C9OperationO_tcfC	SwiftUI.DropProposal.init(operation: SwiftUI.DropOperation) -> SwiftUI.DropProposal	missing export
+SwiftUI	strong	_$s7SwiftUI12DropProposalVMa	type metadata accessor for SwiftUI.DropProposal	missing export
+SwiftUI	strong	_$s7SwiftUI12FocusedValueV7contentAC7ContentOyx_Gvg	SwiftUI.FocusedValue.content.getter : SwiftUI.FocusedValue<A>.Content	missing export
+SwiftUI	strong	_$s7SwiftUI12FocusedValueVMa	type metadata accessor for SwiftUI.FocusedValue	missing export
+SwiftUI	strong	_$s7SwiftUI12FocusedValueVMn	nominal type descriptor for SwiftUI.FocusedValue	missing export
+SwiftUI	strong	_$s7SwiftUI12FocusedValueVyACyxGs7KeyPathCyAA0C6ValuesVxSgGcfC	SwiftUI.FocusedValue.init(Swift.KeyPath<SwiftUI.FocusedValues, A?>) -> SwiftUI.FocusedValue<A>	missing export
+SwiftUI	weak	_$s7SwiftUI12PointerStyleV10grabActiveACvgZ	static SwiftUI.PointerStyle.grabActive.getter : SwiftUI.PointerStyle	missing export
+SwiftUI	weak	_$s7SwiftUI12PointerStyleV12columnResize10directionsAcA19HorizontalDirectionO3SetV_tFZ	static SwiftUI.PointerStyle.columnResize(directions: SwiftUI.HorizontalDirection.Set) -> SwiftUI.PointerStyle	missing export
+SwiftUI	weak	_$s7SwiftUI12PointerStyleV12columnResizeACvgZ	static SwiftUI.PointerStyle.columnResize.getter : SwiftUI.PointerStyle	missing export
+SwiftUI	weak	_$s7SwiftUI12PointerStyleV12verticalTextACvgZ	static SwiftUI.PointerStyle.verticalText.getter : SwiftUI.PointerStyle	missing export
+SwiftUI	weak	_$s7SwiftUI12PointerStyleV14horizontalTextACvgZ	static SwiftUI.PointerStyle.horizontalText.getter : SwiftUI.PointerStyle	missing export
+SwiftUI	weak	_$s7SwiftUI12PointerStyleV4linkACvgZ	static SwiftUI.PointerStyle.link.getter : SwiftUI.PointerStyle	missing export
+SwiftUI	weak	_$s7SwiftUI12PointerStyleV7defaultACvgZ	static SwiftUI.PointerStyle.default.getter : SwiftUI.PointerStyle	missing export
+SwiftUI	weak	_$s7SwiftUI12PointerStyleV8grabIdleACvgZ	static SwiftUI.PointerStyle.grabIdle.getter : SwiftUI.PointerStyle	missing export
+SwiftUI	weak	_$s7SwiftUI12PointerStyleV9rowResize10directionsAcA17VerticalDirectionO3SetV_tFZ	static SwiftUI.PointerStyle.rowResize(directions: SwiftUI.VerticalDirection.Set) -> SwiftUI.PointerStyle	missing export
+SwiftUI	weak	_$s7SwiftUI12PointerStyleV9rowResizeACvgZ	static SwiftUI.PointerStyle.rowResize.getter : SwiftUI.PointerStyle	missing export
+SwiftUI	weak	_$s7SwiftUI12PointerStyleVMa	type metadata accessor for SwiftUI.PointerStyle	missing export
+SwiftUI	weak	_$s7SwiftUI12PointerStyleVMn	nominal type descriptor for SwiftUI.PointerStyle	missing export
+SwiftUI	strong	_$s7SwiftUI12ProgressViewV5value5totalACyAA05EmptyD0VAGGqd__Sg_qd__tcAGRszAGRs_SBRd__lufC	SwiftUI.ProgressView.init<A where A == SwiftUI.EmptyView, B == SwiftUI.EmptyView, A1: Swift.BinaryFloatingPoint>(value: A1?, total: A1) -> SwiftUI.ProgressView<SwiftUI.EmptyView, SwiftUI.EmptyView>	missing export
+SwiftUI	strong	_$s7SwiftUI12ProgressViewVA2A05EmptyD0VRs_rlEACyA2EGycAERszrlufC	(extension in SwiftUI):SwiftUI.ProgressView< where B == SwiftUI.EmptyView>.init< where A == SwiftUI.EmptyView>() -> SwiftUI.ProgressView<SwiftUI.EmptyView, SwiftUI.EmptyView>	missing export
+SwiftUI	strong	_$s7SwiftUI12ProgressViewVMn	nominal type descriptor for SwiftUI.ProgressView	missing export
+SwiftUI	strong	_$s7SwiftUI12TimelineViewV7ContextV4date10Foundation4DateVvg	SwiftUI.TimelineView.Context.date.getter : Foundation.Date	missing export
+SwiftUI	strong	_$s7SwiftUI12TimelineViewV7ContextVMn	nominal type descriptor for SwiftUI.TimelineView.Context	missing export
+SwiftUI	strong	_$s7SwiftUI12TimelineViewVA2A0D0R_rlE_7contentACyxq_Gx_q_AC7ContextVyxq__GctcfC	(extension in SwiftUI):SwiftUI.TimelineView< where B: SwiftUI.View>.init(_: A, content: (SwiftUI.TimelineView<A, B>.Context) -> B) -> SwiftUI.TimelineView<A, B>	missing export
+SwiftUI	strong	_$s7SwiftUI12TimelineViewVMn	nominal type descriptor for SwiftUI.TimelineView	missing export
+SwiftUI	strong	_$s7SwiftUI12TimelineViewVyxq_GAA0D0A2aER_rlMc	protocol conformance descriptor for < where B: SwiftUI.View> SwiftUI.TimelineView<A, B> : SwiftUI.View in SwiftUI	missing export
+SwiftUI	strong	_$s7SwiftUI12_FrameLayoutV5width6height9alignmentAC12CoreGraphics7CGFloatVSg_AjA9AlignmentVtcfC	SwiftUI._FrameLayout.init(width: CoreGraphics.CGFloat?, height: CoreGraphics.CGFloat?, alignment: SwiftUI.Alignment) -> SwiftUI._FrameLayout	missing export
+SwiftUI	strong	_$s7SwiftUI12_FrameLayoutVAA12ViewModifierAAWP	protocol witness table for SwiftUI._FrameLayout : SwiftUI.ViewModifier in SwiftUI	missing export
+SwiftUI	strong	_$s7SwiftUI12_FrameLayoutVMn	nominal type descriptor for SwiftUI._FrameLayout	missing export
+SwiftUI	strong	_$s7SwiftUI12_FrameLayoutVN	type metadata for SwiftUI._FrameLayout	missing export
+SwiftUI	strong	_$s7SwiftUI13AnyShapeStyleVMn	nominal type descriptor for SwiftUI.AnyShapeStyle	missing export
+SwiftUI	strong	_$s7SwiftUI13AnyShapeStyleVyACxcAA0dE0RzlufC	SwiftUI.AnyShapeStyle.init<A where A: SwiftUI.ShapeStyle>(A) -> SwiftUI.AnyShapeStyle	missing export
+SwiftUI	strong	_$s7SwiftUI13AnyTransitionV4move4edgeAcA4EdgeO_tFZ	static SwiftUI.AnyTransition.move(edge: SwiftUI.Edge) -> SwiftUI.AnyTransition	missing export
+SwiftUI	strong	_$s7SwiftUI13AnyTransitionV5scaleAD6anchorAC12CoreGraphics7CGFloatV_AA9UnitPointVtFZ	static SwiftUI.AnyTransition.scale(scale: CoreGraphics.CGFloat, anchor: SwiftUI.UnitPoint) -> SwiftUI.AnyTransition	missing export
+SwiftUI	strong	_$s7SwiftUI13AnyTransitionV7opacityACvgZ	static SwiftUI.AnyTransition.opacity.getter : SwiftUI.AnyTransition	missing export
+SwiftUI	strong	_$s7SwiftUI13AnyTransitionV8combined4withA2C_tF	SwiftUI.AnyTransition.combined(with: SwiftUI.AnyTransition) -> SwiftUI.AnyTransition	missing export
+SwiftUI	strong	_$s7SwiftUI13DismissActionV14callAsFunctionyyF	SwiftUI.DismissAction.callAsFunction() -> ()	missing export
+SwiftUI	strong	_$s7SwiftUI13DismissActionVMa	type metadata accessor for SwiftUI.DismissAction	missing export
+SwiftUI	strong	_$s7SwiftUI13DismissActionVMn	nominal type descriptor for SwiftUI.DismissAction	missing export
+SwiftUI	strong	_$s7SwiftUI13DropOperationO4moveyA2CmFWC	enum case for SwiftUI.DropOperation.move(SwiftUI.DropOperation.Type) -> SwiftUI.DropOperation	missing export
+SwiftUI	strong	_$s7SwiftUI13DropOperationO9forbiddenyA2CmFWC	enum case for SwiftUI.DropOperation.forbidden(SwiftUI.DropOperation.Type) -> SwiftUI.DropOperation	missing export
+SwiftUI	strong	_$s7SwiftUI13DropOperationOMa	type metadata accessor for SwiftUI.DropOperation	missing export
+SwiftUI	strong	_$s7SwiftUI13FocusedValuesVMn	nominal type descriptor for SwiftUI.FocusedValues	missing export
+SwiftUI	strong	_$s7SwiftUI13FocusedValuesVy5ValueQzSgxmcAA0cE3KeyRzluig	SwiftUI.FocusedValues.subscript.getter : <A where A: SwiftUI.FocusedValueKey>(A.Type) -> A.Value?	missing export
+SwiftUI	strong	_$s7SwiftUI13FocusedValuesVy5ValueQzSgxmcAA0cE3KeyRzluis	SwiftUI.FocusedValues.subscript.setter : <A where A: SwiftUI.FocusedValueKey>(A.Type) -> A.Value?	missing export
+SwiftUI	strong	_$s7SwiftUI13GeometryProxyV4sizeSo6CGSizeVvg	SwiftUI.GeometryProxy.size.getter : __C.CGSize	missing export
+SwiftUI	strong	_$s7SwiftUI13GeometryProxyVMa	type metadata accessor for SwiftUI.GeometryProxy	missing export
+SwiftUI	strong	_$s7SwiftUI13GeometryProxyVMn	nominal type descriptor for SwiftUI.GeometryProxy	missing export
+SwiftUI	strong	_$s7SwiftUI13ImageRendererC02nsC0So7NSImageCSgvg	SwiftUI.ImageRenderer.nsImage.getter : __C.NSImage?	missing export
+SwiftUI	strong	_$s7SwiftUI13ImageRendererC7contentACyxGx_tcfc	SwiftUI.ImageRenderer.init(content: A) -> SwiftUI.ImageRenderer<A>	missing export
+SwiftUI	strong	_$s7SwiftUI13ImageRendererCMn	nominal type descriptor for SwiftUI.ImageRenderer	missing export
+SwiftUI	strong	_$s7SwiftUI13KeyEquivalentV10rightArrowACvgZ	static SwiftUI.KeyEquivalent.rightArrow.getter : SwiftUI.KeyEquivalent	missing export
+SwiftUI	strong	_$s7SwiftUI13KeyEquivalentV13deleteForwardACvgZ	static SwiftUI.KeyEquivalent.deleteForward.getter : SwiftUI.KeyEquivalent	missing export
+SwiftUI	strong	_$s7SwiftUI13KeyEquivalentV3endACvgZ	static SwiftUI.KeyEquivalent.end.getter : SwiftUI.KeyEquivalent	missing export
+SwiftUI	strong	_$s7SwiftUI13KeyEquivalentV3tabACvgZ	static SwiftUI.KeyEquivalent.tab.getter : SwiftUI.KeyEquivalent	missing export
+SwiftUI	strong	_$s7SwiftUI13KeyEquivalentV4homeACvgZ	static SwiftUI.KeyEquivalent.home.getter : SwiftUI.KeyEquivalent	missing export
+SwiftUI	strong	_$s7SwiftUI13KeyEquivalentV5spaceACvgZ	static SwiftUI.KeyEquivalent.space.getter : SwiftUI.KeyEquivalent	missing export
+SwiftUI	strong	_$s7SwiftUI13KeyEquivalentV6deleteACvgZ	static SwiftUI.KeyEquivalent.delete.getter : SwiftUI.KeyEquivalent	missing export
+SwiftUI	strong	_$s7SwiftUI13KeyEquivalentV6escapeACvgZ	static SwiftUI.KeyEquivalent.escape.getter : SwiftUI.KeyEquivalent	missing export
+SwiftUI	strong	_$s7SwiftUI13KeyEquivalentV6pageUpACvgZ	static SwiftUI.KeyEquivalent.pageUp.getter : SwiftUI.KeyEquivalent	missing export
+SwiftUI	strong	_$s7SwiftUI13KeyEquivalentV6returnACvgZ	static SwiftUI.KeyEquivalent.return.getter : SwiftUI.KeyEquivalent	missing export
+SwiftUI	strong	_$s7SwiftUI13KeyEquivalentV7upArrowACvgZ	static SwiftUI.KeyEquivalent.upArrow.getter : SwiftUI.KeyEquivalent	missing export
+SwiftUI	strong	_$s7SwiftUI13KeyEquivalentV8pageDownACvgZ	static SwiftUI.KeyEquivalent.pageDown.getter : SwiftUI.KeyEquivalent	missing export
+SwiftUI	strong	_$s7SwiftUI13KeyEquivalentV9characterSJvg	SwiftUI.KeyEquivalent.character.getter : Swift.Character	missing export
+SwiftUI	strong	_$s7SwiftUI13KeyEquivalentV9downArrowACvgZ	static SwiftUI.KeyEquivalent.downArrow.getter : SwiftUI.KeyEquivalent	missing export
+SwiftUI	strong	_$s7SwiftUI13KeyEquivalentV9leftArrowACvgZ	static SwiftUI.KeyEquivalent.leftArrow.getter : SwiftUI.KeyEquivalent	missing export
+SwiftUI	strong	_$s7SwiftUI13KeyEquivalentVMa	type metadata accessor for SwiftUI.KeyEquivalent	missing export
+SwiftUI	strong	_$s7SwiftUI13KeyEquivalentVMn	nominal type descriptor for SwiftUI.KeyEquivalent	missing export
+SwiftUI	strong	_$s7SwiftUI13KeyEquivalentVyACSJcfC	SwiftUI.KeyEquivalent.init(Swift.Character) -> SwiftUI.KeyEquivalent	missing export
+SwiftUI	strong	_$s7SwiftUI13NSHostingViewC04rootD0ACyxGx_tcfCTq	method descriptor for SwiftUI.NSHostingView.__allocating_init(rootView: A) -> SwiftUI.NSHostingView<A>	missing export
+SwiftUI	strong	_$s7SwiftUI13NSHostingViewC04rootD0ACyxGx_tcfc	SwiftUI.NSHostingView.init(rootView: A) -> SwiftUI.NSHostingView<A>	missing export
+SwiftUI	strong	_$s7SwiftUI13NSHostingViewC04rootD0xvsTj	dispatch thunk of SwiftUI.NSHostingView.rootView.setter : A	missing export
+SwiftUI	weak	_$s7SwiftUI13NSHostingViewC5coder04rootD0ACyxGSgSo7NSCoderC_xtcfCTq	method descriptor for SwiftUI.NSHostingView.__allocating_init(coder: __C.NSCoder, rootView: A) -> SwiftUI.NSHostingView<A>?	missing export
+SwiftUI	weak	_$s7SwiftUI13NSHostingViewC5coder04rootD0ACyxGSgSo7NSCoderC_xtcfc	SwiftUI.NSHostingView.init(coder: __C.NSCoder, rootView: A) -> SwiftUI.NSHostingView<A>?	missing export
+SwiftUI	strong	_$s7SwiftUI13NSHostingViewCMn	nominal type descriptor for SwiftUI.NSHostingView	missing export
+SwiftUI	strong	_$s7SwiftUI13OpenURLActionV14callAsFunctionyy10Foundation3URLVF	SwiftUI.OpenURLAction.callAsFunction(Foundation.URL) -> ()	missing export
+SwiftUI	strong	_$s7SwiftUI13OpenURLActionVMa	type metadata accessor for SwiftUI.OpenURLAction	missing export
+SwiftUI	strong	_$s7SwiftUI13OpenURLActionVMn	nominal type descriptor for SwiftUI.OpenURLAction	missing export
+SwiftUI	strong	_$s7SwiftUI13PreferenceKeyMp	protocol descriptor for SwiftUI.PreferenceKey	missing export
+SwiftUI	strong	_$s7SwiftUI13PreferenceKeyP12defaultValue0F0QzvgZTq	method descriptor for static SwiftUI.PreferenceKey.defaultValue.getter : A.Value	missing export
+SwiftUI	strong	_$s7SwiftUI13PreferenceKeyP17_isReadableByHostSbvgZTq	method descriptor for static SwiftUI.PreferenceKey._isReadableByHost.getter : Swift.Bool	missing export
+SwiftUI	strong	_$s7SwiftUI13PreferenceKeyP22_includesRemovedValuesSbvgZTq	method descriptor for static SwiftUI.PreferenceKey._includesRemovedValues.getter : Swift.Bool	missing export
+SwiftUI	weak	_$s7SwiftUI13PreferenceKeyP22_preferenceValuesEqualySb5ValueQz_AFtFZTq	method descriptor for static SwiftUI.PreferenceKey._preferenceValuesEqual(A.Value, A.Value) -> Swift.Bool	missing export
+SwiftUI	strong	_$s7SwiftUI13PreferenceKeyP6reduce5value9nextValuey0H0Qzz_AHyXEtFZTq	method descriptor for static SwiftUI.PreferenceKey.reduce(value: inout A.Value, nextValue: () -> A.Value) -> ()	missing export
+SwiftUI	strong	_$s7SwiftUI13PreferenceKeyPAAE17_isReadableByHostSbvgZ	static (extension in SwiftUI):SwiftUI.PreferenceKey._isReadableByHost.getter : Swift.Bool	missing export
+SwiftUI	strong	_$s7SwiftUI13PreferenceKeyPAAE22_includesRemovedValuesSbvgZ	static (extension in SwiftUI):SwiftUI.PreferenceKey._includesRemovedValues.getter : Swift.Bool	missing export
+SwiftUI	weak	_$s7SwiftUI13PreferenceKeyPAASQ5ValueRpzrlE22_preferenceValuesEqualySbAE_AEtFZ	static (extension in SwiftUI):SwiftUI.PreferenceKey< where A.Value: Swift.Equatable>._preferenceValuesEqual(A.Value, A.Value) -> Swift.Bool	missing export
+SwiftUI	strong	_$s7SwiftUI13TextAlignmentOMn	nominal type descriptor for SwiftUI.TextAlignment	missing export
+SwiftUI	weak	_$s7SwiftUI13TextSelectionV5rangeACSnySS5IndexVG_tcfC	SwiftUI.TextSelection.init(range: Swift.Range<Swift.String.Index>) -> SwiftUI.TextSelection	missing export
+SwiftUI	weak	_$s7SwiftUI13TextSelectionV7IndicesO9selectionyAESnySS5IndexVGcAEmFWC	enum case for SwiftUI.TextSelection.Indices.selection(SwiftUI.TextSelection.Indices.Type) -> (Swift.Range<Swift.String.Index>) -> SwiftUI.TextSelection.Indices	missing export
+SwiftUI	weak	_$s7SwiftUI13TextSelectionV7IndicesOMa	type metadata accessor for SwiftUI.TextSelection.Indices	missing export
+SwiftUI	weak	_$s7SwiftUI13TextSelectionV7indicesAC7IndicesOvg	SwiftUI.TextSelection.indices.getter : SwiftUI.TextSelection.Indices	missing export
+SwiftUI	weak	_$s7SwiftUI13TextSelectionVMa	type metadata accessor for SwiftUI.TextSelection	missing export
+SwiftUI	weak	_$s7SwiftUI13TextSelectionVMn	nominal type descriptor for SwiftUI.TextSelection	missing export
+SwiftUI	strong	_$s7SwiftUI13_EndedGestureVMn	nominal type descriptor for SwiftUI._EndedGesture	missing export
+SwiftUI	strong	_$s7SwiftUI13_EndedGestureVyxGAA0D0AAMc	protocol conformance descriptor for SwiftUI._EndedGesture<A> : SwiftUI.Gesture in SwiftUI	missing export
+SwiftUI	strong	_$s7SwiftUI13_HStackLayoutVMn	nominal type descriptor for SwiftUI._HStackLayout	missing export
+SwiftUI	strong	_$s7SwiftUI13_OffsetEffectVAA12ViewModifierAAWP	protocol witness table for SwiftUI._OffsetEffect : SwiftUI.ViewModifier in SwiftUI	missing export
+SwiftUI	strong	_$s7SwiftUI13_OffsetEffectVMn	nominal type descriptor for SwiftUI._OffsetEffect	missing export
+SwiftUI	strong	_$s7SwiftUI13_OffsetEffectVN	type metadata for SwiftUI._OffsetEffect	missing export
+SwiftUI	strong	_$s7SwiftUI13_ShadowEffectVAA12ViewModifierAAWP	protocol witness table for SwiftUI._ShadowEffect : SwiftUI.ViewModifier in SwiftUI	missing export
+SwiftUI	strong	_$s7SwiftUI13_ShadowEffectVMn	nominal type descriptor for SwiftUI._ShadowEffect	missing export
+SwiftUI	strong	_$s7SwiftUI13_StrokedShapeVMn	nominal type descriptor for SwiftUI._StrokedShape	missing export
+SwiftUI	strong	_$s7SwiftUI13_TaskModifierVAA04ViewD0AAMc	protocol conformance descriptor for SwiftUI._TaskModifier : SwiftUI.ViewModifier in SwiftUI	missing export
+SwiftUI	strong	_$s7SwiftUI13_TaskModifierVMa	type metadata accessor for SwiftUI._TaskModifier	missing export
+SwiftUI	strong	_$s7SwiftUI13_TaskModifierVMn	nominal type descriptor for SwiftUI._TaskModifier	missing export
+SwiftUI	strong	_$s7SwiftUI13_TrimmedShapeVMn	nominal type descriptor for SwiftUI._TrimmedShape	missing export
+SwiftUI	strong	_$s7SwiftUI13_VStackLayoutVMn	nominal type descriptor for SwiftUI._VStackLayout	missing export
+SwiftUI	strong	_$s7SwiftUI13_VariadicViewO4TreeVMn	nominal type descriptor for SwiftUI._VariadicView.Tree	missing export
+SwiftUI	strong	_$s7SwiftUI13_ZStackLayoutVMn	nominal type descriptor for SwiftUI._ZStackLayout	missing export
+SwiftUI	strong	_$s7SwiftUI13withAnimationyxAA0D0VSg_xyKXEtKlF	SwiftUI.withAnimation<A>(SwiftUI.Animation?, () throws -> A) throws -> A	missing export
+SwiftUI	strong	_$s7SwiftUI14EnvironmentKeyMp	protocol descriptor for SwiftUI.EnvironmentKey	missing export
+SwiftUI	strong	_$s7SwiftUI14EnvironmentKeyP12_valuesEqualySb5ValueQz_AFtFZTq	method descriptor for static SwiftUI.EnvironmentKey._valuesEqual(A.Value, A.Value) -> Swift.Bool	missing export
+SwiftUI	strong	_$s7SwiftUI14EnvironmentKeyP12defaultValue0F0QzvgZTq	method descriptor for static SwiftUI.EnvironmentKey.defaultValue.getter : A.Value	missing export
+SwiftUI	strong	_$s7SwiftUI14EnvironmentKeyPAAE12_valuesEqualySb5ValueQz_AFtFZ	static (extension in SwiftUI):SwiftUI.EnvironmentKey._valuesEqual(A.Value, A.Value) -> Swift.Bool	missing export
+SwiftUI	strong	_$s7SwiftUI14EnvironmentKeyPAASQ5ValueRpzrlE12_valuesEqualySbAE_AEtFZ	static (extension in SwiftUI):SwiftUI.EnvironmentKey< where A.Value: Swift.Equatable>._valuesEqual(A.Value, A.Value) -> Swift.Bool	missing export
+SwiftUI	strong	_$s7SwiftUI14EventModifiersV5shiftACvgZ	static SwiftUI.EventModifiers.shift.getter : SwiftUI.EventModifiers	missing export
+SwiftUI	strong	_$s7SwiftUI14EventModifiersV6optionACvgZ	static SwiftUI.EventModifiers.option.getter : SwiftUI.EventModifiers	missing export
+SwiftUI	strong	_$s7SwiftUI14EventModifiersV7commandACvgZ	static SwiftUI.EventModifiers.command.getter : SwiftUI.EventModifiers	missing export
+SwiftUI	strong	_$s7SwiftUI14EventModifiersV7controlACvgZ	static SwiftUI.EventModifiers.control.getter : SwiftUI.EventModifiers	missing export
+SwiftUI	strong	_$s7SwiftUI14EventModifiersV8capsLockACvgZ	static SwiftUI.EventModifiers.capsLock.getter : SwiftUI.EventModifiers	missing export
+SwiftUI	strong	_$s7SwiftUI14EventModifiersV8rawValueACSi_tcfC	SwiftUI.EventModifiers.init(rawValue: Swift.Int) -> SwiftUI.EventModifiers	missing export
+SwiftUI	strong	_$s7SwiftUI14EventModifiersVMn	nominal type descriptor for SwiftUI.EventModifiers	missing export
+SwiftUI	strong	_$s7SwiftUI14GeometryReaderV7contentACyxGxAA0C5ProxyVc_tcfC	SwiftUI.GeometryReader.init(content: (SwiftUI.GeometryProxy) -> A) -> SwiftUI.GeometryReader<A>	missing export
+SwiftUI	strong	_$s7SwiftUI14GeometryReaderVMa	type metadata accessor for SwiftUI.GeometryReader	missing export
+SwiftUI	strong	_$s7SwiftUI14GeometryReaderVMn	nominal type descriptor for SwiftUI.GeometryReader	missing export
+SwiftUI	strong	_$s7SwiftUI14GeometryReaderVyxGAA4ViewAAMc	protocol conformance descriptor for SwiftUI.GeometryReader<A> : SwiftUI.View in SwiftUI	missing export
+SwiftUI	strong	_$s7SwiftUI14LinearGradientV8gradient10startPoint03endG0AcA0D0V_AA04UnitG0VAJtcfC	SwiftUI.LinearGradient.init(gradient: SwiftUI.Gradient, startPoint: SwiftUI.UnitPoint, endPoint: SwiftUI.UnitPoint) -> SwiftUI.LinearGradient	missing export
+SwiftUI	strong	_$s7SwiftUI14LinearGradientVMn	nominal type descriptor for SwiftUI.LinearGradient	missing export
+SwiftUI	strong	_$s7SwiftUI14ObservedObjectV12wrappedValueACyxGx_tcfC	SwiftUI.ObservedObject.init(wrappedValue: A) -> SwiftUI.ObservedObject<A>	missing export
+SwiftUI	strong	_$s7SwiftUI14ObservedObjectV14projectedValueAC7WrapperVyx_Gvg	SwiftUI.ObservedObject.projectedValue.getter : SwiftUI.ObservedObject<A>.Wrapper	missing export
+SwiftUI	strong	_$s7SwiftUI14ObservedObjectV7WrapperV13dynamicMemberAA7BindingVyqd__Gs24ReferenceWritableKeyPathCyxqd__G_tcluig	SwiftUI.ObservedObject.Wrapper.subscript.getter : <A>(dynamicMember: Swift.ReferenceWritableKeyPath<A, A1>) -> SwiftUI.Binding<A1>	missing export
+SwiftUI	strong	_$s7SwiftUI14ObservedObjectVMn	nominal type descriptor for SwiftUI.ObservedObject	missing export
+SwiftUI	strong	_$s7SwiftUI14RadialGradientV8gradient6center11startRadius03endH0AcA0D0V_AA9UnitPointV12CoreGraphics7CGFloatVANtcfC	SwiftUI.RadialGradient.init(gradient: SwiftUI.Gradient, center: SwiftUI.UnitPoint, startRadius: CoreGraphics.CGFloat, endRadius: CoreGraphics.CGFloat) -> SwiftUI.RadialGradient	missing export
+SwiftUI	strong	_$s7SwiftUI14RadialGradientVMn	nominal type descriptor for SwiftUI.RadialGradient	missing export
+SwiftUI	strong	_$s7SwiftUI14SubmitTriggersV4textACvgZ	static SwiftUI.SubmitTriggers.text.getter : SwiftUI.SubmitTriggers	missing export
+SwiftUI	strong	_$s7SwiftUI14SubmitTriggersVMa	type metadata accessor for SwiftUI.SubmitTriggers	missing export
+SwiftUI	strong	_$s7SwiftUI14ZIndexTraitKeyVMn	nominal type descriptor for SwiftUI.ZIndexTraitKey	missing export
+SwiftUI	strong	_$s7SwiftUI14_OpacityEffectVAA12ViewModifierAAWP	protocol witness table for SwiftUI._OpacityEffect : SwiftUI.ViewModifier in SwiftUI	missing export
+SwiftUI	strong	_$s7SwiftUI14_OpacityEffectVMn	nominal type descriptor for SwiftUI._OpacityEffect	missing export
+SwiftUI	strong	_$s7SwiftUI14_PaddingLayoutVAA12ViewModifierAAWP	protocol witness table for SwiftUI._PaddingLayout : SwiftUI.ViewModifier in SwiftUI	missing export
+SwiftUI	strong	_$s7SwiftUI14_PaddingLayoutVMn	nominal type descriptor for SwiftUI._PaddingLayout	missing export
+SwiftUI	weak	_$s7SwiftUI14_TaskModifier2V4name18executorPreference8priority6actionACSS_Sch_pSgScPyyYaYAcntcfC	SwiftUI._TaskModifier2.init(name: Swift.String, executorPreference: Swift.TaskExecutor?, priority: Swift.TaskPriority, action: __owned @isolated(any) () async -> ()) -> SwiftUI._TaskModifier2	missing export
+SwiftUI	weak	_$s7SwiftUI14_TaskModifier2VAA12ViewModifierAAMc	protocol conformance descriptor for SwiftUI._TaskModifier2 : SwiftUI.ViewModifier in SwiftUI	missing export
+SwiftUI	weak	_$s7SwiftUI14_TaskModifier2VMa	type metadata accessor for SwiftUI._TaskModifier2	missing export
+SwiftUI	weak	_$s7SwiftUI14_TaskModifier2VMn	nominal type descriptor for SwiftUI._TaskModifier2	missing export
+SwiftUI	strong	_$s7SwiftUI15AngularGradientV8gradient6center5angleAcA0D0V_AA9UnitPointVAA5AngleVtcfC	SwiftUI.AngularGradient.init(gradient: SwiftUI.Gradient, center: SwiftUI.UnitPoint, angle: SwiftUI.Angle) -> SwiftUI.AngularGradient	missing export
+SwiftUI	strong	_$s7SwiftUI15AngularGradientVMn	nominal type descriptor for SwiftUI.AngularGradient	missing export
+SwiftUI	strong	_$s7SwiftUI15BackgroundStyleVAA05ShapeD0AAMc	protocol conformance descriptor for SwiftUI.BackgroundStyle : SwiftUI.ShapeStyle in SwiftUI	missing export
+SwiftUI	strong	_$s7SwiftUI15BackgroundStyleVMn	nominal type descriptor for SwiftUI.BackgroundStyle	missing export
+SwiftUI	strong	_$s7SwiftUI15BackgroundStyleVN	type metadata for SwiftUI.BackgroundStyle	missing export
+SwiftUI	strong	_$s7SwiftUI15CoordinateSpaceO5localyA2CmFWC	enum case for SwiftUI.CoordinateSpace.local(SwiftUI.CoordinateSpace.Type) -> SwiftUI.CoordinateSpace	missing export
+SwiftUI	strong	_$s7SwiftUI15CoordinateSpaceOMa	type metadata accessor for SwiftUI.CoordinateSpace	missing export
+SwiftUI	strong	_$s7SwiftUI15FocusedValueKeyMp	protocol descriptor for SwiftUI.FocusedValueKey	missing export
+SwiftUI	strong	_$s7SwiftUI15ModifiedContentVA2A31AccessibilityAttachmentModifierVRs_rlE17accessibilityHintyACyxAEGAA18LocalizedStringKeyVF	(extension in SwiftUI):SwiftUI.ModifiedContent< where B == SwiftUI.AccessibilityAttachmentModifier>.accessibilityHint(SwiftUI.LocalizedStringKey) -> SwiftUI.ModifiedContent<A, SwiftUI.AccessibilityAttachmentModifier>	missing export
+SwiftUI	strong	_$s7SwiftUI15ModifiedContentVA2A31AccessibilityAttachmentModifierVRs_rlE17accessibilityHintyACyxAEGqd__SyRd__lF	(extension in SwiftUI):SwiftUI.ModifiedContent< where B == SwiftUI.AccessibilityAttachmentModifier>.accessibilityHint<A where A1: Swift.StringProtocol>(A1) -> SwiftUI.ModifiedContent<A, SwiftUI.AccessibilityAttachmentModifier>	missing export
+SwiftUI	strong	_$s7SwiftUI15ModifiedContentVA2A31AccessibilityAttachmentModifierVRs_rlE18accessibilityLabelyACyxAEGqd__SyRd__lF	(extension in SwiftUI):SwiftUI.ModifiedContent< where B == SwiftUI.AccessibilityAttachmentModifier>.accessibilityLabel<A where A1: Swift.StringProtocol>(A1) -> SwiftUI.ModifiedContent<A, SwiftUI.AccessibilityAttachmentModifier>	missing export
+SwiftUI	strong	_$s7SwiftUI15ModifiedContentVA2A31AccessibilityAttachmentModifierVRs_rlE18accessibilityValueyACyxAEGAA18LocalizedStringKeyVF	(extension in SwiftUI):SwiftUI.ModifiedContent< where B == SwiftUI.AccessibilityAttachmentModifier>.accessibilityValue(SwiftUI.LocalizedStringKey) -> SwiftUI.ModifiedContent<A, SwiftUI.AccessibilityAttachmentModifier>	missing export
+SwiftUI	strong	_$s7SwiftUI15ModifiedContentVA2A31AccessibilityAttachmentModifierVRs_rlE18accessibilityValueyACyxAEGqd__SyRd__lF	(extension in SwiftUI):SwiftUI.ModifiedContent< where B == SwiftUI.AccessibilityAttachmentModifier>.accessibilityValue<A where A1: Swift.StringProtocol>(A1) -> SwiftUI.ModifiedContent<A, SwiftUI.AccessibilityAttachmentModifier>	missing export
+SwiftUI	strong	_$s7SwiftUI15ModifiedContentVA2A31AccessibilityAttachmentModifierVRs_rlE22accessibilityAddTraitsyACyxAEGAA0eJ0VF	(extension in SwiftUI):SwiftUI.ModifiedContent< where B == SwiftUI.AccessibilityAttachmentModifier>.accessibilityAddTraits(SwiftUI.AccessibilityTraits) -> SwiftUI.ModifiedContent<A, SwiftUI.AccessibilityAttachmentModifier>	missing export
+SwiftUI	strong	_$s7SwiftUI15ModifiedContentVA2A31AccessibilityAttachmentModifierVRs_rlE29accessibilityAdjustableActionyACyxAEGyAA0E19AdjustmentDirectionOcF	(extension in SwiftUI):SwiftUI.ModifiedContent< where B == SwiftUI.AccessibilityAttachmentModifier>.accessibilityAdjustableAction((SwiftUI.AccessibilityAdjustmentDirection) -> ()) -> SwiftUI.ModifiedContent<A, SwiftUI.AccessibilityAttachmentModifier>	missing export
+SwiftUI	strong	_$s7SwiftUI15ModifiedContentVMa	type metadata accessor for SwiftUI.ModifiedContent	missing export
+SwiftUI	strong	_$s7SwiftUI15ModifiedContentVMn	nominal type descriptor for SwiftUI.ModifiedContent	missing export
+SwiftUI	strong	_$s7SwiftUI15ModifiedContentVyxq_GAA4ViewA2aERzAA0E8ModifierR_rlMc	protocol conformance descriptor for < where A: SwiftUI.View, B: SwiftUI.ViewModifier> SwiftUI.ModifiedContent<A, B> : SwiftUI.View in SwiftUI	missing export
+SwiftUI	strong	_$s7SwiftUI15SafeAreaRegionsV3allACvgZ	static SwiftUI.SafeAreaRegions.all.getter : SwiftUI.SafeAreaRegions	missing export
+SwiftUI	strong	_$s7SwiftUI15SafeAreaRegionsV9containerACvgZ	static SwiftUI.SafeAreaRegions.container.getter : SwiftUI.SafeAreaRegions	missing export
+SwiftUI	strong	_$s7SwiftUI15ScrollViewProxyV8scrollTo_6anchoryx_AA9UnitPointVSgtSHRzlF	SwiftUI.ScrollViewProxy.scrollTo<A where A: Swift.Hashable>(_: A, anchor: SwiftUI.UnitPoint?) -> ()	missing export
+SwiftUI	strong	_$s7SwiftUI15ScrollViewProxyVMa	type metadata accessor for SwiftUI.ScrollViewProxy	missing export
+SwiftUI	strong	_$s7SwiftUI15ScrollViewProxyVMn	nominal type descriptor for SwiftUI.ScrollViewProxy	missing export
+SwiftUI	strong	_$s7SwiftUI15_ChangedGestureVMn	nominal type descriptor for SwiftUI._ChangedGesture	missing export
+SwiftUI	strong	_$s7SwiftUI15_ChangedGestureVyxGAA0D0AAMc	protocol conformance descriptor for SwiftUI._ChangedGesture<A> : SwiftUI.Gesture in SwiftUI	missing export
+SwiftUI	strong	_$s7SwiftUI15_HiddenModifierVAA04ViewD0AAMc	protocol conformance descriptor for SwiftUI._HiddenModifier : SwiftUI.ViewModifier in SwiftUI	missing export
+SwiftUI	strong	_$s7SwiftUI15_HiddenModifierVMn	nominal type descriptor for SwiftUI._HiddenModifier	missing export
+SwiftUI	strong	_$s7SwiftUI15_HiddenModifierVN	type metadata for SwiftUI._HiddenModifier	missing export
+SwiftUI	strong	_$s7SwiftUI15_PositionLayoutVAA12ViewModifierAAWP	protocol witness table for SwiftUI._PositionLayout : SwiftUI.ViewModifier in SwiftUI	missing export
+SwiftUI	strong	_$s7SwiftUI15_PositionLayoutVMn	nominal type descriptor for SwiftUI._PositionLayout	missing export
+SwiftUI	strong	_$s7SwiftUI15_PositionLayoutVN	type metadata for SwiftUI._PositionLayout	missing export
+SwiftUI	strong	_$s7SwiftUI15_RotationEffectVAA12ViewModifierAAWP	protocol witness table for SwiftUI._RotationEffect : SwiftUI.ViewModifier in SwiftUI	missing export
+SwiftUI	strong	_$s7SwiftUI15_RotationEffectVMn	nominal type descriptor for SwiftUI._RotationEffect	missing export
+SwiftUI	strong	_$s7SwiftUI16KeyboardShortcutV12cancelActionACvgZ	static SwiftUI.KeyboardShortcut.cancelAction.getter : SwiftUI.KeyboardShortcut	missing export
+SwiftUI	strong	_$s7SwiftUI16KeyboardShortcutV13defaultActionACvgZ	static SwiftUI.KeyboardShortcut.defaultAction.getter : SwiftUI.KeyboardShortcut	missing export
+SwiftUI	strong	_$s7SwiftUI16KeyboardShortcutV3keyAA13KeyEquivalentVvg	SwiftUI.KeyboardShortcut.key.getter : SwiftUI.KeyEquivalent	missing export
+SwiftUI	strong	_$s7SwiftUI16KeyboardShortcutV9modifiersAA14EventModifiersVvg	SwiftUI.KeyboardShortcut.modifiers.getter : SwiftUI.EventModifiers	missing export
+SwiftUI	strong	_$s7SwiftUI16KeyboardShortcutVMa	type metadata accessor for SwiftUI.KeyboardShortcut	missing export
+SwiftUI	strong	_$s7SwiftUI16KeyboardShortcutVMn	nominal type descriptor for SwiftUI.KeyboardShortcut	missing export
+SwiftUI	strong	_$s7SwiftUI16KeyboardShortcutV_9modifiersAcA13KeyEquivalentV_AA14EventModifiersVtcfC	SwiftUI.KeyboardShortcut.init(_: SwiftUI.KeyEquivalent, modifiers: SwiftUI.EventModifiers) -> SwiftUI.KeyboardShortcut	missing export
+SwiftUI	strong	_$s7SwiftUI16PlainButtonStyleVAA09PrimitivedE0AAMc	protocol conformance descriptor for SwiftUI.PlainButtonStyle : SwiftUI.PrimitiveButtonStyle in SwiftUI	missing export
+SwiftUI	strong	_$s7SwiftUI16PlainButtonStyleVACycfC	SwiftUI.PlainButtonStyle.init() -> SwiftUI.PlainButtonStyle	missing export
+SwiftUI	strong	_$s7SwiftUI16PlainButtonStyleVMa	type metadata accessor for SwiftUI.PlainButtonStyle	missing export
+SwiftUI	strong	_$s7SwiftUI16PlainButtonStyleVMn	nominal type descriptor for SwiftUI.PlainButtonStyle	missing export
+SwiftUI	strong	_$s7SwiftUI16RoundedRectangleV6_InsetVMa	type metadata accessor for SwiftUI.RoundedRectangle._Inset	missing export
+SwiftUI	strong	_$s7SwiftUI16RoundedRectangleV6_InsetVMn	nominal type descriptor for SwiftUI.RoundedRectangle._Inset	missing export
+SwiftUI	strong	_$s7SwiftUI16RoundedRectangleVAA5ShapeAAMc	protocol conformance descriptor for SwiftUI.RoundedRectangle : SwiftUI.Shape in SwiftUI	missing export
+SwiftUI	strong	_$s7SwiftUI16RoundedRectangleVMa	type metadata accessor for SwiftUI.RoundedRectangle	missing export
+SwiftUI	strong	_$s7SwiftUI16RoundedRectangleVMn	nominal type descriptor for SwiftUI.RoundedRectangle	missing export
+SwiftUI	strong	_$s7SwiftUI16ScrollViewReaderVMn	nominal type descriptor for SwiftUI.ScrollViewReader	missing export
+SwiftUI	strong	_$s7SwiftUI16ScrollViewReaderVyxGAA0D0AAMc	protocol conformance descriptor for SwiftUI.ScrollViewReader<A> : SwiftUI.View in SwiftUI	missing export
+SwiftUI	strong	_$s7SwiftUI16SubscriptionViewVMn	nominal type descriptor for SwiftUI.SubscriptionView	missing export
+SwiftUI	strong	_$s7SwiftUI16SubscriptionViewVyxq_GAA0D0AAMc	protocol conformance descriptor for SwiftUI.SubscriptionView<A, B> : SwiftUI.View in SwiftUI	missing export
+SwiftUI	strong	_$s7SwiftUI16_BlendModeEffectVMn	nominal type descriptor for SwiftUI._BlendModeEffect	missing export
+SwiftUI	strong	_$s7SwiftUI16_FixedSizeLayoutVAA12ViewModifierAAWP	protocol witness table for SwiftUI._FixedSizeLayout : SwiftUI.ViewModifier in SwiftUI	missing export
+SwiftUI	strong	_$s7SwiftUI16_FixedSizeLayoutVMn	nominal type descriptor for SwiftUI._FixedSizeLayout	missing export
+SwiftUI	strong	_$s7SwiftUI16_FlexFrameLayoutV8minWidth05idealG003maxG00F6Height0hJ00iJ09alignmentAC12CoreGraphics7CGFloatVSg_A5nA9AlignmentVtcfC	SwiftUI._FlexFrameLayout.init(minWidth: CoreGraphics.CGFloat?, idealWidth: CoreGraphics.CGFloat?, maxWidth: CoreGraphics.CGFloat?, minHeight: CoreGraphics.CGFloat?, idealHeight: CoreGraphics.CGFloat?, maxHeight: CoreGraphics.CGFloat?, alignment: SwiftUI.Alignment) -> SwiftUI._FlexFrameLayout	missing export
+SwiftUI	strong	_$s7SwiftUI16_FlexFrameLayoutVAA12ViewModifierAAWP	protocol witness table for SwiftUI._FlexFrameLayout : SwiftUI.ViewModifier in SwiftUI	missing export
+SwiftUI	strong	_$s7SwiftUI16_FlexFrameLayoutVMn	nominal type descriptor for SwiftUI._FlexFrameLayout	missing export
+SwiftUI	strong	_$s7SwiftUI16_OverlayModifierVMn	nominal type descriptor for SwiftUI._OverlayModifier	missing export
+SwiftUI	strong	_$s7SwiftUI16_OverlayModifierVyxGAA04ViewD0AAMc	protocol conformance descriptor for SwiftUI._OverlayModifier<A> : SwiftUI.ViewModifier in SwiftUI	missing export
+SwiftUI	strong	_$s7SwiftUI17EnvironmentObjectV5errors5NeverOyF	SwiftUI.EnvironmentObject.error() -> Swift.Never	missing export
+SwiftUI	strong	_$s7SwiftUI17EnvironmentObjectVACyxGycfC	SwiftUI.EnvironmentObject.init() -> SwiftUI.EnvironmentObject<A>	missing export
+SwiftUI	strong	_$s7SwiftUI17EnvironmentObjectVMn	nominal type descriptor for SwiftUI.EnvironmentObject	missing export
+SwiftUI	strong	_$s7SwiftUI17EnvironmentValuesV11colorSchemeAA05ColorF0Ovg	SwiftUI.EnvironmentValues.colorScheme.getter : SwiftUI.ColorScheme	missing export
+SwiftUI	strong	_$s7SwiftUI17EnvironmentValuesV11colorSchemeAA05ColorF0OvpMV	property descriptor for SwiftUI.EnvironmentValues.colorScheme : SwiftUI.ColorScheme	missing export
+SwiftUI	strong	_$s7SwiftUI17EnvironmentValuesV11colorSchemeAA05ColorF0Ovs	SwiftUI.EnvironmentValues.colorScheme.setter : SwiftUI.ColorScheme	missing export
+SwiftUI	strong	_$s7SwiftUI17EnvironmentValuesV11controlSizeAA07ControlF0Ovg	SwiftUI.EnvironmentValues.controlSize.getter : SwiftUI.ControlSize	missing export
+SwiftUI	strong	_$s7SwiftUI17EnvironmentValuesV11controlSizeAA07ControlF0OvpMV	property descriptor for SwiftUI.EnvironmentValues.controlSize : SwiftUI.ControlSize	missing export
+SwiftUI	strong	_$s7SwiftUI17EnvironmentValuesV11controlSizeAA07ControlF0Ovs	SwiftUI.EnvironmentValues.controlSize.setter : SwiftUI.ControlSize	missing export
+SwiftUI	strong	_$s7SwiftUI17EnvironmentValuesV14truncationModeAA4TextV010TruncationF0Ovg	SwiftUI.EnvironmentValues.truncationMode.getter : SwiftUI.Text.TruncationMode	missing export
+SwiftUI	strong	_$s7SwiftUI17EnvironmentValuesV14truncationModeAA4TextV010TruncationF0OvpMV	property descriptor for SwiftUI.EnvironmentValues.truncationMode : SwiftUI.Text.TruncationMode	missing export
+SwiftUI	strong	_$s7SwiftUI17EnvironmentValuesV14truncationModeAA4TextV010TruncationF0Ovs	SwiftUI.EnvironmentValues.truncationMode.setter : SwiftUI.Text.TruncationMode	missing export
+SwiftUI	strong	_$s7SwiftUI17EnvironmentValuesV15foregroundColorAA0F0VSgvg	SwiftUI.EnvironmentValues.foregroundColor.getter : SwiftUI.Color?	missing export
+SwiftUI	strong	_$s7SwiftUI17EnvironmentValuesV15foregroundColorAA0F0VSgvpMV	property descriptor for SwiftUI.EnvironmentValues.foregroundColor : SwiftUI.Color?	missing export
+SwiftUI	strong	_$s7SwiftUI17EnvironmentValuesV15foregroundColorAA0F0VSgvs	SwiftUI.EnvironmentValues.foregroundColor.setter : SwiftUI.Color?	missing export
+SwiftUI	strong	_$s7SwiftUI17EnvironmentValuesV22multilineTextAlignmentAA0fG0Ovg	SwiftUI.EnvironmentValues.multilineTextAlignment.getter : SwiftUI.TextAlignment	missing export
+SwiftUI	strong	_$s7SwiftUI17EnvironmentValuesV22multilineTextAlignmentAA0fG0OvpMV	property descriptor for SwiftUI.EnvironmentValues.multilineTextAlignment : SwiftUI.TextAlignment	missing export
+SwiftUI	strong	_$s7SwiftUI17EnvironmentValuesV22multilineTextAlignmentAA0fG0Ovs	SwiftUI.EnvironmentValues.multilineTextAlignment.setter : SwiftUI.TextAlignment	missing export
+SwiftUI	strong	_$s7SwiftUI17EnvironmentValuesV4fontAA4FontVSgvg	SwiftUI.EnvironmentValues.font.getter : SwiftUI.Font?	missing export
+SwiftUI	strong	_$s7SwiftUI17EnvironmentValuesV4fontAA4FontVSgvpMV	property descriptor for SwiftUI.EnvironmentValues.font : SwiftUI.Font?	missing export
+SwiftUI	strong	_$s7SwiftUI17EnvironmentValuesV4fontAA4FontVSgvs	SwiftUI.EnvironmentValues.font.setter : SwiftUI.Font?	missing export
+SwiftUI	strong	_$s7SwiftUI17EnvironmentValuesV7dismissAA13DismissActionVvg	SwiftUI.EnvironmentValues.dismiss.getter : SwiftUI.DismissAction	missing export
+SwiftUI	strong	_$s7SwiftUI17EnvironmentValuesV7dismissAA13DismissActionVvpMV	property descriptor for SwiftUI.EnvironmentValues.dismiss : SwiftUI.DismissAction	missing export
+SwiftUI	strong	_$s7SwiftUI17EnvironmentValuesV7openURLAA13OpenURLActionVvg	SwiftUI.EnvironmentValues.openURL.getter : SwiftUI.OpenURLAction	missing export
+SwiftUI	strong	_$s7SwiftUI17EnvironmentValuesV7openURLAA13OpenURLActionVvpMV	property descriptor for SwiftUI.EnvironmentValues.openURL : SwiftUI.OpenURLAction	missing export
+SwiftUI	strong	_$s7SwiftUI17EnvironmentValuesV7openURLAA13OpenURLActionVvs	SwiftUI.EnvironmentValues.openURL.setter : SwiftUI.OpenURLAction	missing export
+SwiftUI	strong	_$s7SwiftUI17EnvironmentValuesV9lineLimitSiSgvg	SwiftUI.EnvironmentValues.lineLimit.getter : Swift.Int?	missing export
+SwiftUI	strong	_$s7SwiftUI17EnvironmentValuesV9lineLimitSiSgvpMV	property descriptor for SwiftUI.EnvironmentValues.lineLimit : Swift.Int?	missing export
+SwiftUI	strong	_$s7SwiftUI17EnvironmentValuesV9lineLimitSiSgvs	SwiftUI.EnvironmentValues.lineLimit.setter : Swift.Int?	missing export
+SwiftUI	strong	_$s7SwiftUI17EnvironmentValuesV9tintColorAA0F0VSgvg	SwiftUI.EnvironmentValues.tintColor.getter : SwiftUI.Color?	missing export
+SwiftUI	strong	_$s7SwiftUI17EnvironmentValuesV9tintColorAA0F0VSgvpMV	property descriptor for SwiftUI.EnvironmentValues.tintColor : SwiftUI.Color?	missing export
+SwiftUI	strong	_$s7SwiftUI17EnvironmentValuesV9tintColorAA0F0VSgvs	SwiftUI.EnvironmentValues.tintColor.setter : SwiftUI.Color?	missing export
+SwiftUI	strong	_$s7SwiftUI17EnvironmentValuesVACycfC	SwiftUI.EnvironmentValues.init() -> SwiftUI.EnvironmentValues	missing export
+SwiftUI	strong	_$s7SwiftUI17EnvironmentValuesVMa	type metadata accessor for SwiftUI.EnvironmentValues	missing export
+SwiftUI	strong	_$s7SwiftUI17EnvironmentValuesVMn	nominal type descriptor for SwiftUI.EnvironmentValues	missing export
+SwiftUI	strong	_$s7SwiftUI17EnvironmentValuesVy5ValueQzxmcAA0C3KeyRzluig	SwiftUI.EnvironmentValues.subscript.getter : <A where A: SwiftUI.EnvironmentKey>(A.Type) -> A.Value	missing export
+SwiftUI	strong	_$s7SwiftUI17EnvironmentValuesVy5ValueQzxmcAA0C3KeyRzluis	SwiftUI.EnvironmentValues.subscript.setter : <A where A: SwiftUI.EnvironmentKey>(A.Type) -> A.Value	missing export
+SwiftUI	weak	_$s7SwiftUI17VerticalDirectionO3SetV2upAEvgZ	static SwiftUI.VerticalDirection.Set.up.getter : SwiftUI.VerticalDirection.Set	missing export
+SwiftUI	weak	_$s7SwiftUI17VerticalDirectionO3SetV4downAEvgZ	static SwiftUI.VerticalDirection.Set.down.getter : SwiftUI.VerticalDirection.Set	missing export
+SwiftUI	strong	_$s7SwiftUI18LocalizedStringKeyV0D13InterpolationV06appendF0_9specifieryx_SStAA18_FormatSpecifiableRzlF	SwiftUI.LocalizedStringKey.StringInterpolation.appendInterpolation<A where A: SwiftUI._FormatSpecifiable>(_: A, specifier: Swift.String) -> ()	missing export
+SwiftUI	strong	_$s7SwiftUI18LocalizedStringKeyV0D13InterpolationV13appendLiteralyySSF	SwiftUI.LocalizedStringKey.StringInterpolation.appendLiteral(Swift.String) -> ()	missing export
+SwiftUI	strong	_$s7SwiftUI18LocalizedStringKeyV0D13InterpolationV15literalCapacity18interpolationCountAESi_SitcfC	SwiftUI.LocalizedStringKey.StringInterpolation.init(literalCapacity: Swift.Int, interpolationCount: Swift.Int) -> SwiftUI.LocalizedStringKey.StringInterpolation	missing export
+SwiftUI	strong	_$s7SwiftUI18LocalizedStringKeyV0D13InterpolationVMa	type metadata accessor for SwiftUI.LocalizedStringKey.StringInterpolation	missing export
+SwiftUI	strong	_$s7SwiftUI18LocalizedStringKeyV19stringInterpolationA2C0dG0V_tcfC	SwiftUI.LocalizedStringKey.init(stringInterpolation: SwiftUI.LocalizedStringKey.StringInterpolation) -> SwiftUI.LocalizedStringKey	missing export
+SwiftUI	strong	_$s7SwiftUI18RoundedCornerStyleO10continuousyA2CmFWC	enum case for SwiftUI.RoundedCornerStyle.continuous(SwiftUI.RoundedCornerStyle.Type) -> SwiftUI.RoundedCornerStyle	missing export
+SwiftUI	strong	_$s7SwiftUI18RoundedCornerStyleO2eeoiySbAC_ACtFZ	static SwiftUI.RoundedCornerStyle.== infix(SwiftUI.RoundedCornerStyle, SwiftUI.RoundedCornerStyle) -> Swift.Bool	missing export
+SwiftUI	strong	_$s7SwiftUI18RoundedCornerStyleO8circularyA2CmFWC	enum case for SwiftUI.RoundedCornerStyle.circular(SwiftUI.RoundedCornerStyle.Type) -> SwiftUI.RoundedCornerStyle	missing export
+SwiftUI	strong	_$s7SwiftUI18RoundedCornerStyleOMa	type metadata accessor for SwiftUI.RoundedCornerStyle	missing export
+SwiftUI	strong	_$s7SwiftUI18TransitionTraitKeyVMn	nominal type descriptor for SwiftUI.TransitionTraitKey	missing export
+SwiftUI	strong	_$s7SwiftUI18_AnimationModifierVMn	nominal type descriptor for SwiftUI._AnimationModifier	missing export
+SwiftUI	strong	_$s7SwiftUI18_AnimationModifierVyxGAA04ViewD0AAMc	protocol conformance descriptor for SwiftUI._AnimationModifier<A> : SwiftUI.ViewModifier in SwiftUI	missing export
+SwiftUI	strong	_$s7SwiftUI18_AspectRatioLayoutVAA12ViewModifierAAWP	protocol witness table for SwiftUI._AspectRatioLayout : SwiftUI.ViewModifier in SwiftUI	missing export
+SwiftUI	strong	_$s7SwiftUI18_AspectRatioLayoutVMn	nominal type descriptor for SwiftUI._AspectRatioLayout	missing export
+SwiftUI	strong	_$s7SwiftUI18_TaskValueModifierVMa	type metadata accessor for SwiftUI._TaskValueModifier	missing export
+SwiftUI	strong	_$s7SwiftUI18_TaskValueModifierVMn	nominal type descriptor for SwiftUI._TaskValueModifier	missing export
+SwiftUI	strong	_$s7SwiftUI18_TaskValueModifierVyxGAA04ViewE0AAMc	protocol conformance descriptor for SwiftUI._TaskValueModifier<A> : SwiftUI.ViewModifier in SwiftUI	missing export
+SwiftUI	strong	_$s7SwiftUI19AccessibilityTraitsV12isStaticTextACvgZ	static SwiftUI.AccessibilityTraits.isStaticText.getter : SwiftUI.AccessibilityTraits	missing export
+SwiftUI	strong	_$s7SwiftUI19AccessibilityTraitsV17updatesFrequentlyACvgZ	static SwiftUI.AccessibilityTraits.updatesFrequently.getter : SwiftUI.AccessibilityTraits	missing export
+SwiftUI	strong	_$s7SwiftUI19AccessibilityTraitsV8isButtonACvgZ	static SwiftUI.AccessibilityTraits.isButton.getter : SwiftUI.AccessibilityTraits	missing export
+SwiftUI	strong	_$s7SwiftUI19AccessibilityTraitsVMa	type metadata accessor for SwiftUI.AccessibilityTraits	missing export
+SwiftUI	weak	_$s7SwiftUI19ConcentricRectangleV7corners9isUniformAcA4EdgeOAAE6CornerO5StyleV_SbtcfC	SwiftUI.ConcentricRectangle.init(corners: (extension in SwiftUI):SwiftUI.Edge.Corner.Style, isUniform: Swift.Bool) -> SwiftUI.ConcentricRectangle	missing export
+SwiftUI	weak	_$s7SwiftUI19ConcentricRectangleVAA5ShapeAAMc	protocol conformance descriptor for SwiftUI.ConcentricRectangle : SwiftUI.Shape in SwiftUI	missing export
+SwiftUI	weak	_$s7SwiftUI19ConcentricRectangleVMa	type metadata accessor for SwiftUI.ConcentricRectangle	missing export
+SwiftUI	weak	_$s7SwiftUI19HorizontalDirectionO3SetV7leadingAEvgZ	static SwiftUI.HorizontalDirection.Set.leading.getter : SwiftUI.HorizontalDirection.Set	missing export
+SwiftUI	weak	_$s7SwiftUI19HorizontalDirectionO3SetV8trailingAEvgZ	static SwiftUI.HorizontalDirection.Set.trailing.getter : SwiftUI.HorizontalDirection.Set	missing export
+SwiftUI	strong	_$s7SwiftUI19NSViewRepresentableMp	protocol descriptor for SwiftUI.NSViewRepresentable	missing export
+SwiftUI	strong	_$s7SwiftUI19NSViewRepresentableP04makeC07context0C4TypeQzAA0cD7ContextVyxG_tFTq	method descriptor for SwiftUI.NSViewRepresentable.makeNSView(context: SwiftUI.NSViewRepresentableContext<A>) -> A.NSViewType	missing export
+SwiftUI	strong	_$s7SwiftUI19NSViewRepresentableP06updateC0_7contexty0C4TypeQz_AA0cD7ContextVyxGtFTq	method descriptor for SwiftUI.NSViewRepresentable.updateNSView(_: A.NSViewType, context: SwiftUI.NSViewRepresentableContext<A>) -> ()	missing export
+SwiftUI	strong	_$s7SwiftUI19NSViewRepresentableP09dismantleC0_11coordinatory0C4TypeQz_11CoordinatorQztFZTq	method descriptor for static SwiftUI.NSViewRepresentable.dismantleNSView(_: A.NSViewType, coordinator: A.Coordinator) -> ()	missing export
+SwiftUI	strong	_$s7SwiftUI19NSViewRepresentableP12sizeThatFits_6nsView7contextSo6CGSizeVSgAA08ProposedI4SizeV_0C4TypeQzAA0cD7ContextVyxGtFTq	method descriptor for SwiftUI.NSViewRepresentable.sizeThatFits(_: SwiftUI.ProposedViewSize, nsView: A.NSViewType, context: SwiftUI.NSViewRepresentableContext<A>) -> __C.CGSize?	missing export
+SwiftUI	strong	_$s7SwiftUI19NSViewRepresentableP14_layoutOptionsyAA013_PlatformViewd6LayoutF0V0C4TypeQzFZTq	method descriptor for static SwiftUI.NSViewRepresentable._layoutOptions(A.NSViewType) -> SwiftUI._PlatformViewRepresentableLayoutOptions	missing export
+SwiftUI	strong	_$s7SwiftUI19NSViewRepresentableP15makeCoordinator0F0QzyFTq	method descriptor for SwiftUI.NSViewRepresentable.makeCoordinator() -> A.Coordinator	missing export
+SwiftUI	strong	_$s7SwiftUI19NSViewRepresentableP19_identifiedViewTree2inAA011_IdentifiedfG0O0C4TypeQz_tFTq	method descriptor for SwiftUI.NSViewRepresentable._identifiedViewTree(in: A.NSViewType) -> SwiftUI._IdentifiedViewTree	missing export
+SwiftUI	strong	_$s7SwiftUI19NSViewRepresentableP21_overrideLayoutTraits_3foryAA01_fG0Vz_0C4TypeQztFTq	method descriptor for SwiftUI.NSViewRepresentable._overrideLayoutTraits(_: inout SwiftUI._LayoutTraits, for: A.NSViewType) -> ()	missing export
+SwiftUI	strong	_$s7SwiftUI19NSViewRepresentableP21_overrideSizeThatFits_2in6nsViewySo6CGSizeVz_AA09_ProposedF0V0C4TypeQztFTq	method descriptor for SwiftUI.NSViewRepresentable._overrideSizeThatFits(_: inout __C.CGSize, in: SwiftUI._ProposedSize, nsView: A.NSViewType) -> ()	missing export
+SwiftUI	strong	_$s7SwiftUI19NSViewRepresentableP24_modifyBridgedViewInputsyyAA01_gH0VzFZTq	method descriptor for static SwiftUI.NSViewRepresentable._modifyBridgedViewInputs(inout SwiftUI._ViewInputs) -> ()	missing export
+SwiftUI	strong	_$s7SwiftUI19NSViewRepresentableP35_invalidatesSizeOnConstraintChangesSbvgZTq	method descriptor for static SwiftUI.NSViewRepresentable._invalidatesSizeOnConstraintChanges.getter : Swift.Bool	missing export
+SwiftUI	strong	_$s7SwiftUI19NSViewRepresentablePAA4ViewTb	base conformance descriptor for SwiftUI.NSViewRepresentable: SwiftUI.View	missing export
+SwiftUI	strong	_$s7SwiftUI19NSViewRepresentablePAAE09dismantleC0_11coordinatory0C4TypeQz_11CoordinatorQztFZ	static (extension in SwiftUI):SwiftUI.NSViewRepresentable.dismantleNSView(_: A.NSViewType, coordinator: A.Coordinator) -> ()	missing export
+SwiftUI	strong	_$s7SwiftUI19NSViewRepresentablePAAE12sizeThatFits_6nsView7contextSo6CGSizeVSgAA08ProposedI4SizeV_0C4TypeQzAA0cD7ContextVyxGtF	(extension in SwiftUI):SwiftUI.NSViewRepresentable.sizeThatFits(_: SwiftUI.ProposedViewSize, nsView: A.NSViewType, context: SwiftUI.NSViewRepresentableContext<A>) -> __C.CGSize?	missing export
+SwiftUI	strong	_$s7SwiftUI19NSViewRepresentablePAAE13_makeViewList4view6inputsAA01_fG7OutputsVAA11_GraphValueVyxG_AA01_fG6InputsVtFZ	static (extension in SwiftUI):SwiftUI.NSViewRepresentable._makeViewList(view: SwiftUI._GraphValue<A>, inputs: SwiftUI._ViewListInputs) -> SwiftUI._ViewListOutputs	missing export
+SwiftUI	strong	_$s7SwiftUI19NSViewRepresentablePAAE14_layoutOptionsyAA013_PlatformViewd6LayoutF0V0C4TypeQzFZ	static (extension in SwiftUI):SwiftUI.NSViewRepresentable._layoutOptions(A.NSViewType) -> SwiftUI._PlatformViewRepresentableLayoutOptions	missing export
+SwiftUI	strong	_$s7SwiftUI19NSViewRepresentablePAAE19_identifiedViewTree2inAA011_IdentifiedfG0O0C4TypeQz_tF	(extension in SwiftUI):SwiftUI.NSViewRepresentable._identifiedViewTree(in: A.NSViewType) -> SwiftUI._IdentifiedViewTree	missing export
+SwiftUI	strong	_$s7SwiftUI19NSViewRepresentablePAAE21_overrideLayoutTraits_3foryAA01_fG0Vz_0C4TypeQztF	(extension in SwiftUI):SwiftUI.NSViewRepresentable._overrideLayoutTraits(_: inout SwiftUI._LayoutTraits, for: A.NSViewType) -> ()	missing export
+SwiftUI	strong	_$s7SwiftUI19NSViewRepresentablePAAE21_overrideSizeThatFits_2in6nsViewySo6CGSizeVz_AA09_ProposedF0V0C4TypeQztF	(extension in SwiftUI):SwiftUI.NSViewRepresentable._overrideSizeThatFits(_: inout __C.CGSize, in: SwiftUI._ProposedSize, nsView: A.NSViewType) -> ()	missing export
+SwiftUI	strong	_$s7SwiftUI19NSViewRepresentablePAAE24_modifyBridgedViewInputsyyAA01_gH0VzFZ	static (extension in SwiftUI):SwiftUI.NSViewRepresentable._modifyBridgedViewInputs(inout SwiftUI._ViewInputs) -> ()	missing export
+SwiftUI	strong	_$s7SwiftUI19NSViewRepresentablePAAE35_invalidatesSizeOnConstraintChangesSbvgZ	static (extension in SwiftUI):SwiftUI.NSViewRepresentable._invalidatesSizeOnConstraintChanges.getter : Swift.Bool	missing export
+SwiftUI	strong	_$s7SwiftUI19NSViewRepresentablePAAE4bodys5NeverOvg	(extension in SwiftUI):SwiftUI.NSViewRepresentable.body.getter : Swift.Never	missing export
+SwiftUI	strong	_$s7SwiftUI19NSViewRepresentablePAAE9_makeView4view6inputsAA01_F7OutputsVAA11_GraphValueVyxG_AA01_F6InputsVtFZ	static (extension in SwiftUI):SwiftUI.NSViewRepresentable._makeView(view: SwiftUI._GraphValue<A>, inputs: SwiftUI._ViewInputs) -> SwiftUI._ViewOutputs	missing export
+SwiftUI	strong	_$s7SwiftUI19NSViewRepresentablePAAyt11CoordinatorRtzrlE04makeE0yyF	(extension in SwiftUI):SwiftUI.NSViewRepresentable< where A.Coordinator == ()>.makeCoordinator() -> ()	missing export
+SwiftUI	strong	_$s7SwiftUI19PlainTextFieldStyleVAA0deF0AAMc	protocol conformance descriptor for SwiftUI.PlainTextFieldStyle : SwiftUI.TextFieldStyle in SwiftUI	missing export
+SwiftUI	strong	_$s7SwiftUI19PlainTextFieldStyleVACycfC	SwiftUI.PlainTextFieldStyle.init() -> SwiftUI.PlainTextFieldStyle	missing export
+SwiftUI	strong	_$s7SwiftUI19PlainTextFieldStyleVMa	type metadata accessor for SwiftUI.PlainTextFieldStyle	missing export
+SwiftUI	strong	_$s7SwiftUI19PlainTextFieldStyleVMn	nominal type descriptor for SwiftUI.PlainTextFieldStyle	missing export
+SwiftUI	strong	_$s7SwiftUI19_BackgroundModifierVMn	nominal type descriptor for SwiftUI._BackgroundModifier	missing export
+SwiftUI	strong	_$s7SwiftUI19_BackgroundModifierVyxGAA04ViewD0AAMc	protocol conformance descriptor for SwiftUI._BackgroundModifier<A> : SwiftUI.ViewModifier in SwiftUI	missing export
+SwiftUI	strong	_$s7SwiftUI19_ConditionalContentVyxq_GAA4ViewA2aERzAaER_rlMc	protocol conformance descriptor for < where A: SwiftUI.View, B: SwiftUI.View> SwiftUI._ConditionalContent<A, B> : SwiftUI.View in SwiftUI	missing export
+SwiftUI	weak	_$s7SwiftUI19_TaskValueModifier2V2id4name18executorPreference8priority6actionACyxGx_SSSch_pSgScPyyYaYAcntcfC	SwiftUI._TaskValueModifier2.init(id: A, name: Swift.String, executorPreference: Swift.TaskExecutor?, priority: Swift.TaskPriority, action: __owned @isolated(any) () async -> ()) -> SwiftUI._TaskValueModifier2<A>	missing export
+SwiftUI	weak	_$s7SwiftUI19_TaskValueModifier2VMa	type metadata accessor for SwiftUI._TaskValueModifier2	missing export
+SwiftUI	weak	_$s7SwiftUI19_TaskValueModifier2VMn	nominal type descriptor for SwiftUI._TaskValueModifier2	missing export
+SwiftUI	weak	_$s7SwiftUI19_TaskValueModifier2VyxGAA12ViewModifierAAMc	protocol conformance descriptor for SwiftUI._TaskValueModifier2<A> : SwiftUI.ViewModifier in SwiftUI	missing export
+SwiftUI	strong	_$s7SwiftUI20MoveCommandDirectionO2upyA2CmFWC	enum case for SwiftUI.MoveCommandDirection.up(SwiftUI.MoveCommandDirection.Type) -> SwiftUI.MoveCommandDirection	missing export
+SwiftUI	strong	_$s7SwiftUI20MoveCommandDirectionO4downyA2CmFWC	enum case for SwiftUI.MoveCommandDirection.down(SwiftUI.MoveCommandDirection.Type) -> SwiftUI.MoveCommandDirection	missing export
+SwiftUI	strong	_$s7SwiftUI20MoveCommandDirectionOMa	type metadata accessor for SwiftUI.MoveCommandDirection	missing export
+SwiftUI	strong	_$s7SwiftUI20MoveCommandDirectionOMn	nominal type descriptor for SwiftUI.MoveCommandDirection	missing export
+SwiftUI	strong	_$s7SwiftUI20RectangleCornerRadiiV7topLeft0F5Right06bottomH00iG0AC12CoreGraphics7CGFloatV_A3JtcfC	SwiftUI.RectangleCornerRadii.init(topLeft: CoreGraphics.CGFloat, topRight: CoreGraphics.CGFloat, bottomRight: CoreGraphics.CGFloat, bottomLeft: CoreGraphics.CGFloat) -> SwiftUI.RectangleCornerRadii	missing export
+SwiftUI	strong	_$s7SwiftUI20_HoverRegionModifierVAA04ViewE0AAMc	protocol conformance descriptor for SwiftUI._HoverRegionModifier : SwiftUI.ViewModifier in SwiftUI	missing export
+SwiftUI	strong	_$s7SwiftUI20_HoverRegionModifierVMn	nominal type descriptor for SwiftUI._HoverRegionModifier	missing export
+SwiftUI	strong	_$s7SwiftUI20_HoverRegionModifierVN	type metadata for SwiftUI._HoverRegionModifier	missing export
+SwiftUI	strong	_$s7SwiftUI20_ValueActionModifierVMn	nominal type descriptor for SwiftUI._ValueActionModifier	missing export
+SwiftUI	strong	_$s7SwiftUI20_ValueActionModifierVyxGAA04ViewE0AAMc	protocol conformance descriptor for SwiftUI._ValueActionModifier<A> : SwiftUI.ViewModifier in SwiftUI	missing export
+SwiftUI	strong	_$s7SwiftUI21_ContentShapeModifierVMn	nominal type descriptor for SwiftUI._ContentShapeModifier	missing export
+SwiftUI	strong	_$s7SwiftUI21_ContentShapeModifierVyxGAA04ViewE0AAMc	protocol conformance descriptor for SwiftUI._ContentShapeModifier<A> : SwiftUI.ViewModifier in SwiftUI	missing export
+SwiftUI	strong	_$s7SwiftUI21_TraitWritingModifierVMn	nominal type descriptor for SwiftUI._TraitWritingModifier	missing export
+SwiftUI	strong	_$s7SwiftUI21_TraitWritingModifierVyxGAA04ViewE0AAMc	protocol conformance descriptor for SwiftUI._TraitWritingModifier<A> : SwiftUI.ViewModifier in SwiftUI	missing export
+SwiftUI	strong	_$s7SwiftUI22HierarchicalShapeStyleV7primaryACvgZ	static SwiftUI.HierarchicalShapeStyle.primary.getter : SwiftUI.HierarchicalShapeStyle	missing export
+SwiftUI	strong	_$s7SwiftUI22HierarchicalShapeStyleV8tertiaryACvgZ	static SwiftUI.HierarchicalShapeStyle.tertiary.getter : SwiftUI.HierarchicalShapeStyle	missing export
+SwiftUI	strong	_$s7SwiftUI22HierarchicalShapeStyleV9secondaryACvgZ	static SwiftUI.HierarchicalShapeStyle.secondary.getter : SwiftUI.HierarchicalShapeStyle	missing export
+SwiftUI	strong	_$s7SwiftUI22HierarchicalShapeStyleVMn	nominal type descriptor for SwiftUI.HierarchicalShapeStyle	missing export
+SwiftUI	strong	_$s7SwiftUI22UnevenRoundedRectangleVMa	type metadata accessor for SwiftUI.UnevenRoundedRectangle	missing export
+SwiftUI	strong	_$s7SwiftUI22UnevenRoundedRectangleVMn	nominal type descriptor for SwiftUI.UnevenRoundedRectangle	missing export
+SwiftUI	strong	_$s7SwiftUI23PopoverAttachmentAnchorO4rectyAcA0E0V6SourceVySo6CGRectV_GcACmFWC	enum case for SwiftUI.PopoverAttachmentAnchor.rect(SwiftUI.PopoverAttachmentAnchor.Type) -> (SwiftUI.Anchor<__C.CGRect>.Source) -> SwiftUI.PopoverAttachmentAnchor	missing export
+SwiftUI	strong	_$s7SwiftUI23PopoverAttachmentAnchorOMa	type metadata accessor for SwiftUI.PopoverAttachmentAnchor	missing export
+SwiftUI	strong	_$s7SwiftUI23_CompositingGroupEffectVMn	nominal type descriptor for SwiftUI._CompositingGroupEffect	missing export
+SwiftUI	strong	_$s7SwiftUI24ButtonStyleConfigurationV5LabelVAA4ViewAAMc	protocol conformance descriptor for SwiftUI.ButtonStyleConfiguration.Label : SwiftUI.View in SwiftUI	missing export
+SwiftUI	strong	_$s7SwiftUI24ButtonStyleConfigurationV5LabelVMa	type metadata accessor for SwiftUI.ButtonStyleConfiguration.Label	missing export
+SwiftUI	strong	_$s7SwiftUI24ButtonStyleConfigurationV5LabelVMn	nominal type descriptor for SwiftUI.ButtonStyleConfiguration.Label	missing export
+SwiftUI	strong	_$s7SwiftUI24ButtonStyleConfigurationV5labelAC5LabelVvg	SwiftUI.ButtonStyleConfiguration.label.getter : SwiftUI.ButtonStyleConfiguration.Label	missing export
+SwiftUI	strong	_$s7SwiftUI24ButtonStyleConfigurationV9isPressedSbvg	SwiftUI.ButtonStyleConfiguration.isPressed.getter : Swift.Bool	missing export
+SwiftUI	strong	_$s7SwiftUI24EnabledTextSelectabilityVAA0dE0AAWP	protocol witness table for SwiftUI.EnabledTextSelectability : SwiftUI.TextSelectability in SwiftUI	missing export
+SwiftUI	strong	_$s7SwiftUI24EnabledTextSelectabilityVACycfC	SwiftUI.EnabledTextSelectability.init() -> SwiftUI.EnabledTextSelectability	missing export
+SwiftUI	strong	_$s7SwiftUI24EnabledTextSelectabilityVMa	type metadata accessor for SwiftUI.EnabledTextSelectability	missing export
+SwiftUI	strong	_$s7SwiftUI24EnabledTextSelectabilityVMn	nominal type descriptor for SwiftUI.EnabledTextSelectability	missing export
+SwiftUI	strong	_$s7SwiftUI24_BackgroundStyleModifierVMn	nominal type descriptor for SwiftUI._BackgroundStyleModifier	missing export
+SwiftUI	strong	_$s7SwiftUI24_BackgroundStyleModifierVyxGAA04ViewE0AAMc	protocol conformance descriptor for SwiftUI._BackgroundStyleModifier<A> : SwiftUI.ViewModifier in SwiftUI	missing export
+SwiftUI	strong	_$s7SwiftUI24_ForegroundStyleModifierVMn	nominal type descriptor for SwiftUI._ForegroundStyleModifier	missing export
+SwiftUI	strong	_$s7SwiftUI24_ForegroundStyleModifierVyxGAA04ViewE0AAMc	protocol conformance descriptor for SwiftUI._ForegroundStyleModifier<A> : SwiftUI.ViewModifier in SwiftUI	missing export
+SwiftUI	strong	_$s7SwiftUI25AnimationTimelineScheduleV15minimumInterval6pausedACSdSg_SbtcfC	SwiftUI.AnimationTimelineSchedule.init(minimumInterval: Swift.Double?, paused: Swift.Bool) -> SwiftUI.AnimationTimelineSchedule	missing export
+SwiftUI	strong	_$s7SwiftUI25AnimationTimelineScheduleVAA0dE0AAMc	protocol conformance descriptor for SwiftUI.AnimationTimelineSchedule : SwiftUI.TimelineSchedule in SwiftUI	missing export
+SwiftUI	strong	_$s7SwiftUI25AnimationTimelineScheduleVMa	type metadata accessor for SwiftUI.AnimationTimelineSchedule	missing export
+SwiftUI	strong	_$s7SwiftUI25AnimationTimelineScheduleVMn	nominal type descriptor for SwiftUI.AnimationTimelineSchedule	missing export
+SwiftUI	strong	_$s7SwiftUI25_AllowsHitTestingModifierVAA04ViewF0AAWP	protocol witness table for SwiftUI._AllowsHitTestingModifier : SwiftUI.ViewModifier in SwiftUI	missing export
+SwiftUI	strong	_$s7SwiftUI25_AllowsHitTestingModifierVMn	nominal type descriptor for SwiftUI._AllowsHitTestingModifier	missing export
+SwiftUI	strong	_$s7SwiftUI25_AppearanceActionModifierVAA04ViewE0AAWP	protocol witness table for SwiftUI._AppearanceActionModifier : SwiftUI.ViewModifier in SwiftUI	missing export
+SwiftUI	strong	_$s7SwiftUI25_AppearanceActionModifierVMn	nominal type descriptor for SwiftUI._AppearanceActionModifier	missing export
+SwiftUI	strong	_$s7SwiftUI25_PreferenceActionModifierVMn	nominal type descriptor for SwiftUI._PreferenceActionModifier	missing export
+SwiftUI	strong	_$s7SwiftUI25_PreferenceActionModifierVyxGAA04ViewE0AAMc	protocol conformance descriptor for SwiftUI._PreferenceActionModifier<A> : SwiftUI.ViewModifier in SwiftUI	missing export
+SwiftUI	strong	_$s7SwiftUI26AccessibilityChildBehaviorV6ignoreACvgZ	static SwiftUI.AccessibilityChildBehavior.ignore.getter : SwiftUI.AccessibilityChildBehavior	missing export
+SwiftUI	strong	_$s7SwiftUI26AccessibilityChildBehaviorV7combineACvgZ	static SwiftUI.AccessibilityChildBehavior.combine.getter : SwiftUI.AccessibilityChildBehavior	missing export
+SwiftUI	strong	_$s7SwiftUI26AccessibilityChildBehaviorV7containACvgZ	static SwiftUI.AccessibilityChildBehavior.contain.getter : SwiftUI.AccessibilityChildBehavior	missing export
+SwiftUI	strong	_$s7SwiftUI26AccessibilityChildBehaviorVMa	type metadata accessor for SwiftUI.AccessibilityChildBehavior	missing export
+SwiftUI	strong	_$s7SwiftUI26_PreferenceWritingModifierVMn	nominal type descriptor for SwiftUI._PreferenceWritingModifier	missing export
+SwiftUI	strong	_$s7SwiftUI26_PreferenceWritingModifierVyxGAA04ViewE0AAMc	protocol conformance descriptor for SwiftUI._PreferenceWritingModifier<A> : SwiftUI.ViewModifier in SwiftUI	missing export
+SwiftUI	strong	_$s7SwiftUI27EveryMinuteTimelineScheduleVMn	nominal type descriptor for SwiftUI.EveryMinuteTimelineSchedule	missing export
+SwiftUI	strong	_$s7SwiftUI28BorderedProminentButtonStyleVAA09PrimitiveeF0AAMc	protocol conformance descriptor for SwiftUI.BorderedProminentButtonStyle : SwiftUI.PrimitiveButtonStyle in SwiftUI	missing export
+SwiftUI	strong	_$s7SwiftUI28BorderedProminentButtonStyleVACycfC	SwiftUI.BorderedProminentButtonStyle.init() -> SwiftUI.BorderedProminentButtonStyle	missing export
+SwiftUI	strong	_$s7SwiftUI28BorderedProminentButtonStyleVMa	type metadata accessor for SwiftUI.BorderedProminentButtonStyle	missing export
+SwiftUI	strong	_$s7SwiftUI28BorderedProminentButtonStyleVMn	nominal type descriptor for SwiftUI.BorderedProminentButtonStyle	missing export
+SwiftUI	strong	_$s7SwiftUI30_EnvironmentKeyWritingModifierVMn	nominal type descriptor for SwiftUI._EnvironmentKeyWritingModifier	missing export
+SwiftUI	strong	_$s7SwiftUI30_EnvironmentKeyWritingModifierVyxGAA04ViewF0AAMc	protocol conformance descriptor for SwiftUI._EnvironmentKeyWritingModifier<A> : SwiftUI.ViewModifier in SwiftUI	missing export
+SwiftUI	strong	_$s7SwiftUI30_SafeAreaRegionsIgnoringLayoutVMn	nominal type descriptor for SwiftUI._SafeAreaRegionsIgnoringLayout	missing export
+SwiftUI	strong	_$s7SwiftUI31AccessibilityAttachmentModifierVAA04ViewE0AAMc	protocol conformance descriptor for SwiftUI.AccessibilityAttachmentModifier : SwiftUI.ViewModifier in SwiftUI	missing export
+SwiftUI	strong	_$s7SwiftUI31AccessibilityAttachmentModifierVMa	type metadata accessor for SwiftUI.AccessibilityAttachmentModifier	missing export
+SwiftUI	strong	_$s7SwiftUI31AccessibilityAttachmentModifierVMn	nominal type descriptor for SwiftUI.AccessibilityAttachmentModifier	missing export
+SwiftUI	strong	_$s7SwiftUI32AccessibilityAdjustmentDirectionO9decrementyA2CmFWC	enum case for SwiftUI.AccessibilityAdjustmentDirection.decrement(SwiftUI.AccessibilityAdjustmentDirection.Type) -> SwiftUI.AccessibilityAdjustmentDirection	missing export
+SwiftUI	strong	_$s7SwiftUI32AccessibilityAdjustmentDirectionO9incrementyA2CmFWC	enum case for SwiftUI.AccessibilityAdjustmentDirection.increment(SwiftUI.AccessibilityAdjustmentDirection.Type) -> SwiftUI.AccessibilityAdjustmentDirection	missing export
+SwiftUI	strong	_$s7SwiftUI32AccessibilityAdjustmentDirectionOMa	type metadata accessor for SwiftUI.AccessibilityAdjustmentDirection	missing export
+SwiftUI	strong	_$s7SwiftUI3LogO013runtimeIssuesC0So9OS_os_logCvgZ	static SwiftUI.Log.runtimeIssuesLog.getter : __C.OS_os_log	missing export
+SwiftUI	strong	_$s7SwiftUI4AxisO3SetV8verticalAEvgZ	static SwiftUI.Axis.Set.vertical.getter : SwiftUI.Axis.Set	missing export
+SwiftUI	strong	_$s7SwiftUI4EdgeO3SetV10horizontalAEvgZ	static SwiftUI.Edge.Set.horizontal.getter : SwiftUI.Edge.Set	missing export
+SwiftUI	strong	_$s7SwiftUI4EdgeO3SetV3allAEvgZ	static SwiftUI.Edge.Set.all.getter : SwiftUI.Edge.Set	missing export
+SwiftUI	strong	_$s7SwiftUI4EdgeO3SetV3topAEvgZ	static SwiftUI.Edge.Set.top.getter : SwiftUI.Edge.Set	missing export
+SwiftUI	strong	_$s7SwiftUI4EdgeO3SetV6bottomAEvgZ	static SwiftUI.Edge.Set.bottom.getter : SwiftUI.Edge.Set	missing export
+SwiftUI	strong	_$s7SwiftUI4EdgeO3SetV7leadingAEvgZ	static SwiftUI.Edge.Set.leading.getter : SwiftUI.Edge.Set	missing export
+SwiftUI	strong	_$s7SwiftUI4EdgeO3SetV8rawValueAEs4Int8V_tcfC	SwiftUI.Edge.Set.init(rawValue: Swift.Int8) -> SwiftUI.Edge.Set	missing export
+SwiftUI	strong	_$s7SwiftUI4EdgeO3SetV8trailingAEvgZ	static SwiftUI.Edge.Set.trailing.getter : SwiftUI.Edge.Set	missing export
+SwiftUI	strong	_$s7SwiftUI4EdgeO3SetV8verticalAEvgZ	static SwiftUI.Edge.Set.vertical.getter : SwiftUI.Edge.Set	missing export
+SwiftUI	strong	_$s7SwiftUI4EdgeO3SetVyAeCcfC	SwiftUI.Edge.Set.init(SwiftUI.Edge) -> SwiftUI.Edge.Set	missing export
+SwiftUI	weak	_$s7SwiftUI4EdgeOAAE6CornerO5StyleV10concentric7minimumA2GSg_tFZ	static (extension in SwiftUI):SwiftUI.Edge.Corner.Style.concentric(minimum: (extension in SwiftUI):SwiftUI.Edge.Corner.Style?) -> (extension in SwiftUI):SwiftUI.Edge.Corner.Style	missing export
+SwiftUI	weak	_$s7SwiftUI4EdgeOAAE6CornerO5StyleV14integerLiteralAGSi_tcfC	(extension in SwiftUI):SwiftUI.Edge.Corner.Style.init(integerLiteral: Swift.Int) -> (extension in SwiftUI):SwiftUI.Edge.Corner.Style	missing export
+SwiftUI	weak	_$s7SwiftUI4EdgeOAAE6CornerO5StyleVMa	type metadata accessor for (extension in SwiftUI):SwiftUI.Edge.Corner.Style	missing export
+SwiftUI	weak	_$s7SwiftUI4EdgeOAAE6CornerO5StyleVMn	nominal type descriptor for (extension in SwiftUI):SwiftUI.Edge.Corner.Style	missing export
+SwiftUI	strong	_$s7SwiftUI4FontV10monospacedACyF	SwiftUI.Font.monospaced() -> SwiftUI.Font	missing export
+SwiftUI	strong	_$s7SwiftUI4FontV11subheadlineACvgZ	static SwiftUI.Font.subheadline.getter : SwiftUI.Font	missing export
+SwiftUI	strong	_$s7SwiftUI4FontV4bodyACvgZ	static SwiftUI.Font.body.getter : SwiftUI.Font	missing export
+SwiftUI	strong	_$s7SwiftUI4FontV4boldACyF	SwiftUI.Font.bold() -> SwiftUI.Font	missing export
+SwiftUI	strong	_$s7SwiftUI4FontV5titleACvgZ	static SwiftUI.Font.title.getter : SwiftUI.Font	missing export
+SwiftUI	strong	_$s7SwiftUI4FontV6DesignO10monospacedyA2EmFWC	enum case for SwiftUI.Font.Design.monospaced(SwiftUI.Font.Design.Type) -> SwiftUI.Font.Design	missing export
+SwiftUI	strong	_$s7SwiftUI4FontV6DesignO7roundedyA2EmFWC	enum case for SwiftUI.Font.Design.rounded(SwiftUI.Font.Design.Type) -> SwiftUI.Font.Design	missing export
+SwiftUI	strong	_$s7SwiftUI4FontV6DesignOMa	type metadata accessor for SwiftUI.Font.Design	missing export
+SwiftUI	strong	_$s7SwiftUI4FontV6DesignOMn	nominal type descriptor for SwiftUI.Font.Design	missing export
+SwiftUI	strong	_$s7SwiftUI4FontV6WeightV5lightAEvgZ	static SwiftUI.Font.Weight.light.getter : SwiftUI.Font.Weight	missing export
+SwiftUI	strong	_$s7SwiftUI4FontV6WeightV6mediumAEvgZ	static SwiftUI.Font.Weight.medium.getter : SwiftUI.Font.Weight	missing export
+SwiftUI	strong	_$s7SwiftUI4FontV6WeightV7regularAEvgZ	static SwiftUI.Font.Weight.regular.getter : SwiftUI.Font.Weight	missing export
+SwiftUI	strong	_$s7SwiftUI4FontV6WeightV8semiboldAEvgZ	static SwiftUI.Font.Weight.semibold.getter : SwiftUI.Font.Weight	missing export
+SwiftUI	strong	_$s7SwiftUI4FontV6system4size6weight6designAC12CoreGraphics7CGFloatV_AC6WeightVSgAC6DesignOSgtFZ	static SwiftUI.Font.system(size: CoreGraphics.CGFloat, weight: SwiftUI.Font.Weight?, design: SwiftUI.Font.Design?) -> SwiftUI.Font	missing export
+SwiftUI	strong	_$s7SwiftUI4FontV6system_6design6weightA2C9TextStyleO_AC6DesignOSgAC6WeightVSgtFZ	static SwiftUI.Font.system(_: SwiftUI.Font.TextStyle, design: SwiftUI.Font.Design?, weight: SwiftUI.Font.Weight?) -> SwiftUI.Font	missing export
+SwiftUI	strong	_$s7SwiftUI4FontV6weightyA2C6WeightVF	SwiftUI.Font.weight(SwiftUI.Font.Weight) -> SwiftUI.Font	missing export
+SwiftUI	strong	_$s7SwiftUI4FontV7calloutACvgZ	static SwiftUI.Font.callout.getter : SwiftUI.Font	missing export
+SwiftUI	strong	_$s7SwiftUI4FontV7captionACvgZ	static SwiftUI.Font.caption.getter : SwiftUI.Font	missing export
+SwiftUI	strong	_$s7SwiftUI4FontV8caption2ACvgZ	static SwiftUI.Font.caption2.getter : SwiftUI.Font	missing export
+SwiftUI	strong	_$s7SwiftUI4FontV8headlineACvgZ	static SwiftUI.Font.headline.getter : SwiftUI.Font	missing export
+SwiftUI	strong	_$s7SwiftUI4FontV9TextStyleO4bodyyA2EmFWC	enum case for SwiftUI.Font.TextStyle.body(SwiftUI.Font.TextStyle.Type) -> SwiftUI.Font.TextStyle	missing export
+SwiftUI	strong	_$s7SwiftUI4FontV9TextStyleOMa	type metadata accessor for SwiftUI.Font.TextStyle	missing export
+SwiftUI	strong	_$s7SwiftUI4FontVMn	nominal type descriptor for SwiftUI.Font	missing export
+SwiftUI	strong	_$s7SwiftUI4FontVyACSo9CTFontRefacfC	SwiftUI.Font.init(__C.CTFontRef) -> SwiftUI.Font	missing export
+SwiftUI	strong	_$s7SwiftUI4LinkV11destination5labelACyxG10Foundation3URLV_xyXEtcfC	SwiftUI.Link.init(destination: Foundation.URL, label: () -> A) -> SwiftUI.Link<A>	missing export
+SwiftUI	strong	_$s7SwiftUI4LinkVMn	nominal type descriptor for SwiftUI.Link	missing export
+SwiftUI	strong	_$s7SwiftUI4LinkVyxGAA4ViewAAMc	protocol conformance descriptor for SwiftUI.Link<A> : SwiftUI.View in SwiftUI	missing export
+SwiftUI	strong	_$s7SwiftUI4TextV10fontWeightyAcA4FontV0E0VSgF	SwiftUI.Text.fontWeight(SwiftUI.Font.Weight?) -> SwiftUI.Text	missing export
+SwiftUI	strong	_$s7SwiftUI4TextV14TruncationModeO4tailyA2EmFWC	enum case for SwiftUI.Text.TruncationMode.tail(SwiftUI.Text.TruncationMode.Type) -> SwiftUI.Text.TruncationMode	missing export
+SwiftUI	strong	_$s7SwiftUI4TextV14TruncationModeO6middleyA2EmFWC	enum case for SwiftUI.Text.TruncationMode.middle(SwiftUI.Text.TruncationMode.Type) -> SwiftUI.Text.TruncationMode	missing export
+SwiftUI	strong	_$s7SwiftUI4TextV14TruncationModeOMa	type metadata accessor for SwiftUI.Text.TruncationMode	missing export
+SwiftUI	strong	_$s7SwiftUI4TextV14TruncationModeOMn	nominal type descriptor for SwiftUI.Text.TruncationMode	missing export
+SwiftUI	strong	_$s7SwiftUI4TextV15foregroundColoryAcA0E0VSgF	SwiftUI.Text.foregroundColor(SwiftUI.Color?) -> SwiftUI.Text	missing export
+SwiftUI	strong	_$s7SwiftUI4TextV15monospacedDigitACyF	SwiftUI.Text.monospacedDigit() -> SwiftUI.Text	missing export
+SwiftUI	strong	_$s7SwiftUI4TextV4boldACyF	SwiftUI.Text.bold() -> SwiftUI.Text	missing export
+SwiftUI	strong	_$s7SwiftUI4TextV4fontyAcA4FontVSgF	SwiftUI.Text.font(SwiftUI.Font?) -> SwiftUI.Text	missing export
+SwiftUI	strong	_$s7SwiftUI4TextV_9tableName6bundle7commentAcA18LocalizedStringKeyV_SSSgSo8NSBundleCSgs06StaticI0VSgtcfC	SwiftUI.Text.init(_: SwiftUI.LocalizedStringKey, tableName: Swift.String?, bundle: __C.NSBundle?, comment: Swift.StaticString?) -> SwiftUI.Text	missing export
+SwiftUI	strong	_$s7SwiftUI4TextVyAC10Foundation16AttributedStringVcfC	SwiftUI.Text.init(Foundation.AttributedString) -> SwiftUI.Text	missing export
+SwiftUI	strong	_$s7SwiftUI4ViewP05_makeC04view6inputsAA01_C7OutputsVAA11_GraphValueVyxG_AA01_C6InputsVtFZTq	method descriptor for static SwiftUI.View._makeView(view: SwiftUI._GraphValue<A>, inputs: SwiftUI._ViewInputs) -> SwiftUI._ViewOutputs	missing export
+SwiftUI	strong	_$s7SwiftUI4ViewP05_makeC4List4view6inputsAA01_cE7OutputsVAA11_GraphValueVyxG_AA01_cE6InputsVtFZTq	method descriptor for static SwiftUI.View._makeViewList(view: SwiftUI._GraphValue<A>, inputs: SwiftUI._ViewListInputs) -> SwiftUI._ViewListOutputs	missing export
+SwiftUI	strong	_$s7SwiftUI4ViewP14_viewListCount6inputsSiSgAA01_ceF6InputsV_tFZTq	method descriptor for static SwiftUI.View._viewListCount(inputs: SwiftUI._ViewListCountInputs) -> Swift.Int?	missing export
+SwiftUI	strong	_$s7SwiftUI4ViewPAAE05_makeC04view6inputsAA01_C7OutputsVAA11_GraphValueVyxG_AA01_C6InputsVtFZ	static (extension in SwiftUI):SwiftUI.View._makeView(view: SwiftUI._GraphValue<A>, inputs: SwiftUI._ViewInputs) -> SwiftUI._ViewOutputs	missing export
+SwiftUI	strong	_$s7SwiftUI4ViewPAAE05_makeC4List4view6inputsAA01_cE7OutputsVAA11_GraphValueVyxG_AA01_cE6InputsVtFZ	static (extension in SwiftUI):SwiftUI.View._makeViewList(view: SwiftUI._GraphValue<A>, inputs: SwiftUI._ViewListInputs) -> SwiftUI._ViewListOutputs	missing export
+SwiftUI	strong	_$s7SwiftUI4ViewPAAE10monospacedyQrSbF	(extension in SwiftUI):SwiftUI.View.monospaced(Swift.Bool) -> some	missing export
+SwiftUI	strong	_$s7SwiftUI4ViewPAAE10monospacedyQrSbFQOMQ	opaque type descriptor for <<opaque return type of (extension in SwiftUI):SwiftUI.View.monospaced(Swift.Bool) -> some>>	missing export
+SwiftUI	weak	_$s7SwiftUI4ViewPAAE10onKeyPress_6phases6actionQrAA0E10EquivalentV_AA0eF0V6PhasesVAJ6ResultOAJctF	(extension in SwiftUI):SwiftUI.View.onKeyPress(_: SwiftUI.KeyEquivalent, phases: SwiftUI.KeyPress.Phases, action: (SwiftUI.KeyPress) -> SwiftUI.KeyPress.Result) -> some	missing export
+SwiftUI	weak	_$s7SwiftUI4ViewPAAE10onKeyPress_6phases6actionQrAA0E10EquivalentV_AA0eF0V6PhasesVAJ6ResultOAJctFQOMQ	opaque type descriptor for <<opaque return type of (extension in SwiftUI):SwiftUI.View.onKeyPress(_: SwiftUI.KeyEquivalent, phases: SwiftUI.KeyPress.Phases, action: (SwiftUI.KeyPress) -> SwiftUI.KeyPress.Result) -> some>>	missing export
+SwiftUI	strong	_$s7SwiftUI4ViewPAAE11buttonStyleyQrqd__AA015PrimitiveButtonE0Rd__lF	(extension in SwiftUI):SwiftUI.View.buttonStyle<A where A1: SwiftUI.PrimitiveButtonStyle>(A1) -> some	missing export
+SwiftUI	strong	_$s7SwiftUI4ViewPAAE11buttonStyleyQrqd__AA015PrimitiveButtonE0Rd__lFQOMQ	opaque type descriptor for <<opaque return type of (extension in SwiftUI):SwiftUI.View.buttonStyle<A where A1: SwiftUI.PrimitiveButtonStyle>(A1) -> some>>	missing export
+SwiftUI	strong	_$s7SwiftUI4ViewPAAE11buttonStyleyQrqd__AA06ButtonE0Rd__lF	(extension in SwiftUI):SwiftUI.View.buttonStyle<A where A1: SwiftUI.ButtonStyle>(A1) -> some	missing export
+SwiftUI	strong	_$s7SwiftUI4ViewPAAE11buttonStyleyQrqd__AA06ButtonE0Rd__lFQOMQ	opaque type descriptor for <<opaque return type of (extension in SwiftUI):SwiftUI.View.buttonStyle<A where A1: SwiftUI.ButtonStyle>(A1) -> some>>	missing export
+SwiftUI	strong	_$s7SwiftUI4ViewPAAE11contextMenu9menuItemsQrqd__yXE_tAaBRd__lF	(extension in SwiftUI):SwiftUI.View.contextMenu<A where A1: SwiftUI.View>(menuItems: () -> A1) -> some	missing export
+SwiftUI	strong	_$s7SwiftUI4ViewPAAE11contextMenu9menuItemsQrqd__yXE_tAaBRd__lFQOMQ	opaque type descriptor for <<opaque return type of (extension in SwiftUI):SwiftUI.View.contextMenu<A where A1: SwiftUI.View>(menuItems: () -> A1) -> some>>	missing export
+SwiftUI	weak	_$s7SwiftUI4ViewPAAE11glassEffect_2inQrAA5GlassV_qd__tAA5ShapeRd__lF	(extension in SwiftUI):SwiftUI.View.glassEffect<A where A1: SwiftUI.Shape>(_: SwiftUI.Glass, in: A1) -> some	missing export
+SwiftUI	weak	_$s7SwiftUI4ViewPAAE11glassEffect_2inQrAA5GlassV_qd__tAA5ShapeRd__lFQOMQ	opaque type descriptor for <<opaque return type of (extension in SwiftUI):SwiftUI.View.glassEffect<A where A1: SwiftUI.Shape>(_: SwiftUI.Glass, in: A1) -> some>>	missing export
+SwiftUI	weak	_$s7SwiftUI4ViewPAAE11popoverCore11isPresented16attachmentAnchor10arrowEdges0F10Detachable7contentQrAA7BindingVySbG_AA017PopoverAttachmentI0OAA4EdgeO3SetVSgSbqd__yctAaBRd__lF	(extension in SwiftUI):SwiftUI.View.popoverCore<A where A1: SwiftUI.View>(isPresented: SwiftUI.Binding<Swift.Bool>, attachmentAnchor: SwiftUI.PopoverAttachmentAnchor, arrowEdges: SwiftUI.Edge.Set?, isDetachable: Swift.Bool, content: () -> A1) -> some	missing export
+SwiftUI	weak	_$s7SwiftUI4ViewPAAE11popoverCore11isPresented16attachmentAnchor10arrowEdges0F10Detachable7contentQrAA7BindingVySbG_AA017PopoverAttachmentI0OAA4EdgeO3SetVSgSbqd__yctAaBRd__lFQOMQ	opaque type descriptor for <<opaque return type of (extension in SwiftUI):SwiftUI.View.popoverCore<A where A1: SwiftUI.View>(isPresented: SwiftUI.Binding<Swift.Bool>, attachmentAnchor: SwiftUI.PopoverAttachmentAnchor, arrowEdges: SwiftUI.Edge.Set?, isDetachable: Swift.Bool, content: () -> A1) -> some>>	missing export
+SwiftUI	strong	_$s7SwiftUI4ViewPAAE12focusedValueyQrs15WritableKeyPathCyAA13FocusedValuesVqd__SgG_AItlF	(extension in SwiftUI):SwiftUI.View.focusedValue<A>(Swift.WritableKeyPath<SwiftUI.FocusedValues, A1?>, A1?) -> some	missing export
+SwiftUI	strong	_$s7SwiftUI4ViewPAAE12focusedValueyQrs15WritableKeyPathCyAA13FocusedValuesVqd__SgG_AItlFQOMQ	opaque type descriptor for <<opaque return type of (extension in SwiftUI):SwiftUI.View.focusedValue<A>(Swift.WritableKeyPath<SwiftUI.FocusedValues, A1?>, A1?) -> some>>	missing export
+SwiftUI	strong	_$s7SwiftUI4ViewPAAE12focusedValueyQrs15WritableKeyPathCyAA13FocusedValuesVqd__SgG_qd__tlF	(extension in SwiftUI):SwiftUI.View.focusedValue<A>(Swift.WritableKeyPath<SwiftUI.FocusedValues, A1?>, A1) -> some	missing export
+SwiftUI	strong	_$s7SwiftUI4ViewPAAE12focusedValueyQrs15WritableKeyPathCyAA13FocusedValuesVqd__SgG_qd__tlFQOMQ	opaque type descriptor for <<opaque return type of (extension in SwiftUI):SwiftUI.View.focusedValue<A>(Swift.WritableKeyPath<SwiftUI.FocusedValues, A1?>, A1) -> some>>	missing export
+SwiftUI	strong	_$s7SwiftUI4ViewPAAE12onTapGesture5count7performQrSi_yyctF	(extension in SwiftUI):SwiftUI.View.onTapGesture(count: Swift.Int, perform: () -> ()) -> some	missing export
+SwiftUI	strong	_$s7SwiftUI4ViewPAAE12onTapGesture5count7performQrSi_yyctFQOMQ	opaque type descriptor for <<opaque return type of (extension in SwiftUI):SwiftUI.View.onTapGesture(count: Swift.Int, perform: () -> ()) -> some>>	missing export
+SwiftUI	weak	_$s7SwiftUI4ViewPAAE12pointerStyleyQrAA07PointerE0VSgF	(extension in SwiftUI):SwiftUI.View.pointerStyle(SwiftUI.PointerStyle?) -> some	missing export
+SwiftUI	weak	_$s7SwiftUI4ViewPAAE12pointerStyleyQrAA07PointerE0VSgFQOMQ	opaque type descriptor for <<opaque return type of (extension in SwiftUI):SwiftUI.View.pointerStyle(SwiftUI.PointerStyle?) -> some>>	missing export
+SwiftUI	strong	_$s7SwiftUI4ViewPAAE13onExitCommand7performQryycSg_tF	(extension in SwiftUI):SwiftUI.View.onExitCommand(perform: (() -> ())?) -> some	missing export
+SwiftUI	strong	_$s7SwiftUI4ViewPAAE13onExitCommand7performQryycSg_tFQOMQ	opaque type descriptor for <<opaque return type of (extension in SwiftUI):SwiftUI.View.onExitCommand(perform: (() -> ())?) -> some>>	missing export
+SwiftUI	strong	_$s7SwiftUI4ViewPAAE13onMoveCommand7performQryAA0eF9DirectionOcSg_tF	(extension in SwiftUI):SwiftUI.View.onMoveCommand(perform: ((SwiftUI.MoveCommandDirection) -> ())?) -> some	missing export
+SwiftUI	strong	_$s7SwiftUI4ViewPAAE13onMoveCommand7performQryAA0eF9DirectionOcSg_tFQOMQ	opaque type descriptor for <<opaque return type of (extension in SwiftUI):SwiftUI.View.onMoveCommand(perform: ((SwiftUI.MoveCommandDirection) -> ())?) -> some>>	missing export
+SwiftUI	strong	_$s7SwiftUI4ViewPAAE13textSelectionyQrqd__AA17TextSelectabilityRd__lF	(extension in SwiftUI):SwiftUI.View.textSelection<A where A1: SwiftUI.TextSelectability>(A1) -> some	missing export
+SwiftUI	strong	_$s7SwiftUI4ViewPAAE13textSelectionyQrqd__AA17TextSelectabilityRd__lFQOMQ	opaque type descriptor for <<opaque return type of (extension in SwiftUI):SwiftUI.View.textSelection<A where A1: SwiftUI.TextSelectability>(A1) -> some>>	missing export
+SwiftUI	strong	_$s7SwiftUI4ViewPAAE14_viewListCount6inputsSiSgAA01_ceF6InputsV_tFZ	static (extension in SwiftUI):SwiftUI.View._viewListCount(inputs: SwiftUI._ViewListCountInputs) -> Swift.Int?	missing export
+SwiftUI	strong	_$s7SwiftUI4ViewPAAE14textFieldStyleyQrqd__AA04TexteF0Rd__lF	(extension in SwiftUI):SwiftUI.View.textFieldStyle<A where A1: SwiftUI.TextFieldStyle>(A1) -> some	missing export
+SwiftUI	strong	_$s7SwiftUI4ViewPAAE14textFieldStyleyQrqd__AA04TexteF0Rd__lFQOMQ	opaque type descriptor for <<opaque return type of (extension in SwiftUI):SwiftUI.View.textFieldStyle<A where A1: SwiftUI.TextFieldStyle>(A1) -> some>>	missing export
+SwiftUI	strong	_$s7SwiftUI4ViewPAAE16keyboardShortcut_9modifiersQrAA13KeyEquivalentV_AA14EventModifiersVtF	(extension in SwiftUI):SwiftUI.View.keyboardShortcut(_: SwiftUI.KeyEquivalent, modifiers: SwiftUI.EventModifiers) -> some	missing export
+SwiftUI	strong	_$s7SwiftUI4ViewPAAE16keyboardShortcut_9modifiersQrAA13KeyEquivalentV_AA14EventModifiersVtFQOMQ	opaque type descriptor for <<opaque return type of (extension in SwiftUI):SwiftUI.View.keyboardShortcut(_: SwiftUI.KeyEquivalent, modifiers: SwiftUI.EventModifiers) -> some>>	missing export
+SwiftUI	strong	_$s7SwiftUI4ViewPAAE16keyboardShortcutyQrAA08KeyboardE0VF	(extension in SwiftUI):SwiftUI.View.keyboardShortcut(SwiftUI.KeyboardShortcut) -> some	missing export
+SwiftUI	strong	_$s7SwiftUI4ViewPAAE16keyboardShortcutyQrAA08KeyboardE0VFQOMQ	opaque type descriptor for <<opaque return type of (extension in SwiftUI):SwiftUI.View.keyboardShortcut(SwiftUI.KeyboardShortcut) -> some>>	missing export
+SwiftUI	strong	_$s7SwiftUI4ViewPAAE18accessibilityLabelyAA15ModifiedContentVyxAA31AccessibilityAttachmentModifierVGAA18LocalizedStringKeyVF	(extension in SwiftUI):SwiftUI.View.accessibilityLabel(SwiftUI.LocalizedStringKey) -> SwiftUI.ModifiedContent<A, SwiftUI.AccessibilityAttachmentModifier>	missing export
+SwiftUI	strong	_$s7SwiftUI4ViewPAAE18accessibilityLabelyAA15ModifiedContentVyxAA31AccessibilityAttachmentModifierVGqd__SyRd__lF	(extension in SwiftUI):SwiftUI.View.accessibilityLabel<A where A1: Swift.StringProtocol>(A1) -> SwiftUI.ModifiedContent<A, SwiftUI.AccessibilityAttachmentModifier>	missing export
+SwiftUI	strong	_$s7SwiftUI4ViewPAAE19accessibilityHiddenyAA15ModifiedContentVyxAA31AccessibilityAttachmentModifierVGSbF	(extension in SwiftUI):SwiftUI.View.accessibilityHidden(Swift.Bool) -> SwiftUI.ModifiedContent<A, SwiftUI.AccessibilityAttachmentModifier>	missing export
+SwiftUI	strong	_$s7SwiftUI4ViewPAAE19highPriorityGesture_9includingQrqd___AA0F4MaskVtAA0F0Rd__lF	(extension in SwiftUI):SwiftUI.View.highPriorityGesture<A where A1: SwiftUI.Gesture>(_: A1, including: SwiftUI.GestureMask) -> some	missing export
+SwiftUI	strong	_$s7SwiftUI4ViewPAAE19highPriorityGesture_9includingQrqd___AA0F4MaskVtAA0F0Rd__lFQOMQ	opaque type descriptor for <<opaque return type of (extension in SwiftUI):SwiftUI.View.highPriorityGesture<A where A1: SwiftUI.Gesture>(_: A1, including: SwiftUI.GestureMask) -> some>>	missing export
+SwiftUI	strong	_$s7SwiftUI4ViewPAAE20accessibilityElement8childrenQrAA26AccessibilityChildBehaviorV_tF	(extension in SwiftUI):SwiftUI.View.accessibilityElement(children: SwiftUI.AccessibilityChildBehavior) -> some	missing export
+SwiftUI	strong	_$s7SwiftUI4ViewPAAE20accessibilityElement8childrenQrAA26AccessibilityChildBehaviorV_tFQOMQ	opaque type descriptor for <<opaque return type of (extension in SwiftUI):SwiftUI.View.accessibilityElement(children: SwiftUI.AccessibilityChildBehavior) -> some>>	missing export
+SwiftUI	strong	_$s7SwiftUI4ViewPAAE22accessibilityAddTraitsyAA15ModifiedContentVyxAA31AccessibilityAttachmentModifierVGAA0iF0VF	(extension in SwiftUI):SwiftUI.View.accessibilityAddTraits(SwiftUI.AccessibilityTraits) -> SwiftUI.ModifiedContent<A, SwiftUI.AccessibilityAttachmentModifier>	missing export
+SwiftUI	strong	_$s7SwiftUI4ViewPAAE4helpyQrAA18LocalizedStringKeyVF	(extension in SwiftUI):SwiftUI.View.help(SwiftUI.LocalizedStringKey) -> some	missing export
+SwiftUI	strong	_$s7SwiftUI4ViewPAAE4helpyQrAA18LocalizedStringKeyVFQOMQ	opaque type descriptor for <<opaque return type of (extension in SwiftUI):SwiftUI.View.help(SwiftUI.LocalizedStringKey) -> some>>	missing export
+SwiftUI	strong	_$s7SwiftUI4ViewPAAE4helpyQrqd__SyRd__lF	(extension in SwiftUI):SwiftUI.View.help<A where A1: Swift.StringProtocol>(A1) -> some	missing export
+SwiftUI	strong	_$s7SwiftUI4ViewPAAE4helpyQrqd__SyRd__lFQOMQ	opaque type descriptor for <<opaque return type of (extension in SwiftUI):SwiftUI.View.help<A where A1: Swift.StringProtocol>(A1) -> some>>	missing export
+SwiftUI	strong	_$s7SwiftUI4ViewPAAE5frame5width6height9alignmentQr12CoreGraphics7CGFloatVSg_AkA9AlignmentVtF	(extension in SwiftUI):SwiftUI.View.frame(width: CoreGraphics.CGFloat?, height: CoreGraphics.CGFloat?, alignment: SwiftUI.Alignment) -> some	missing export
+SwiftUI	strong	_$s7SwiftUI4ViewPAAE6offset1x1yQr12CoreGraphics7CGFloatV_AItF	(extension in SwiftUI):SwiftUI.View.offset(x: CoreGraphics.CGFloat, y: CoreGraphics.CGFloat) -> some	missing export
+SwiftUI	strong	_$s7SwiftUI4ViewPAAE6onDrop2of8delegateQrSay22UniformTypeIdentifiers6UTTypeVG_AA0E8Delegate_ptF	(extension in SwiftUI):SwiftUI.View.onDrop(of: [UniformTypeIdentifiers.UTType], delegate: SwiftUI.DropDelegate) -> some	missing export
+SwiftUI	strong	_$s7SwiftUI4ViewPAAE6onDrop2of8delegateQrSay22UniformTypeIdentifiers6UTTypeVG_AA0E8Delegate_ptFQOMQ	opaque type descriptor for <<opaque return type of (extension in SwiftUI):SwiftUI.View.onDrop(of: [UniformTypeIdentifiers.UTType], delegate: SwiftUI.DropDelegate) -> some>>	missing export
+SwiftUI	strong	_$s7SwiftUI4ViewPAAE7focusedyQrAA10FocusStateV7BindingVySb_GF	(extension in SwiftUI):SwiftUI.View.focused(SwiftUI.FocusState<Swift.Bool>.Binding) -> some	missing export
+SwiftUI	strong	_$s7SwiftUI4ViewPAAE7focusedyQrAA10FocusStateV7BindingVySb_GFQOMQ	opaque type descriptor for <<opaque return type of (extension in SwiftUI):SwiftUI.View.focused(SwiftUI.FocusState<Swift.Bool>.Binding) -> some>>	missing export
+SwiftUI	strong	_$s7SwiftUI4ViewPAAE7gesture_9includingQrqd___AA11GestureMaskVtAA0F0Rd__lF	(extension in SwiftUI):SwiftUI.View.gesture<A where A1: SwiftUI.Gesture>(_: A1, including: SwiftUI.GestureMask) -> some	missing export
+SwiftUI	strong	_$s7SwiftUI4ViewPAAE7gesture_9includingQrqd___AA11GestureMaskVtAA0F0Rd__lFQOMQ	opaque type descriptor for <<opaque return type of (extension in SwiftUI):SwiftUI.View.gesture<A where A1: SwiftUI.Gesture>(_: A1, including: SwiftUI.GestureMask) -> some>>	missing export
+SwiftUI	strong	_$s7SwiftUI4ViewPAAE7popover11isPresented16attachmentAnchor9arrowEdge7contentQrAA7BindingVySbG_AA017PopoverAttachmentH0OAA0J0Oqd__yctAaBRd__lF	(extension in SwiftUI):SwiftUI.View.popover<A where A1: SwiftUI.View>(isPresented: SwiftUI.Binding<Swift.Bool>, attachmentAnchor: SwiftUI.PopoverAttachmentAnchor, arrowEdge: SwiftUI.Edge, content: () -> A1) -> some	missing export
+SwiftUI	strong	_$s7SwiftUI4ViewPAAE7popover11isPresented16attachmentAnchor9arrowEdge7contentQrAA7BindingVySbG_AA017PopoverAttachmentH0OAA0J0Oqd__yctAaBRd__lFQOMQ	opaque type descriptor for <<opaque return type of (extension in SwiftUI):SwiftUI.View.popover<A where A1: SwiftUI.View>(isPresented: SwiftUI.Binding<Swift.Bool>, attachmentAnchor: SwiftUI.PopoverAttachmentAnchor, arrowEdge: SwiftUI.Edge, content: () -> A1) -> some>>	missing export
+SwiftUI	strong	_$s7SwiftUI4ViewPAAE8onSubmit2of_QrAA0E8TriggersV_yyctF	(extension in SwiftUI):SwiftUI.View.onSubmit(of: SwiftUI.SubmitTriggers, _: () -> ()) -> some	missing export
+SwiftUI	strong	_$s7SwiftUI4ViewPAAE8onSubmit2of_QrAA0E8TriggersV_yyctFQOMQ	opaque type descriptor for <<opaque return type of (extension in SwiftUI):SwiftUI.View.onSubmit(of: SwiftUI.SubmitTriggers, _: () -> ()) -> some>>	missing export
+SwiftUI	strong	_$s7SwiftUI4ViewPAAE8positionyQrSo7CGPointVF	(extension in SwiftUI):SwiftUI.View.position(__C.CGPoint) -> some	missing export
+SwiftUI	strong	_$s7SwiftUI4ViewPAAE9focusableyQrSbF	(extension in SwiftUI):SwiftUI.View.focusable(Swift.Bool) -> some	missing export
+SwiftUI	strong	_$s7SwiftUI4ViewPAAE9focusableyQrSbFQOMQ	opaque type descriptor for <<opaque return type of (extension in SwiftUI):SwiftUI.View.focusable(Swift.Bool) -> some>>	missing export
+SwiftUI	strong	_$s7SwiftUI5AngleVMn	nominal type descriptor for SwiftUI.Angle	missing export
+SwiftUI	strong	_$s7SwiftUI5AngleVN	type metadata for SwiftUI.Angle	missing export
+SwiftUI	strong	_$s7SwiftUI5ColorV02nsC0ACSo7NSColorC_tcfC	SwiftUI.Color.init(nsColor: __C.NSColor) -> SwiftUI.Color	missing export
+SwiftUI	strong	_$s7SwiftUI5ColorV06accentC0ACvgZ	static SwiftUI.Color.accentColor.getter : SwiftUI.Color	missing export
+SwiftUI	strong	_$s7SwiftUI5ColorV13RGBColorSpaceO10sRGBLinearyA2EmFWC	enum case for SwiftUI.Color.RGBColorSpace.sRGBLinear(SwiftUI.Color.RGBColorSpace.Type) -> SwiftUI.Color.RGBColorSpace	missing export
+SwiftUI	strong	_$s7SwiftUI5ColorV13RGBColorSpaceO4sRGByA2EmFWC	enum case for SwiftUI.Color.RGBColorSpace.sRGB(SwiftUI.Color.RGBColorSpace.Type) -> SwiftUI.Color.RGBColorSpace	missing export
+SwiftUI	strong	_$s7SwiftUI5ColorV13RGBColorSpaceOMa	type metadata accessor for SwiftUI.Color.RGBColorSpace	missing export
+SwiftUI	strong	_$s7SwiftUI5ColorV2eeoiySbAC_ACtFZ	static SwiftUI.Color.== infix(SwiftUI.Color, SwiftUI.Color) -> Swift.Bool	missing export
+SwiftUI	strong	_$s7SwiftUI5ColorV3hue10saturation10brightness7opacityACSd_S3dtcfC	SwiftUI.Color.init(hue: Swift.Double, saturation: Swift.Double, brightness: Swift.Double, opacity: Swift.Double) -> SwiftUI.Color	missing export
+SwiftUI	strong	_$s7SwiftUI5ColorV3redACvgZ	static SwiftUI.Color.red.getter : SwiftUI.Color	missing export
+SwiftUI	strong	_$s7SwiftUI5ColorV4blueACvgZ	static SwiftUI.Color.blue.getter : SwiftUI.Color	missing export
+SwiftUI	strong	_$s7SwiftUI5ColorV4cyanACvgZ	static SwiftUI.Color.cyan.getter : SwiftUI.Color	missing export
+SwiftUI	strong	_$s7SwiftUI5ColorV4grayACvgZ	static SwiftUI.Color.gray.getter : SwiftUI.Color	missing export
+SwiftUI	strong	_$s7SwiftUI5ColorV5blackACvgZ	static SwiftUI.Color.black.getter : SwiftUI.Color	missing export
+SwiftUI	strong	_$s7SwiftUI5ColorV5clearACvgZ	static SwiftUI.Color.clear.getter : SwiftUI.Color	missing export
+SwiftUI	strong	_$s7SwiftUI5ColorV5whiteACvgZ	static SwiftUI.Color.white.getter : SwiftUI.Color	missing export
+SwiftUI	strong	_$s7SwiftUI5ColorV6orangeACvgZ	static SwiftUI.Color.orange.getter : SwiftUI.Color	missing export
+SwiftUI	strong	_$s7SwiftUI5ColorV6yellowACvgZ	static SwiftUI.Color.yellow.getter : SwiftUI.Color	missing export
+SwiftUI	strong	_$s7SwiftUI5ColorV7opacityyACSdF	SwiftUI.Color.opacity(Swift.Double) -> SwiftUI.Color	missing export
+SwiftUI	strong	_$s7SwiftUI5ColorV7primaryACvgZ	static SwiftUI.Color.primary.getter : SwiftUI.Color	missing export
+SwiftUI	strong	_$s7SwiftUI5ColorV9secondaryACvgZ	static SwiftUI.Color.secondary.getter : SwiftUI.Color	missing export
+SwiftUI	strong	_$s7SwiftUI5ColorVAA10ShapeStyleAAMc	protocol conformance descriptor for SwiftUI.Color : SwiftUI.ShapeStyle in SwiftUI	missing export
+SwiftUI	strong	_$s7SwiftUI5ColorVAA4ViewAAWP	protocol witness table for SwiftUI.Color : SwiftUI.View in SwiftUI	missing export
+SwiftUI	strong	_$s7SwiftUI5ColorVMn	nominal type descriptor for SwiftUI.Color	missing export
+SwiftUI	strong	_$s7SwiftUI5ColorVN	type metadata for SwiftUI.Color	missing export
+SwiftUI	strong	_$s7SwiftUI5ColorV_3red5green4blue7opacityA2C13RGBColorSpaceO_S4dtcfC	SwiftUI.Color.init(_: SwiftUI.Color.RGBColorSpace, red: Swift.Double, green: Swift.Double, blue: Swift.Double, opacity: Swift.Double) -> SwiftUI.Color	missing export
+SwiftUI	strong	_$s7SwiftUI5ColorV_5white7opacityA2C13RGBColorSpaceO_S2dtcfC	SwiftUI.Color.init(_: SwiftUI.Color.RGBColorSpace, white: Swift.Double, opacity: Swift.Double) -> SwiftUI.Color	missing export
+SwiftUI	strong	_$s7SwiftUI5ColorVyACSo7NSColorCcfC	SwiftUI.Color.init(__C.NSColor) -> SwiftUI.Color	missing export
+SwiftUI	weak	_$s7SwiftUI5GlassV5clearACvgZ	static SwiftUI.Glass.clear.getter : SwiftUI.Glass	missing export
+SwiftUI	weak	_$s7SwiftUI5GlassV7regularACvgZ	static SwiftUI.Glass.regular.getter : SwiftUI.Glass	missing export
+SwiftUI	weak	_$s7SwiftUI5GlassV8identityACvgZ	static SwiftUI.Glass.identity.getter : SwiftUI.Glass	missing export
+SwiftUI	weak	_$s7SwiftUI5GlassVMa	type metadata accessor for SwiftUI.Glass	missing export
+SwiftUI	weak	_$s7SwiftUI5GlassVMn	nominal type descriptor for SwiftUI.Glass	missing export
+SwiftUI	strong	_$s7SwiftUI5GroupVyxGAA4ViewA2aERzlMc	protocol conformance descriptor for <A where A: SwiftUI.View> SwiftUI.Group<A> : SwiftUI.View in SwiftUI	missing export
+SwiftUI	strong	_$s7SwiftUI5ImageV02nsC0ACSo7NSImageC_tcfC	SwiftUI.Image.init(nsImage: __C.NSImage) -> SwiftUI.Image	missing export
+SwiftUI	strong	_$s7SwiftUI5ImageV10systemNameACSS_tcfC	SwiftUI.Image.init(systemName: Swift.String) -> SwiftUI.Image	missing export
+SwiftUI	strong	_$s7SwiftUI5ImageV12ResizingModeO7stretchyA2EmFWC	enum case for SwiftUI.Image.ResizingMode.stretch(SwiftUI.Image.ResizingMode.Type) -> SwiftUI.Image.ResizingMode	missing export
+SwiftUI	strong	_$s7SwiftUI5ImageV12ResizingModeOMa	type metadata accessor for SwiftUI.Image.ResizingMode	missing export
+SwiftUI	strong	_$s7SwiftUI5ImageV9resizable9capInsets12resizingModeAcA04EdgeF0V_AC08ResizingH0OtF	SwiftUI.Image.resizable(capInsets: SwiftUI.EdgeInsets, resizingMode: SwiftUI.Image.ResizingMode) -> SwiftUI.Image	missing export
+SwiftUI	strong	_$s7SwiftUI5ImageVAA4ViewAAWP	protocol witness table for SwiftUI.Image : SwiftUI.View in SwiftUI	missing export
+SwiftUI	strong	_$s7SwiftUI5ImageVMn	nominal type descriptor for SwiftUI.Image	missing export
+SwiftUI	strong	_$s7SwiftUI5ImageVN	type metadata for SwiftUI.Image	missing export
+SwiftUI	strong	_$s7SwiftUI5ImageV_6bundleACSS_So8NSBundleCSgtcfC	SwiftUI.Image.init(_: Swift.String, bundle: __C.NSBundle?) -> SwiftUI.Image	missing export
+SwiftUI	strong	_$s7SwiftUI5LabelVA2A4TextVRszAA5ImageVRs_rlE_06systemE0ACyAeGGAA18LocalizedStringKeyV_SStcfC	(extension in SwiftUI):SwiftUI.Label< where A == SwiftUI.Text, B == SwiftUI.Image>.init(_: SwiftUI.LocalizedStringKey, systemImage: Swift.String) -> SwiftUI.Label<SwiftUI.Text, SwiftUI.Image>	missing export
+SwiftUI	strong	_$s7SwiftUI5LabelVMn	nominal type descriptor for SwiftUI.Label	missing export
+SwiftUI	strong	_$s7SwiftUI5ShapeMp	protocol descriptor for SwiftUI.Shape	missing export
+SwiftUI	strong	_$s7SwiftUI6AnchorV6SourceVAASo6CGRectVRszlE6boundsAEyAG_GvgZ	static (extension in SwiftUI):SwiftUI.Anchor.Source<A where A == __C.CGRect>.bounds.getter : SwiftUI.Anchor<__C.CGRect>.Source	missing export
+SwiftUI	strong	_$s7SwiftUI6ButtonVA2A4TextVRszrlE_6actionACyAEGqd___yyctcSyRd__lufC	(extension in SwiftUI):SwiftUI.Button< where A == SwiftUI.Text>.init<A where A1: Swift.StringProtocol>(_: A1, action: () -> ()) -> SwiftUI.Button<SwiftUI.Text>	missing export
+SwiftUI	strong	_$s7SwiftUI6CircleVMn	nominal type descriptor for SwiftUI.Circle	missing export
+SwiftUI	strong	_$s7SwiftUI6IDViewVMn	nominal type descriptor for SwiftUI.IDView	missing export
+SwiftUI	strong	_$s7SwiftUI6IDViewVyxq_GAA4ViewAAMc	protocol conformance descriptor for SwiftUI.IDView<A, B> : SwiftUI.View in SwiftUI	missing export
+SwiftUI	strong	_$s7SwiftUI6ToggleVA2A4TextVRszrlE_4isOnACyAEGAA18LocalizedStringKeyV_AA7BindingVySbGtcfC	(extension in SwiftUI):SwiftUI.Toggle< where A == SwiftUI.Text>.init(_: SwiftUI.LocalizedStringKey, isOn: SwiftUI.Binding<Swift.Bool>) -> SwiftUI.Toggle<SwiftUI.Text>	missing export
+SwiftUI	strong	_$s7SwiftUI6ToggleVMn	nominal type descriptor for SwiftUI.Toggle	missing export
+SwiftUI	strong	_$s7SwiftUI6ZStackV9alignment7contentACyxGAA9AlignmentV_xyXEtcfC	SwiftUI.ZStack.init(alignment: SwiftUI.Alignment, content: () -> A) -> SwiftUI.ZStack<A>	missing export
+SwiftUI	strong	_$s7SwiftUI6ZStackVMa	type metadata accessor for SwiftUI.ZStack	missing export
+SwiftUI	strong	_$s7SwiftUI6ZStackVMn	nominal type descriptor for SwiftUI.ZStack	missing export
+SwiftUI	strong	_$s7SwiftUI6ZStackVyxGAA4ViewAAMc	protocol conformance descriptor for SwiftUI.ZStack<A> : SwiftUI.View in SwiftUI	missing export
+SwiftUI	strong	_$s7SwiftUI7CapsuleV6_InsetVMn	nominal type descriptor for SwiftUI.Capsule._Inset	missing export
+SwiftUI	strong	_$s7SwiftUI7CapsuleVMa	type metadata accessor for SwiftUI.Capsule	missing export
+SwiftUI	strong	_$s7SwiftUI7CapsuleVMn	nominal type descriptor for SwiftUI.Capsule	missing export
+SwiftUI	strong	_$s7SwiftUI7DividerVACycfC	SwiftUI.Divider.init() -> SwiftUI.Divider	missing export
+SwiftUI	strong	_$s7SwiftUI7DividerVMa	type metadata accessor for SwiftUI.Divider	missing export
+SwiftUI	strong	_$s7SwiftUI7DividerVMn	nominal type descriptor for SwiftUI.Divider	missing export
+SwiftUI	strong	_$s7SwiftUI7ForEachVA2A4ViewR0_rlE_2id7contentACyxq_q0_Gx_s7KeyPathCy7ElementQzq_Gq0_AKctcfC	(extension in SwiftUI):SwiftUI.ForEach< where C: SwiftUI.View>.init(_: A, id: Swift.KeyPath<A.Element, B>, content: (A.Element) -> C) -> SwiftUI.ForEach<A, B, C>	missing export
+SwiftUI	weak	_$s7SwiftUI7ForEachVAAE6create_2id7contentACyxq_q0_Gx_s7KeyPathCy7ElementQzq_Gq0_AKctFZ	static (extension in SwiftUI):SwiftUI.ForEach.create(_: A, id: Swift.KeyPath<A.Element, B>, content: (A.Element) -> C) -> SwiftUI.ForEach<A, B, C>	missing export
+SwiftUI	strong	_$s7SwiftUI7GesturePAAE7onEndedyAA01_eC0VyxGy5ValueQzcF	(extension in SwiftUI):SwiftUI.Gesture.onEnded((A.Value) -> ()) -> SwiftUI._EndedGesture<A>	missing export
+SwiftUI	strong	_$s7SwiftUI7GesturePAASQ5ValueRpzrlE9onChangedyAA01_fC0VyxGyAEcF	(extension in SwiftUI):SwiftUI.Gesture< where A.Value: Swift.Equatable>.onChanged((A.Value) -> ()) -> SwiftUI._ChangedGesture<A>	missing export
+SwiftUI	strong	_$s7SwiftUI8DropInfoV13itemProviders3forSaySo14NSItemProviderCGSay22UniformTypeIdentifiers6UTTypeVG_tF	SwiftUI.DropInfo.itemProviders(for: [UniformTypeIdentifiers.UTType]) -> [__C.NSItemProvider]	missing export
+SwiftUI	strong	_$s7SwiftUI8DropInfoV18hasItemsConforming2toSbSay22UniformTypeIdentifiers6UTTypeVG_tF	SwiftUI.DropInfo.hasItemsConforming(to: [UniformTypeIdentifiers.UTType]) -> Swift.Bool	missing export
+SwiftUI	strong	_$s7SwiftUI8DropInfoV8locationSo7CGPointVvg	SwiftUI.DropInfo.location.getter : __C.CGPoint	missing export
+SwiftUI	strong	_$s7SwiftUI8GradientV6colorsACSayAA5ColorVG_tcfC	SwiftUI.Gradient.init(colors: [SwiftUI.Color]) -> SwiftUI.Gradient	missing export
+SwiftUI	weak	_$s7SwiftUI8KeyPressV6PhasesV4downAEvgZ	static SwiftUI.KeyPress.Phases.down.getter : SwiftUI.KeyPress.Phases	missing export
+SwiftUI	weak	_$s7SwiftUI8KeyPressV6PhasesVMa	type metadata accessor for SwiftUI.KeyPress.Phases	missing export
+SwiftUI	weak	_$s7SwiftUI8KeyPressV6ResultO7handledyA2EmFWC	enum case for SwiftUI.KeyPress.Result.handled(SwiftUI.KeyPress.Result.Type) -> SwiftUI.KeyPress.Result	missing export
+SwiftUI	weak	_$s7SwiftUI8KeyPressV6ResultO7ignoredyA2EmFWC	enum case for SwiftUI.KeyPress.Result.ignored(SwiftUI.KeyPress.Result.Type) -> SwiftUI.KeyPress.Result	missing export
+SwiftUI	weak	_$s7SwiftUI8KeyPressV6ResultOMa	type metadata accessor for SwiftUI.KeyPress.Result	missing export
+SwiftUI	weak	_$s7SwiftUI8KeyPressV9modifiersAA14EventModifiersVvg	SwiftUI.KeyPress.modifiers.getter : SwiftUI.EventModifiers	missing export
+SwiftUI	strong	_$s7SwiftUI8MaterialV7regularACvgZ	static SwiftUI.Material.regular.getter : SwiftUI.Material	missing export
+SwiftUI	strong	_$s7SwiftUI8MaterialV9ultraThinACvgZ	static SwiftUI.Material.ultraThin.getter : SwiftUI.Material	missing export
+SwiftUI	strong	_$s7SwiftUI8MaterialVMn	nominal type descriptor for SwiftUI.Material	missing export
+SwiftUI	strong	_$s7SwiftUI9AlignmentV10topLeadingACvgZ	static SwiftUI.Alignment.topLeading.getter : SwiftUI.Alignment	missing export
+SwiftUI	strong	_$s7SwiftUI9AlignmentV11topTrailingACvgZ	static SwiftUI.Alignment.topTrailing.getter : SwiftUI.Alignment	missing export
+SwiftUI	strong	_$s7SwiftUI9AlignmentV13bottomLeadingACvgZ	static SwiftUI.Alignment.bottomLeading.getter : SwiftUI.Alignment	missing export
+SwiftUI	strong	_$s7SwiftUI9AlignmentV14bottomTrailingACvgZ	static SwiftUI.Alignment.bottomTrailing.getter : SwiftUI.Alignment	missing export
+SwiftUI	strong	_$s7SwiftUI9AlignmentV3topACvgZ	static SwiftUI.Alignment.top.getter : SwiftUI.Alignment	missing export
+SwiftUI	strong	_$s7SwiftUI9AlignmentV6bottomACvgZ	static SwiftUI.Alignment.bottom.getter : SwiftUI.Alignment	missing export
+SwiftUI	strong	_$s7SwiftUI9AlignmentV6centerACvgZ	static SwiftUI.Alignment.center.getter : SwiftUI.Alignment	missing export
+SwiftUI	strong	_$s7SwiftUI9AlignmentV7leadingACvgZ	static SwiftUI.Alignment.leading.getter : SwiftUI.Alignment	missing export
+SwiftUI	strong	_$s7SwiftUI9AlignmentV8trailingACvgZ	static SwiftUI.Alignment.trailing.getter : SwiftUI.Alignment	missing export
+SwiftUI	strong	_$s7SwiftUI9AnimationV13repeatForever12autoreversesACSb_tF	SwiftUI.Animation.repeatForever(autoreverses: Swift.Bool) -> SwiftUI.Animation	missing export
+SwiftUI	strong	_$s7SwiftUI9AnimationV6linear8durationACSd_tFZ	static SwiftUI.Animation.linear(duration: Swift.Double) -> SwiftUI.Animation	missing export
+SwiftUI	strong	_$s7SwiftUI9AnimationV6spring8response15dampingFraction13blendDurationACSd_S2dtFZ	static SwiftUI.Animation.spring(response: Swift.Double, dampingFraction: Swift.Double, blendDuration: Swift.Double) -> SwiftUI.Animation	missing export
+SwiftUI	strong	_$s7SwiftUI9AnimationV7easeOut8durationACSd_tFZ	static SwiftUI.Animation.easeOut(duration: Swift.Double) -> SwiftUI.Animation	missing export
+SwiftUI	strong	_$s7SwiftUI9AnimationV9easeInOut8durationACSd_tFZ	static SwiftUI.Animation.easeInOut(duration: Swift.Double) -> SwiftUI.Animation	missing export
+SwiftUI	strong	_$s7SwiftUI9BlendModeO5coloryA2CmFWC	enum case for SwiftUI.BlendMode.color(SwiftUI.BlendMode.Type) -> SwiftUI.BlendMode	missing export
+SwiftUI	strong	_$s7SwiftUI9BlendModeOMa	type metadata accessor for SwiftUI.BlendMode	missing export
+SwiftUI	strong	_$s7SwiftUI9RectangleV6_InsetVMn	nominal type descriptor for SwiftUI.Rectangle._Inset	missing export
+SwiftUI	strong	_$s7SwiftUI9RectangleVMn	nominal type descriptor for SwiftUI.Rectangle	missing export
+SwiftUI	strong	_$s7SwiftUI9TextFieldVA2A0C0VRszrlE_4text16onEditingChanged0F6CommitACyAEGAA18LocalizedStringKeyV_AA7BindingVySSGySbcyyctcfC	(extension in SwiftUI):SwiftUI.TextField< where A == SwiftUI.Text>.init(_: SwiftUI.LocalizedStringKey, text: SwiftUI.Binding<Swift.String>, onEditingChanged: (Swift.Bool) -> (), onCommit: () -> ()) -> SwiftUI.TextField<SwiftUI.Text>	missing export
+SwiftUI	weak	_$s7SwiftUI9TextFieldVA2A0C0VRszrlE_4text9selection6prompt4axisACyAEGAA18LocalizedStringKeyV_AA7BindingVySSGANyAA0C9SelectionVSgGAESgAA4AxisOSgtcfC	(extension in SwiftUI):SwiftUI.TextField< where A == SwiftUI.Text>.init(_: SwiftUI.LocalizedStringKey, text: SwiftUI.Binding<Swift.String>, selection: SwiftUI.Binding<SwiftUI.TextSelection?>, prompt: SwiftUI.Text?, axis: SwiftUI.Axis?) -> SwiftUI.TextField<SwiftUI.Text>	missing export
+SwiftUI	strong	_$s7SwiftUI9UnitPointV10topLeadingACvgZ	static SwiftUI.UnitPoint.topLeading.getter : SwiftUI.UnitPoint	missing export
+SwiftUI	strong	_$s7SwiftUI9UnitPointV14bottomTrailingACvgZ	static SwiftUI.UnitPoint.bottomTrailing.getter : SwiftUI.UnitPoint	missing export
+SwiftUI	strong	_$s7SwiftUI9UnitPointV6centerACvgZ	static SwiftUI.UnitPoint.center.getter : SwiftUI.UnitPoint	missing export
+SwiftUI	strong	_$sSi7SwiftUI18_FormatSpecifiableAAWP	protocol witness table for Swift.Int : SwiftUI._FormatSpecifiable in SwiftUI	missing export
+SwiftUI	strong	_$sSo7NSColorC7SwiftUIEyAbC5ColorVcfC	(extension in SwiftUI):__C.NSColor.init(SwiftUI.Color) -> __C.NSColor	missing export
+SwiftUI	strong	_$sSu7SwiftUI18_FormatSpecifiableAAWP	protocol witness table for Swift.UInt : SwiftUI._FormatSpecifiable in SwiftUI	missing export

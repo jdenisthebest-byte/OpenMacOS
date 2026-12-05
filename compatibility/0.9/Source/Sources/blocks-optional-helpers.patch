@@ -1,0 +1,22 @@
+diff --git a/src/Libraries/libSystem/libdispatch/src/BlocksRuntime/runtime.c b/src/Libraries/libSystem/libdispatch/src/BlocksRuntime/runtime.c
+index bfec1a0b..30cc1be0 100644
+--- a/src/Libraries/libSystem/libdispatch/src/BlocksRuntime/runtime.c
++++ b/src/Libraries/libSystem/libdispatch/src/BlocksRuntime/runtime.c
+@@ -319,7 +319,7 @@ static __inline bool _Block_has_layout(struct Block_layout *aBlock) {
+ static void _Block_call_copy_helper(void *result, struct Block_layout *aBlock)
+ {
+     struct Block_descriptor_2 *desc = _Block_descriptor_2(aBlock);
+-    if (!desc) return;
++    if (!desc || !desc->copy) return;
+ 
+     (*desc->copy)(result, aBlock); // do fixup
+ }
+@@ -327,7 +327,7 @@ static void _Block_call_copy_helper(void *result, struct Block_layout *aBlock)
+ static void _Block_call_dispose_helper(struct Block_layout *aBlock)
+ {
+     struct Block_descriptor_2 *desc = _Block_descriptor_2(aBlock);
+-    if (!desc) return;
++    if (!desc || !desc->dispose) return;
+ 
+     (*desc->dispose)(aBlock);
+ }

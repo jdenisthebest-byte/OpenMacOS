@@ -1,0 +1,14 @@
+test_desktop_listing (__main__.GUITests.test_desktop_listing) ... ok
+test_environment (__main__.GUITests.test_environment) ... ok
+test_gtk3_window (__main__.GUITests.test_gtk3_window) ... ok
+test_missing_display (__main__.GUITests.test_missing_display) ... ok
+test_private_wayland (__main__.GUITests.test_private_wayland) ... ok
+test_real_xmessage_deb_and_rpm (__main__.GUITests.test_real_xmessage_deb_and_rpm) ... ok
+test_regular_file_not_socket (__main__.GUITests.test_regular_file_not_socket) ... ok
+test_remote_x11 (__main__.GUITests.test_remote_x11) ... ok
+test_wayland_roundtrip (__main__.GUITests.test_wayland_roundtrip) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 25.546s
+
+OK

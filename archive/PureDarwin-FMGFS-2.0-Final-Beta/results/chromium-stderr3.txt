@@ -1,0 +1,12 @@
+[1164:1197:1204/164241.860842:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Did not receive a reply. Possible causes include: the remote application did not send a reply, the message bus security policy blocked the reply, the reply timeout expired, or the network connection was broken.
+[1164:1197:1204/164241.872785:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Did not receive a reply. Possible causes include: the remote application did not send a reply, the message bus security policy blocked the reply, the reply timeout expired, or the network connection was broken.
+[1164:1197:1204/164241.872926:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Did not receive a reply. Possible causes include: the remote application did not send a reply, the message bus security policy blocked the reply, the reply timeout expired, or the network connection was broken.
+[1164:1197:1204/164242.751415:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Did not receive a reply. Possible causes include: the remote application did not send a reply, the message bus security policy blocked the reply, the reply timeout expired, or the network connection was broken.
+[1164:1197:1204/164242.751841:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Did not receive a reply. Possible causes include: the remote application did not send a reply, the message bus security policy blocked the reply, the reply timeout expired, or the network connection was broken.
+dbus-daemon[1163]: [session uid=65534 pid=1163 pidfd=5] Activating service name='org.a11y.Bus' requested by ':1.1' (uid=65534 pid=1164 comm="/usr/lib/chromium/chromium --show-component-extens" label="kernel")
+dbus-daemon[1163]: [session uid=65534 pid=1163 pidfd=5] Successfully activated service 'org.a11y.Bus'
+[1164:1164:1204/164242.855242:ERROR:dbus/object_proxy.cc:573] Failed to call method: org.freedesktop.DBus.Properties.GetAll: object_path= /org/freedesktop/UPower/devices/DisplayDevice: unknown error type: 
+Fontconfig error: Cannot load default config file: No such file: (null)
+[1164:1197:1204/164306.659761:FATAL:dbus/bus.cc:1246] D-Bus connection was disconnected. Aborting.
+[1204/164306.673064:ERROR:third_party/crashpad/crashpad/util/file/file_io_posix.cc:145] open /sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq: No such file or directory (2)
+[1204/164306.673161:ERROR:third_party/crashpad/crashpad/util/file/file_io_posix.cc:145] open /sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq: No such file or directory (2)

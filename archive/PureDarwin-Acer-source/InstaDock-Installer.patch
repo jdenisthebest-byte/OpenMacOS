@@ -1,0 +1,145 @@
+diff --git a/README.md b/README.md
+index 27a27e4..5540b34 100644
+--- a/README.md
++++ b/README.md
+@@ -24,6 +24,10 @@ Like the stock Dock it also draws the desktop picture, and it reads the same pre
+ - auto-hide (then the dock reserves no screen space)
+ - settings window: a preview of the dock over the desktop picture (live on request), size, magnification,
+   glass strength, auto-hide, indicators, and the apps and folders in the dock as a grid of icons
++- on the Acer preview, right-click an empty part of the Dock and choose **Install macOS App…**.
++  The installer checks a local x86_64 or universal `.app`, copies it to `~/Applications`,
++  and offers to launch it with PureDarwin's AppKit. The Dock can also open **Install PureDarwin…**
++  when the system installer is present on the boot media.
+ 
+ ## Preferences (`org.puredarwin.Dock`)
+ 
+diff --git a/src/IDController.m b/src/IDController.m
+index 7179bf6..ccf43cc 100644
+--- a/src/IDController.m
++++ b/src/IDController.m
+@@ -36,6 +36,8 @@ static NSString * const DefaultPicture = @"Seaside Light";
+ static NSString * const DefaultPictureDark = @"Seaside Dark";
+ static NSString * const FinderPath = @"/System/Library/CoreServices/Finder.app";
+ static NSString * const SettingsPath = @"/Applications/Settings.app";
++static NSString * const AppInstaller = @"/usr/bin/pd-app";
++static NSString * const SystemInstaller = @"/Applications/Install PureDarwin.app";
+ 
+ IDPixels IDRenderPixels(NSSize points, CGFloat scale, void (^draw)(void))
+ {
+@@ -319,7 +321,9 @@ static BOOL flag(id value, BOOL fallback)
+ // the Trash, empty or with something in it, as on macOS
+ - (NSImage *)trashIcon:(NSUInteger)count
+ {
+-    return [self resourceIcon:count > 0 ? @"trash-full" : @"trash"];
++    return [self resourceIcon:count > 0 ? @"trash-full" : @"trash"]
++        ?: [NSImage imageNamed:count > 0 ? NSImageNameTrashFull : NSImageNameTrashEmpty]
++        ?: [self iconForPath:trashPath()];
+ }
+ 
+ // HSB to a colour by hand, PD's colorWithCalibratedHue: ignores saturation and brightness
+@@ -1397,6 +1401,11 @@ static void reopenProcess(pid_t pid)
+         [entries addObject:entry];
+         [entries addObject:[IDMenuEntry separator]];
+         [entries addObject:[IDMenuEntry title:L("Dock Settings…") action:@selector(showPrefs:) target:self object:nil]];
++        NSFileManager *files = [NSFileManager defaultManager];
++        if (!installingApp && [files isExecutableFileAtPath:AppInstaller])
++            [entries addObject:[IDMenuEntry title:L("Install macOS App…") action:@selector(chooseAppToInstall:) target:self object:nil]];
++        if ([files fileExistsAtPath:SystemInstaller])
++            [entries addObject:[IDMenuEntry title:L("Install PureDarwin…") action:@selector(openSystemInstaller:) target:self object:nil]];
+         [self showMenu:entries above:nil];
+         return;
+     }
+@@ -1440,6 +1449,71 @@ static void reopenProcess(pid_t pid)
+     [prefs show];
+ }
+ 
++- (void)openSystemInstaller:(id)sender
++{
++    [[NSWorkspace sharedWorkspace] launchApplication:SystemInstaller];
++}
++
++- (void)chooseAppToInstall:(id)sender
++{
++    if (installingApp)
++        return;
++    NSOpenPanel *panel = [NSOpenPanel openPanel];
++    [panel setTitle:L("Install macOS App")];
++    [panel setPrompt:L("Install")];
++    [panel setCanChooseDirectories:NO];
++    [panel setCanChooseFiles:YES];
++    [panel setAllowsMultipleSelection:NO];
++    [panel setTreatsFilePackagesAsDirectories:NO];
++    if ([panel runModalForTypes:@[@"app"]] != NSModalResponseOK)
++        return;
++    NSString *path = [[[[panel URLs] firstObject] path] stringByResolvingSymlinksInPath];
++    if ([path length] == 0)
++        return;
++    installingApp = YES;
++    [NSThread detachNewThreadSelector:@selector(installAppAtPath:) toTarget:self withObject:path];
++}
++
++- (void)installAppAtPath:(NSString *)path
++{
++    NSAutoreleasePool *pool = [[NSAutoreleasePool alloc] init];
++    NSTask *task = [[[NSTask alloc] init] autorelease];
++    NSPipe *output = [NSPipe pipe];
++    NSError *error = nil;
++    NSString *details;
++    BOOL installed = NO;
++    [task setLaunchPath:AppInstaller];
++    [task setArguments:@[@"install", path]];
++    [task setStandardOutput:output];
++    [task setStandardError:output];
++    if ([task launchAndReturnError:&error]) {
++        NSData *data = [[output fileHandleForReading] readDataToEndOfFile];
++        details = [[[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding] autorelease];
++        // The Dock auto-reaps its children. pd-app prints this only after committing the bundle.
++        installed = [details hasPrefix:@"Installed "];
++    } else
++        details = [error localizedDescription];
++    NSString *destination = [[NSHomeDirectory() stringByAppendingPathComponent:@"Applications"]
++                              stringByAppendingPathComponent:[path lastPathComponent]];
++    [self performSelectorOnMainThread:@selector(appInstallationFinished:)
++                           withObject:@[@(installed), details ?: @"", destination] waitUntilDone:NO];
++    [pool drain];
++}
++
++- (void)appInstallationFinished:(NSArray *)result
++{
++    installingApp = NO;
++    BOOL installed = [result[0] boolValue];
++    NSAlert *alert = [[[NSAlert alloc] init] autorelease];
++    [alert setMessageText:installed ? L("App Installed") : L("App Could Not Be Installed")];
++    [alert setInformativeText:result[1]];
++    if (installed)
++        [alert addButtonWithTitle:L("Open App")];
++    [alert addButtonWithTitle:L("Done")];
++    if ([alert runModal] == NSAlertFirstButtonReturn && installed)
++        [[NSWorkspace sharedWorkspace] launchApplication:result[2]];
++}
++
+ // a Settings that runs already is told through OpenPane and a notification, a new one reads OpenPane at launch
+ - (void)openSettingsPane:(NSString *)pane
+ {
+@@ -1470,7 +1544,8 @@ static void reopenProcess(pid_t pid)
+     NSMutableArray *apps = [NSMutableArray arrayWithObject:FinderPath];
+     NSFileManager *fm = [NSFileManager defaultManager];
+ 
+-    for (NSString *dir in @[ @"/Applications", @"/Applications/Utilities" ]) {
++    for (NSString *dir in @[ @"/Applications", @"/Applications/Utilities",
++                             [NSHomeDirectory() stringByAppendingPathComponent:@"Applications"] ]) {
+         for (NSString *name in [[fm contentsOfDirectoryAtPath:dir error:NULL] sortedArrayUsingSelector:@selector(caseInsensitiveCompare:)]) {
+             NSString *path = [dir stringByAppendingPathComponent:name];
+ 
+diff --git a/src/IDDock.h b/src/IDDock.h
+index 832bdb2..6e8a6e0 100644
+--- a/src/IDDock.h
++++ b/src/IDDock.h
+@@ -238,6 +238,7 @@ typedef struct {
+     NSMutableArray *extraRunning; // running apps that are not pinned, in the order they appeared
+     NSUInteger ticks;
+     IDSwitcher *switcher;
++    BOOL installingApp;
+ }
+ - (NSImage *)iconForPath:(NSString *)path;
+ - (NSImage *)resourceIcon:(NSString *)name;

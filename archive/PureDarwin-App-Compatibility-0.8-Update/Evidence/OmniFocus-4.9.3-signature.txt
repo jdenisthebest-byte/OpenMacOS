@@ -1,0 +1,2 @@
+subject=UID=34YW5XSRB7, CN=Developer ID Application: The Omni Group (34YW5XSRB7), OU=34YW5XSRB7, O=The Omni Group, C=US
+com.omnigroup.OmniFocus4 4.9.3 188.4.0

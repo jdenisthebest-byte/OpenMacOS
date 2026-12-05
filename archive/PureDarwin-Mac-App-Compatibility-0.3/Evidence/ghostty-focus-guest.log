@@ -1,0 +1,66 @@
+PD_SWIFT_APPINTENTS_VM_BEGIN
+ProductName:	PureDarwin
+ProductVersion:	26.5
+BuildVersion:	25F74
+=== NativeSwiftUI ===
+PD_NATIVE_SWIFTUI_VM_PASS window-visible binding-unicode swift-state appkit-button conditional-foreach programmatic-rerender
+EXIT 0
+=== FoundationDurationUUID ===
+Foundation fixture entered
+PD_DURATION_EN 1 hr, 1 min, 1 sec
+PD_DURATION_FR 1,5s
+PD_FOUNDATION_JSON {"counts":[1,2,3],"data":"QUJD","message":"cafC)"}
+PD_FOUNDATION_NOTIFICATION_PASS native NSNotification bridging
+PD_FOUNDATION_DATA_JSON_MEASUREMENT_PASS Swift storage COW Codable native data URL file round-trip duration conversion
+Start attributed graphemes
+Start CommonMark
+CommonMark links ["https://example.invalid/sub/page"]
+Start resource values
+URL path /a%20b; decoded /a b
+Start date formatting
+PD_FOUNDATION_URL_DATE_PASS file attributes; encoded URL path; localized date
+PD_FOUNDATION_ATTRIBUTED_PASS Unicode graphemes, mutable runs, copy isolation, CommonMark style/link/header
+PD_FOUNDATION_ERROR_BRIDGE_PASS NSError identity and localized error
+PD_FOUNDATION_STRING_BRIDGE_PASS UTF-8 data, embedded NUL, formatting, UTF-16 ranges
+Start NSDictionary bridge
+Start NSSet bridge
+Start NSNumber exact integer bridge
+PD_FOUNDATION_OBJECT_BRIDGE_PASS NSDictionary/NSSet Unicode round-trip, NSNumber bounds and incompatible keys
+Start native undo
+PD_FOUNDATION_UNDO_PASS native stack, Swift callback, remove actions by original target
+Start Foundation keyed Codable archive
+PD_FOUNDATION_KEYED_ARCHIVE_PASS actual bplist, nested Codable, invalid data, wrong value type, missing key
+PD_SECURE_ARCHIVE_RESULT 0
+PD_SECURE_ARCHIVE_PASS stock permission records, exact class, strict booleans, rejected wrong and nested objects
+KVO callbacks [(Optional(0), Optional(2)), (Optional(2), Optional(4))]
+PD_FOUNDATION_KVO_PASS explicit Objective-C old/new observation and idempotent invalidation
+PD_FOUNDATION_NOTIFICATION_PUBLISHER_PASS
+PD_FOUNDATION_TIMER_PUBLISHER_PASS
+PD_FOUNDATION_DURATION_UUID_PASS localized units rounding UUID round-trip
+EXIT 0
+=== SpawnFchdir ===
+PD_POSIX_FCHDIR_PASS growth, renamed directory inode, parent cwd, bad fd
+EXIT 0
+=== VectorIO ===
+PD_POSIX_VECTOR_PASS read/write, preserved file offset, short EOF, EBADF
+EXIT 0
+=== LocalizedAppIntents ===
+PD_APPINTENTS_LOCALIZED_TITLE_DISPLAY_PASS
+PD_SWIFT_APPINTENTS_PARAMETERS_AND_ENTITY_QUERIES_PASS
+PD_SWIFT_APPINTENTS_LOCAL_EXECUTION_PASS
+PD_SWIFT_APPINTENTS_ENUM_RESOLVER_PASS
+EXIT 0
+Ghostty is tested unchanged; later missing frameworks may mask unresolved imports.
+=== OriginalGhostty ===
+dyld: throwf: Symbol not found: _$s10AppIntents14EntityPropertyCA2A0A4Enum9ValueTypeRpzrlE5titleACyxG10Foundation23LocalizedStringResourceV_tcfC
+  Referenced from: /opt/pd-probe/Ghostty.app/Contents/MacOS/ghostty
+  Expected in: /System/Library/Frameworks/AppIntents.framework/Versions/A/AppIntents
+
+dyld: dyld cache load error: shared cache file open() failed
+dyld: Symbol not found: _$s10AppIntents14EntityPropertyCA2A0A4Enum9ValueTypeRpzrlE5titleACyxG10Foundation23LocalizedStringResourceV_tcfC
+  Referenced from: /opt/pd-probe/Ghostty.app/Contents/MacOS/ghostty
+  Expected in: /System/Library/Frameworks/AppIntents.framework/Versions/A/AppIntents
+
+/opt/pd-probe/run-probe: line 12:    93 Abort trap: 6              "$@"
+EXIT 134
+PD_SWIFT_APPINTENTS_VM_END

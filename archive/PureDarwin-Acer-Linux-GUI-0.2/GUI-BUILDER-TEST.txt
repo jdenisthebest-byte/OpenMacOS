@@ -1,0 +1,1 @@
+Local xmessage smoke builder: real dpkg-deb --build completed; pd-linux imported the package; dpkg-deb reported Package pd-gui-xmessage, Architecture amd64, Version 0.2. The helper GTK3 and Wayland modes were not tested.

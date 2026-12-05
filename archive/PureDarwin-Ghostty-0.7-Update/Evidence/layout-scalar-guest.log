@@ -1,0 +1,172 @@
+PD_SWIFT_APPINTENTS_VM_BEGIN
+prime_notifications: no keys
+ProductName:	PureDarwin
+ProductVersion:	26.5
+BuildVersion:	25F74
+<array ID="0"></array>
+PDSerialHID: listening for SOH lines on the serial console
+pdkext: loaded /Library/KernelCollections/AuxiliaryKernelExtensions.kc
+HID: Legacy shim 2
+Network configuration not updated
+00027193 [IOFB?]::waitQuietController time left 15, status 0, regId 0x100000149
+00027197 [PWR]::systemPowerChange(e0000340)
+00027198 [DARK]::systemPowerChange  0x0->0xf
+00027199 [FB]::initializegIOFBSetPreviewImage: true
+00027201 [S]::readClamshellState 0
+kPEDisableScreen -1
+IOFB: console disabled, notifying DisplayModeWillChange
+IOFB: notified, calling enableController
+IOFB: enableController returned 0x0
+00027206 [display-A]::assignGLIndex openGLIndex 1 assigned 0x00000000 0x00000001
+00027206 [display-A]::open this 0xf5a6b8397ed3bd09 "IOGOPFramebuffer" "display"
+00027207 [display-A]::open singleth 0, this 0xf5a6b8397ed3bd09 controller 0xf5a6b8397eecf009
+00027208 [display-A]::open init time now 27208376288 start 27205854568
+00027209 [display-A]::updateOnlinekConnectionCheckEnable == -468614248032, status: 0xe00002c7, time: 0 ms
+00027210 [display-A]::updateOnline invalidating aliasMode 0xffffffff, currentDepth 0
+00027219 [display-A]::addFramebufferNotificationWithOptions added notification: 0xffffff93cba405c0 (AppleDisplay) (0x1, 0, 0x993) to group 1(1)
+00027221 [display-A]::displaysOnlinemakeDisplayConnects time: 10 ms
+00027227 [display-A]::open opened 1, started 0, gl 0x00000001
+00027227 [display-A]::open 0
+00027229 [IOGfbUC]::withTask
+00027230 [display-A-UC]::start
+neuswc: IOGOPFramebuffer opened (0x0)
+neuswc: drawing to IOGOPFramebuffer
+00027239 [display-A]::extGetCurrentDisplayMode displayMode 0x00000001, depth 0, aliasMode 0xffffffff
+00027242 [display-A-UC]::clientMemoryForType
+00027244 [display-A]::waitQuietController already waited
+display-A: newUserClient failed: 0 0xe00002c2 0x100000149 IOGOPFramebuffer
+neuswc: no presenter, copying into the mapped framebuffer
+00027273 [display-A]::extGetCurrentDisplayMode displayMode 0x00000001, depth 0, aliasMode 0xffffffff
+=== NativeSwiftUI ===
+PD_NATIVE_SWIFTUI_VM_PASS window-visible binding-unicode swift-state appkit-button conditional-foreach programmatic-rerender
+EXIT 0
+=== FoundationDurationUUID ===
+Foundation fixture entered
+PD_DURATION_EN 1 hr, 1 min, 1 sec
+PD_DURATION_FR 1,5s
+PD_FOUNDATION_JSON {"counts":[1,2,3],"data":"QUJD","message":"cafC)"}
+PD_FOUNDATION_NOTIFICATION_PASS native NSNotification bridging
+PD_FOUNDATION_DATA_JSON_MEASUREMENT_PASS Swift storage COW Codable native data URL file round-trip duration conversion
+Start attributed graphemes
+Start CommonMark
+CommonMark links ["https://example.invalid/sub/page"]
+Start resource values
+URL path /a%20b; decoded /a b
+PD_FOUNDATION_CONTENT_TYPE_FAIL_CLOSED_PASS
+Start date formatting
+PD_FOUNDATION_URL_DATE_PASS file attributes; encoded URL path; localized date
+PD_FOUNDATION_ATTRIBUTED_PASS Unicode graphemes, mutable runs, copy isolation, CommonMark style/link/header
+PD_FOUNDATION_ERROR_BRIDGE_PASS NSError identity and localized error
+PD_FOUNDATION_STRING_BRIDGE_PASS UTF-8 data, embedded NUL, formatting, UTF-16 ranges
+Start NSDictionary bridge
+Start NSSet bridge
+Start NSNumber exact integer bridge
+PD_FOUNDATION_OBJECT_BRIDGE_PASS NSDictionary/NSSet Unicode round-trip, NSNumber bounds and incompatible keys
+Start native undo
+PD_FOUNDATION_UNDO_PASS native stack, Swift callback, remove actions by original target
+Start Foundation keyed Codable archive
+PD_FOUNDATION_KEYED_ARCHIVE_PASS actual bplist, nested Codable, invalid data, wrong value type, missing key
+PD_SECURE_ARCHIVE_RESULT 0
+PD_SECURE_ARCHIVE_PASS stock permission records, exact class, strict booleans, rejected wrong and nested objects
+KVO callbacks [(Optional(0), Optional(2)), (Optional(2), Optional(4))]
+PD_FOUNDATION_KVO_PASS explicit Objective-C old/new observation and idempotent invalidation
+PD_FOUNDATION_NOTIFICATION_PUBLISHER_PASS
+PD_FOUNDATION_TIMER_PUBLISHER_PASS
+PD_FOUNDATION_DURATION_UUID_PASS localized units rounding UUID round-trip
+EXIT 0
+=== SpawnFchdir ===
+PD_POSIX_FCHDIR_PASS growth, renamed directory inode, parent cwd, bad fd
+EXIT 0
+=== VectorIO ===
+PD_POSIX_VECTOR_PASS read/write, preserved file offset, short EOF, EBADF
+EXIT 0
+=== LocalizedAppIntents ===
+PD_APPINTENTS_LOCALIZED_TITLE_DISPLAY_PASS
+PD_APPINTENTS_LOCALIZED_ENTITY_FIELDS_PASS
+PD_APPINTENTS_TYPED_CONTROLS_AND_PROVIDERS_PASS
+PD_SWIFT_APPINTENTS_PARAMETERS_AND_ENTITY_QUERIES_PASS
+PD_SWIFT_APPINTENTS_LOCAL_EXECUTION_PASS
+PD_SWIFT_APPINTENTS_ENUM_RESOLVER_PASS
+EXIT 0
+=== AppKitLiveScroll ===
+scroll delta -6
+scroll delta 6
+PD_APPKIT_LIVE_SCROLL_PASS stock clip view moved, start/movement/end from its scroll view
+EXIT 0
+=== AppKitWindowTabs ===
+PD_APPKIT_WINDOW_TAB_GROUP_PASS native selection and visibility, ordered membership, detach and close
+EXIT 0
+=== CoreTransferableNative ===
+PD_CORETRANSFERABLE_NATIVE_ITEM_PASS bytes, typed Unicode, missing type, oversize error
+EXIT 0
+=== ApplicationServicesAX ===
+PD_APPLICATIONSERVICES_AX_FAIL_CLOSED_PASS no authorization with or without prompt option
+EXIT 0
+=== ApplicationServicesDock ===
+PD_APPLICATIONSERVICES_DOCK_PREF_PASS InstaDock saved setting toggled and restored
+EXIT 0
+=== CoreFoundationURLKeys ===
+PD_CF_URL_RESOURCE_KEYS_PASS compatible CFString resource key objects
+#(B                                                                                                    (Broot@localhost /(B # EXIT 0
+=== CoreGraphicsGammaGray ===
+PD_COREGRAPHICS_GAMMA_GRAY_PASS native named grayscale, components and alpha
+EXIT 0
+=== CoreGraphicsFontPolicy ===
+PD_COREGRAPHICS_FONT_POLICY_PASS independent contexts, save/restore, actual glyph pixels=106
+EXIT 0
+=== CoreGraphicsWorkspace ===
+Workspace test: cid=119 desktop=33762 first=1148475424 second=1148391520
+PD_WORKSPACE_WINDOWSERVER_PASS real windows, visible-only filtering, unknown/closed rejection, single live desktop
+PD_WORKSPACE_BLUR_RPC_PASS accepted native enable/disable requests, invalid request rejected
+EXIT 0
+=== IOSurfaceMetadata ===
+PD_IOSURFACE_METADATA_PASS color properties retained, native buffer and pixels preserved
+PD_IOSURFACE_NONVOLATILE_PASS current state queried, destructive transitions rejected
+EXIT 0
+=== UserNotificationActions ===
+PD_USER_NOTIFICATIONS_ACTIONS_PASS registered immutable categories, no authorization granted
+EXIT 0
+=== SwiftUIStyledText ===
+Native UTF16 styles (emojiStart) (emojiSecond) (outside)
+PD_SWIFTUI_ATTRIBUTED_TEXT_PASS styled native label, Unicode ranges, style reset on same-text update
+EXIT 0
+=== SwiftUIAppKitHost ===
+PD_SWIFTUI_APPKIT_HOST_PASS native mount and update, same coordinator, teardown, remount
+EXIT 0
+=== SwiftUIButtons ===
+PD_SWIFTUI_BUTTON_STYLE_PASS native press and release restyle, action once, plain and prominent controls
+EXIT 0
+=== SwiftUINativeFocus ===
+Second focus: 2
+PD_SWIFTUI_NATIVE_FOCUS_PASS real responder changes, live scoped values, typing to the selected control
+EXIT 0
+=== SwiftUIScopes ===
+PD_SWIFTUI_SCOPES_PASS isolated environment overrides, native font, ordered preferences, removals and update delivery
+EXIT 0
+=== SwiftUIObservable ===
+PD_SWIFTUI_OBSERVABLE_PASS Combine updates, typed environment lookup, two-way binding and replacement
+EXIT 0
+=== SwiftUIEmbeddedHosting ===
+PD_SWIFTUI_HOSTING_VIEW_PASS real AppKit parent window, native subviews and root-view update
+EXIT 0
+=== SwiftUICoreGraphicsOverlay ===
+PD_SWIFT_COREGRAPHICS_PASS geometry-equality coding-conformance clear-alpha
+EXIT 0
+=== SwiftUILayout ===
+PD_SWIFTUI_LAYOUT_GEOMETRY_PASS exact scalar layout, native label geometry, frame and asymmetric insets
+EXIT 0
+Ghostty is tested unchanged; later missing frameworks may mask unresolved imports.
+=== OriginalGhostty ===
+dyld: throwf: Symbol not found: _$s7SwiftUI10ScrollViewVMn
+  Referenced from: /opt/pd-probe/Ghostty.app/Contents/MacOS/ghostty
+  Expected in: /System/Library/Frameworks/SwiftUI.framework/Versions/A/SwiftUI
+
+dyld: dyld cache load error: shared cache file open() failed
+dyld: Symbol not found: _$s7SwiftUI10ScrollViewVMn
+  Referenced from: /opt/pd-probe/Ghostty.app/Contents/MacOS/ghostty
+  Expected in: /System/Library/Frameworks/SwiftUI.framework/Versions/A/SwiftUI
+
+Failed to send exception EXC_CORPSE_NOTIFY. error code: 5 for pid 154 proc=? etype=10 subcode=0x600000004
+/opt/pd-probe/run-probe: line 12:   154 Abort trap: 6              "$@"
+EXIT 134
+PD_SWIFT_APPINTENTS_VM_END

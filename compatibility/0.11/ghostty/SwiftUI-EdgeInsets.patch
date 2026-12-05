@@ -1,0 +1,11 @@
+--- a/catch-up/SwiftUI/Sources/Geometry.swift
++++ b/catch-up/SwiftUI/Sources/Geometry.swift
+@@ -16,7 +16,7 @@ public enum Edge: Int8,CaseIterable,Sendable {
+         public static let all:Self=[.horizontal,.vertical]
+     }
+ }
+-public struct EdgeInsets:Equatable,Sendable {
++@frozen public struct EdgeInsets:Equatable,Sendable {
+     public var top, leading, bottom, trailing: CoreGraphics.CGFloat
+     public init(top:CoreGraphics.CGFloat,leading:CoreGraphics.CGFloat,bottom:CoreGraphics.CGFloat,trailing:CoreGraphics.CGFloat) {
+         self.top=top;self.leading=leading;self.bottom=bottom;self.trailing=trailing

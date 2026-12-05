@@ -1,0 +1,801 @@
+diff --git a/tools/acer/fmg/fmg/Cargo.toml b/tools/acer/fmg/fmg/Cargo.toml
+new file mode 100644
+--- /dev/null
++++ b/tools/acer/fmg/fmg/Cargo.toml
+@@ -0,0 +1,11 @@
++[package]
++name = "fmgfs"
++version = "0.1.0"
++edition = "2021"
++rust-version = "1.65"
++license = "BSD-2-Clause"
++[profile.release]
++opt-level = 3
++lto = "thin"
++codegen-units = 1
++strip = true
+diff --git a/tools/acer/fmg/fmg/src/main.rs b/tools/acer/fmg/fmg/src/main.rs
+new file mode 100644
+--- /dev/null
++++ b/tools/acer/fmg/fmg/src/main.rs
+@@ -0,0 +1,120 @@
++//! FMG v1: immutable indexed filesystem images. No external dependencies.
++//! Read-only random access and verified streaming extraction; no kernel mounts.
++use std::collections::{BTreeMap, VecDeque};
++use std::env;
++use std::fs::{self, File, OpenOptions};
++use std::io::{self, Read, Seek, SeekFrom, Write};
++use std::os::unix::fs::{DirBuilderExt, MetadataExt, PermissionsExt, symlink};
++use std::path::{Path, PathBuf};
++use std::time::{SystemTime, UNIX_EPOCH};
++
++const MAGIC: &[u8;8] = b"FMGFS1\0\0";
++const HEADER: usize = 32;
++const RECORD: usize = 32;
++const MAX_INDEX: usize = 32*1024*1024;
++const MAX_COUNT: usize = 100_000;
++const MAX_PATH: usize = 4096;
++const CHUNK: usize = 128*1024;
++const DIR:u8=1; const FILE:u8=2; const LINK:u8=3;
++type Result<T> = io::Result<T>;
++fn bad(s:impl Into<String>)->io::Error{io::Error::new(io::ErrorKind::InvalidData,s.into())}
++fn u32_at(b:&[u8],i:usize)->u32{u32::from_le_bytes(b[i..i+4].try_into().unwrap())}
++fn u64_at(b:&[u8],i:usize)->u64{u64::from_le_bytes(b[i..i+8].try_into().unwrap())}
++const fn crc_table()->[u32;256]{let mut t=[0u32;256];let mut i=0;while i<256 {let mut x=i as u32;let mut j=0;while j<8{x=(x>>1)^if x&1!=0{0xedb88320}else{0};j+=1;}t[i]=x;i+=1;}t}
++const CRC:[u32;256]=crc_table();
++fn update(mut c:u32,b:&[u8])->u32{for &x in b{c=(c>>8)^CRC[((c^x as u32)&255) as usize];}c}
++fn str_ok(p:&str)->bool{!p.is_empty()&&p.len()<=MAX_PATH&&!p.contains('\\')&&!p.chars().any(|c|c<'\u{20}'||c=='\u{7f}')}
++fn path_ok(p:&str)->Result<()> {if !str_ok(p)||p.split('/').any(|v|v.is_empty()||v=="."||v==".."){Err(bad(format!("invalid path: {p:?}")))}else{Ok(())}}
++#[derive(Clone, Debug)]
++struct Entry{kind:u8,mode:u32,path:String,offset:u64,length:u64,crc:u32}
++fn validate(entries:&[Entry],links:&BTreeMap<String,String>)->Result<()> {
++    let table:BTreeMap<&str,&Entry>=entries.iter().map(|e|(e.path.as_str(),e)).collect();
++    if table.len()!=entries.len(){return Err(bad("duplicate path"));}
++    for e in entries{path_ok(&e.path)?;if let Some((parent,_))=e.path.rsplit_once('/'){
++        if table.get(parent).map(|v|v.kind)!=Some(DIR){return Err(bad(format!("missing directory parent: {}",e.path)));}
++    }}
++    for (path,target) in links{if !str_ok(target)||target.starts_with('/') {return Err(bad(format!("unsafe link: {path}")));}}
++    for (path,target) in links{
++        let mut cur:Vec<String>=path.split('/').map(str::to_owned).collect();cur.pop();
++        let mut todo:VecDeque<String>=target.split('/').map(str::to_owned).collect();let mut hops=0;
++        while let Some(p)=todo.pop_front(){match p.as_str(){""|"."=>continue,".."=>{if cur.pop().is_none(){return Err(bad(format!("escaping link: {path}")));}continue;},_=>{}}
++            cur.push(p);let name=cur.join("/");let e=table.get(name.as_str()).ok_or_else(||bad(format!("dangling link: {path}")))?;
++            if e.kind==LINK{hops+=1;if hops>40{return Err(bad("link loop"));}cur.pop();let target=links.get(&name).ok_or_else(||bad("missing link data"))?;for part in target.split('/').rev(){todo.push_front(part.to_owned());}}
++            else if !todo.is_empty()&&e.kind!=DIR{return Err(bad(format!("non-directory in link: {path}")));}
++        }
++    }Ok(())
++}
++fn stream(f:&mut File,base:u64,e:&Entry,out:&mut dyn Write,buf:&mut[u8])->Result<()> {
++    f.seek(SeekFrom::Start(base.checked_add(e.offset).ok_or_else(||bad("overflow"))?))?;let mut left=e.length;let mut crc=!0u32;
++    while left!=0{let n=left.min(buf.len() as u64) as usize;f.read_exact(&mut buf[..n])?;crc=update(crc,&buf[..n]);out.write_all(&buf[..n])?;left-=n as u64;}
++    if !crc!=e.crc{return Err(bad(format!("CRC mismatch: {}",e.path)));}Ok(())
++}
++struct Image{f:File,base:u64,entries:Vec<Entry>,links:BTreeMap<String,String>}
++impl Image{
++    fn open(p:&Path)->Result<Self>{
++        let mut f=File::open(p)?;let size=f.metadata()?.len();let mut h=[0u8;HEADER];f.read_exact(&mut h)?;
++        let count=u32_at(&h,8) as usize;let ix=u64_at(&h,16);let payload=u64_at(&h,24);
++        if &h[..8]!=MAGIC||u32_at(&h,12)!=0||count>MAX_COUNT||ix>MAX_INDEX as u64|| (HEADER as u64).checked_add(ix).and_then(|v|v.checked_add(payload))!=Some(size){return Err(bad("invalid FMG header"));}
++        let base=HEADER as u64+ix;let mut data=vec![0u8;ix as usize];f.read_exact(&mut data)?;let mut pos=0;let mut end=0u64;let mut entries:Vec<Entry>=Vec::with_capacity(count);
++        for _ in 0..count{
++            if data.len()-pos<RECORD{return Err(bad("truncated index"));}let r=&data[pos..pos+RECORD];pos+=RECORD;
++            let kind=r[0];let mode=u32_at(r,4);let plen=u32_at(r,8) as usize;let offset=u64_at(r,12);let length=u64_at(r,20);let crc=u32_at(r,28);
++            if r[1..4]!=[0,0,0]||plen==0||plen>MAX_PATH||plen>data.len()-pos||!matches!(kind,DIR|FILE|LINK)||mode&!0o777!=0||offset!=end||length>payload-end||(kind==DIR&&(length!=0||crc!=0))||(kind==LINK&&(length==0||length>MAX_PATH as u64)){return Err(bad("invalid index record"));}
++            let path=std::str::from_utf8(&data[pos..pos+plen]).map_err(|_|bad("non-UTF8 path"))?.to_owned();pos+=plen;path_ok(&path)?;
++            if entries.last().map_or(false,|e|e.path.as_bytes()>=path.as_bytes()){return Err(bad("unsorted or duplicate index"));}
++            end+=length;entries.push(Entry{kind,mode,path,offset,length,crc});
++        }
++        if pos!=data.len()||end!=payload{return Err(bad("inconsistent index size"));}drop(data);
++        if entries.iter().filter(|e|e.kind==LINK).map(|e|e.length).sum::<u64>()>8*1024*1024{return Err(bad("link data too large"));}
++        let mut buf=vec![0;CHUNK];let mut links=BTreeMap::new();for e in &entries{if e.kind==LINK{let mut out=Vec::with_capacity(e.length as usize);stream(&mut f,base,e,&mut out,&mut buf)?;links.insert(e.path.clone(),String::from_utf8(out).map_err(|_|bad("non-UTF8 link"))?);}}
++        validate(&entries,&links)?;Ok(Self{f,base,entries,links})
++    }
++    fn verify(&mut self)->Result<()>{let mut buf=vec![0;CHUNK];for e in &self.entries{stream(&mut self.f,self.base,e,&mut io::sink(),&mut buf)?;}Ok(())}
++    fn cat(&mut self,path:&str)->Result<()>{let i=self.entries.binary_search_by(|e|e.path.as_str().cmp(path)).map_err(|_|bad("path not found"))?;let e=&self.entries[i];if e.kind!=FILE{return Err(bad("not a regular file"));}stream(&mut self.f,self.base,e,&mut io::stdout().lock(),&mut vec![0;CHUNK])}
++    fn unpack(&mut self,dest:&Path)->Result<()> {
++        require_absent(dest)?;let parent=parent_dir(dest);fs::create_dir_all(parent)?;let tmp=temp_path(parent);let mut builder=fs::DirBuilder::new();builder.mode(0o700);builder.create(&tmp)?;
++        let result=(||{let mut buf=vec![0;CHUNK];
++            for e in &self.entries{let p=tmp.join(&e.path);match e.kind{DIR=>{builder.create(&p)?;},FILE=>{let mut f=OpenOptions::new().write(true).create_new(true).open(&p)?;stream(&mut self.f,self.base,e,&mut f,&mut buf)?;fs::set_permissions(&p,fs::Permissions::from_mode(e.mode&0o755|0o400))?;},_=>{}}}
++            for (path,target) in &self.links{symlink(target,tmp.join(path))?;}
++            for e in self.entries.iter().rev(){if e.kind==DIR{fs::set_permissions(tmp.join(&e.path),fs::Permissions::from_mode(e.mode&0o755|0o500))?;}}
++            require_absent(dest)?;fs::rename(&tmp,dest)
++        })();
++        if result.is_err(){for e in &self.entries{if e.kind==DIR{let _=fs::set_permissions(tmp.join(&e.path),fs::Permissions::from_mode(0o700));}}let _=fs::remove_dir_all(&tmp);}result
++    }
++}
++fn require_absent(p:&Path)->Result<()>{match fs::symlink_metadata(p){Ok(_)=>Err(io::Error::new(io::ErrorKind::AlreadyExists,"destination exists")),Err(e) if e.kind()==io::ErrorKind::NotFound=>Ok(()),Err(e)=>Err(e)}}
++fn parent_dir(p:&Path)->&Path{p.parent().filter(|x|!x.as_os_str().is_empty()).unwrap_or(Path::new("."))}
++fn temp_path(p:&Path)->PathBuf{p.join(format!(".fmg-{}-{}",std::process::id(),SystemTime::now().duration_since(UNIX_EPOCH).unwrap_or_default().as_nanos()))}
++fn walk(root:&Path,dir:&Path,out:&mut Vec<(String,PathBuf,fs::Metadata)>)->Result<()> {
++    for r in fs::read_dir(dir)?{let p=r?.path();let name=p.strip_prefix(root).map_err(|_|bad("source path"))?.to_str().ok_or_else(||bad("non-UTF8 path"))?.to_owned();path_ok(&name)?;let meta=fs::symlink_metadata(&p)?;let is_dir=meta.is_dir();out.push((name,p.clone(),meta));if out.len()>MAX_COUNT{return Err(bad("too many files"));}if is_dir{walk(root,&p,out)?;}}
++    Ok(())
++}
++fn pack(source:&Path,dest:&Path)->Result<()> {
++    require_absent(dest)?;let source=source.canonicalize()?;if !source.is_dir(){return Err(bad("source is not directory"));}
++    let parent=parent_dir(dest);fs::create_dir_all(parent)?;let abs_parent=parent.canonicalize()?;if abs_parent.starts_with(&source){return Err(bad("output inside source"));}
++    let mut paths=Vec::new();walk(&source,&source,&mut paths)?;paths.sort_by(|a,b|a.0.as_bytes().cmp(b.0.as_bytes()));
++    let ix:usize=paths.iter().map(|p|RECORD+p.0.len()).sum();if ix>MAX_INDEX{return Err(bad("index too large"));}
++    let tmp=temp_path(parent);let mut out=OpenOptions::new().write(true).create_new(true).open(&tmp)?;
++    let result=(||{out.seek(SeekFrom::Start((HEADER+ix) as u64))?;let mut entries=Vec::new();let mut links=BTreeMap::new();let mut offset=0u64;let mut buf=vec![0u8;CHUNK];
++        for (name,path,meta) in paths{let mode=meta.mode()&0o777;let mut length=0u64;let mut crc=!0u32;let kind;
++            if meta.is_dir(){kind=DIR;}else if meta.is_file(){kind=FILE;let mut inp=File::open(&path)?;let current=inp.metadata()?;if !current.is_file()||current.dev()!=meta.dev()||current.ino()!=meta.ino(){return Err(bad("source changed"));}loop{let n=inp.read(&mut buf)?;if n==0{break;}out.write_all(&buf[..n])?;crc=update(crc,&buf[..n]);length=length.checked_add(n as u64).ok_or_else(||bad("overflow"))?;}if length!=meta.len(){return Err(bad("source changed size"));}}
++            else if meta.file_type().is_symlink(){kind=LINK;let target=fs::read_link(&path)?.into_os_string().into_string().map_err(|_|bad("non-UTF8 link"))?;if !str_ok(&target){return Err(bad("invalid link"));}out.write_all(target.as_bytes())?;length=target.len() as u64;crc=update(crc,target.as_bytes());links.insert(name.clone(),target);}
++            else{return Err(bad("special files unsupported"));}
++            entries.push(Entry{kind,mode,path:name,offset,length,crc:!crc});offset=offset.checked_add(length).ok_or_else(||bad("overflow"))?;
++        }
++        if entries.iter().filter(|e|e.kind==LINK).map(|e|e.length).sum::<u64>()>8*1024*1024{return Err(bad("link data too large"));}
++        validate(&entries,&links)?;out.seek(SeekFrom::Start(0))?;out.write_all(MAGIC)?;out.write_all(&(entries.len() as u32).to_le_bytes())?;out.write_all(&0u32.to_le_bytes())?;out.write_all(&(ix as u64).to_le_bytes())?;out.write_all(&offset.to_le_bytes())?;
++        for e in entries{out.write_all(&[e.kind,0,0,0])?;out.write_all(&e.mode.to_le_bytes())?;out.write_all(&(e.path.len() as u32).to_le_bytes())?;out.write_all(&e.offset.to_le_bytes())?;out.write_all(&e.length.to_le_bytes())?;out.write_all(&e.crc.to_le_bytes())?;out.write_all(e.path.as_bytes())?;}
++        out.sync_all()?;fs::hard_link(&tmp,dest)
++    })();drop(out);let _=fs::remove_file(&tmp);result
++}
++fn main_result()->Result<()>{let a:Vec<String>=env::args().collect();match a.get(1).map(String::as_str){
++    Some("pack") if a.len()==4=>pack(Path::new(&a[2]),Path::new(&a[3])),
++    Some("list") if a.len()==3=>{let im=Image::open(Path::new(&a[2]))?;for e in im.entries{println!("{}\t{}\t{}",e.kind,e.length,e.path);}Ok(())},
++    Some("verify") if a.len()==3=>{let mut im=Image::open(Path::new(&a[2]))?;im.verify()?;println!("FMG verified: {} entries",im.entries.len());Ok(())},
++    Some("unpack") if a.len()==4=>Image::open(Path::new(&a[2]))?.unpack(Path::new(&a[3])),
++    Some("cat") if a.len()==4=>Image::open(Path::new(&a[2]))?.cat(&a[3]),
++    _=>Err(bad("usage: fmgfs pack DIR IMAGE | list IMAGE | verify IMAGE | unpack IMAGE DIR | cat IMAGE PATH"))}}
++fn main(){if let Err(e)=main_result(){eprintln!("fmgfs: {e}");std::process::exit(1);}}
++#[cfg(test)]
++mod tests{use super::*;#[test]fn crc_known(){assert_eq!(!update(!0,b"123456789"),0xcbf43926);}#[test]fn paths(){assert!(path_ok("Contents/MacOS/firefox").is_ok());for p in ["../x","/x","a//b","a/./b","a\\b"]{assert!(path_ok(p).is_err());}}#[test]fn roundtrip(){let root=temp_path(&env::temp_dir());fs::create_dir(&root).unwrap();let src=root.join("src");fs::create_dir(&src).unwrap();fs::write(src.join("a"),b"hello").unwrap();symlink("a",src.join("b")).unwrap();let p=root.join("t.fmg");pack(&src,&p).unwrap();let mut im=Image::open(&p).unwrap();im.verify().unwrap();let dst=root.join("out");im.unpack(&dst).unwrap();assert_eq!(fs::read(dst.join("b")).unwrap(),b"hello");fs::remove_dir_all(root).unwrap();}}
+diff --git a/tools/acer/fmg/fmg.py b/tools/acer/fmg/fmg.py
+new file mode 100755
+--- /dev/null
++++ b/tools/acer/fmg/fmg.py
+@@ -0,0 +1,198 @@
++#!/usr/bin/env python3
++"""FMG v1 reference implementation. Immutable image, not a kernel mount."""
++import argparse
++import binascii
++import os
++import pathlib
++import shutil
++import stat
++import struct
++import sys
++import tempfile
++from collections import deque
++from dataclasses import dataclass
++
++MAGIC=b'FMGFS1\0\0'
++HEADER=struct.Struct('<8sIIQQ')
++RECORD=struct.Struct('<B3xIIQQI')
++MAX_INDEX=32*1024*1024
++MAX_COUNT=100000
++MAX_PATH=4096
++CHUNK=128*1024
++DIR,FILE,LINK=1,2,3
++
++@dataclass(frozen=True)
++class Entry:
++    kind:int
++    mode:int
++    path:str
++    offset:int
++    length:int
++    crc:int
++
++def validate_path(p):
++    if not p or len(p.encode('utf-8'))>MAX_PATH or '\\' in p or any(ord(c)<32 or ord(c)==127 for c in p) or any(x in ('','.','..') for x in p.split('/')):
++        raise ValueError('invalid relative path: '+repr(p))
++
++def validate_tree(entries, links):
++    table={e.path:e for e in entries}
++    if len(table)!=len(entries): raise ValueError('duplicate path')
++    for e in entries:
++        validate_path(e.path)
++        parent=e.path.rpartition('/')[0]
++        if parent and (parent not in table or table[parent].kind!=DIR):
++            raise ValueError('missing or non-directory parent: '+e.path)
++    for path, target in links.items():
++        if not target or target.startswith('/') or '\\' in target or len(target.encode())>MAX_PATH or any(ord(c)<32 or ord(c)==127 for c in target):
++            raise ValueError('unsafe link: '+path)
++        cur=path.split('/')[:-1]; todo=deque(target.split('/')); hops=0
++        while todo:
++            part=todo.popleft()
++            if part in ('','.'): continue
++            if part=='..':
++                if not cur: raise ValueError('link escapes image: '+path)
++                cur.pop(); continue
++            cur.append(part); name='/'.join(cur)
++            e=table.get(name)
++            if e is None: raise ValueError('dangling link: '+path)
++            if e.kind==LINK:
++                hops+=1
++                if hops>40: raise ValueError('link loop: '+path)
++                cur.pop(); todo.extendleft(reversed(links[name].split('/')))
++            elif todo and e.kind!=DIR: raise ValueError('non-directory in link: '+path)
++
++def read_exact(f,n):
++    b=f.read(n)
++    if len(b)!=n: raise ValueError('truncated image')
++    return b
++
++class Image:
++    def __init__(self,path):
++        self.path=pathlib.Path(path)
++        self.f=self.path.open('rb')
++        try:
++            magic,n,res,ix,payload=HEADER.unpack(read_exact(self.f,HEADER.size))
++            if magic!=MAGIC or res or n>MAX_COUNT or ix>MAX_INDEX or HEADER.size+ix+payload!=os.fstat(self.f.fileno()).st_size:
++                raise ValueError('invalid FMG header')
++            buf=read_exact(self.f,ix); pos=0; end=0; last=b''; self.entries=[]; self.base=HEADER.size+ix
++            for _ in range(n):
++                if pos+RECORD.size>len(buf): raise ValueError('truncated index')
++                if buf[pos+1:pos+4]!=b'\0'*3: raise ValueError('reserved flags')
++                kind,mode,plen,offset,length,crc=RECORD.unpack_from(buf,pos); pos+=RECORD.size
++                if plen<1 or plen>MAX_PATH or pos+plen>len(buf): raise ValueError('bad path length')
++                raw=buf[pos:pos+plen]; pos+=plen
++                if raw<=last or kind not in (DIR,FILE,LINK) or mode&~0o777 or offset!=end or length>payload-end or (kind==DIR and (length or crc)) or (kind==LINK and (length<1 or length>MAX_PATH)):
++                    raise ValueError('invalid index record')
++                last=raw; end+=length
++                self.entries.append(Entry(kind,mode,raw.decode('utf-8'),offset,length,crc))
++            if pos!=len(buf) or end!=payload: raise ValueError('inconsistent index size')
++            self.by_path={e.path:e for e in self.entries}
++            if sum(e.length for e in self.entries if e.kind==LINK)>8*1024*1024: raise ValueError('link data too large')
++            self.links={e.path:self.read(e).decode('utf-8') for e in self.entries if e.kind==LINK}
++            validate_tree(self.entries,self.links)
++        except BaseException:
++            self.f.close(); raise
++    def close(self): self.f.close()
++    def __enter__(self): return self
++    def __exit__(self,*args): self.close()
++    def stream(self,e,out=None):
++        self.f.seek(self.base+e.offset); left=e.length; crc=0
++        while left:
++            b=read_exact(self.f,min(left,CHUNK)); crc=binascii.crc32(b,crc); left-=len(b)
++            if out is not None: out.write(b)
++        if crc!=e.crc: raise ValueError('CRC mismatch: '+e.path)
++    def read(self,e):
++        import io
++        out=io.BytesIO(); self.stream(e,out); return out.getvalue()
++    def verify(self):
++        for e in self.entries: self.stream(e)
++    def unpack(self,dest):
++        dest=pathlib.Path(dest)
++        # Publish only after all contents are verified. Destination must not exist.
++        if os.path.lexists(dest): raise FileExistsError(dest)
++        dest.parent.mkdir(parents=True,exist_ok=True)
++        tmp=pathlib.Path(tempfile.mkdtemp(prefix='.fmg-',dir=dest.parent))
++        try:
++            for e in self.entries:
++                p=tmp/e.path
++                if e.kind==DIR: p.mkdir(mode=0o700)
++                elif e.kind==FILE:
++                    with p.open('xb') as out: self.stream(e,out)
++                    p.chmod(e.mode & 0o755 | 0o400)
++            for e in self.entries:
++                if e.kind==LINK: (tmp/e.path).symlink_to(self.links[e.path])
++            for e in reversed(self.entries):
++                if e.kind==DIR: (tmp/e.path).chmod(e.mode & 0o755 | 0o500)
++            if os.path.lexists(dest): raise FileExistsError(dest)
++            os.rename(tmp,dest)
++        finally:
++            if tmp.exists():
++                for e in self.entries:
++                    if e.kind==DIR and (tmp/e.path).is_dir(): (tmp/e.path).chmod(0o700)
++                shutil.rmtree(tmp)
++
++def pack(source,dest):
++    source=pathlib.Path(source).resolve(strict=True); dest=pathlib.Path(dest).absolute()
++    if not source.is_dir(): raise ValueError('source must be a directory')
++    if source==dest.resolve() or source in dest.resolve().parents: raise ValueError('output inside source')
++    if os.path.lexists(dest): raise FileExistsError(dest)
++    paths=[]
++    def walk(directory):
++        for p in directory.iterdir():
++            rel=p.relative_to(source).as_posix(); validate_path(rel); s=p.lstat(); paths.append((rel,p,s))
++            if len(paths)>MAX_COUNT: raise ValueError('too many entries')
++            if stat.S_ISDIR(s.st_mode): walk(p)
++    walk(source); paths.sort(key=lambda r:r[0].encode()); ix=sum(RECORD.size+len(x[0].encode()) for x in paths)
++    if ix>MAX_INDEX: raise ValueError('index too large')
++    dest.parent.mkdir(parents=True,exist_ok=True)
++    fd,tmp=tempfile.mkstemp(prefix='.fmg-',dir=dest.parent); entries=[]; links={}; offset=0
++    try:
++        with os.fdopen(fd,'w+b') as out:
++            out.seek(HEADER.size+ix)
++            for name,p,s in paths:
++                mode=stat.S_IMODE(s.st_mode)&0o777; crc=length=0
++                if stat.S_ISDIR(s.st_mode): kind=DIR
++                elif stat.S_ISREG(s.st_mode):
++                    kind=FILE
++                    with os.fdopen(os.open(p,os.O_RDONLY|os.O_NOFOLLOW),'rb') as inp:
++                        if not stat.S_ISREG(os.fstat(inp.fileno()).st_mode): raise ValueError('source changed')
++                        while True:
++                            b=inp.read(CHUNK)
++                            if not b: break
++                            out.write(b); crc=binascii.crc32(b,crc); length+=len(b)
++                    if length!=s.st_size: raise ValueError('source changed: '+name)
++                elif stat.S_ISLNK(s.st_mode):
++                    kind=LINK; target=os.readlink(p); b=target.encode(); length=len(b); crc=binascii.crc32(b); out.write(b); links[name]=target
++                else: raise ValueError('special file: '+name)
++                entries.append(Entry(kind,mode,name,offset,length,crc)); offset+=length
++            if sum(e.length for e in entries if e.kind==LINK)>8*1024*1024: raise ValueError('link data too large')
++            validate_tree(entries,links)
++            out.seek(0); out.write(HEADER.pack(MAGIC,len(entries),0,ix,offset))
++            for e in entries:
++                b=e.path.encode(); out.write(RECORD.pack(e.kind,e.mode,len(b),e.offset,e.length,e.crc)); out.write(b)
++            out.flush(); os.fsync(out.fileno())
++        # link provides atomic no-overwrite publication for same-filesystem temp file.
++        os.link(tmp,dest)
++    finally: os.unlink(tmp)
++
++def main():
++    p=argparse.ArgumentParser(description=__doc__); sub=p.add_subparsers(dest='op',required=True)
++    q=sub.add_parser('pack'); q.add_argument('source'); q.add_argument('image')
++    for op in ('list','verify','unpack','cat'):
++        q=sub.add_parser(op); q.add_argument('image')
++        if op=='unpack': q.add_argument('destination')
++        if op=='cat': q.add_argument('path')
++    a=p.parse_args()
++    if a.op=='pack': pack(a.source,a.image); return
++    with Image(a.image) as im:
++        if a.op=='list':
++            for e in im.entries: print(f'{e.kind}\t{e.length}\t{e.path}')
++        elif a.op=='verify': im.verify(); print(f'FMG verified: {len(im.entries)} entries')
++        elif a.op=='unpack': im.unpack(a.destination)
++        elif a.op=='cat':
++            e=im.by_path[a.path]
++            if e.kind!=FILE: raise ValueError('not a regular file')
++            im.stream(e,sys.stdout.buffer)
++if __name__=='__main__':
++    try: main()
++    except (ValueError,OSError,KeyError,UnicodeError) as e: print(f'fmg: {e}',file=sys.stderr); sys.exit(1)
+diff --git a/tools/acer/fmg/pd-firefox b/tools/acer/fmg/pd-firefox
+new file mode 100755
+--- /dev/null
++++ b/tools/acer/fmg/pd-firefox
+@@ -0,0 +1,155 @@
++#!/usr/bin/env python3
++"""Package and install a locally supplied native Intel Firefox.app as FMG."""
++import argparse
++import hashlib
++import json
++import os
++import pathlib
++import plistlib
++import re
++import shutil
++import stat
++import struct
++import subprocess
++import sys
++import tempfile
++import time
++
++# Use fmg.py beside this script, or in the installed share directory.
++HERE=pathlib.Path(__file__).resolve().parent
++for p in (HERE,HERE.parent/'share'/'fmg'):
++    if (p/'fmg.py').is_file(): sys.path.insert(0,str(p)); break
++import fmg
++
++HEX=re.compile(r'^[0-9a-f]{64}$')
++PROFILE=re.compile(r'^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$')
++X86_64=0x01000007
++MOZ_IDS={'org.mozilla.firefox','org.mozilla.nightly','org.mozilla.firefoxdeveloperedition','org.mozilla.firefoxbeta'}
++PREFS='// FMG managed cache limits v1; no sandbox changes.\nuser_pref("browser.cache.disk.smart_size.enabled", false);\nuser_pref("browser.cache.disk.capacity", 131072);\n'
++
++def digest(path):
++    h=hashlib.sha256()
++    with open(path,'rb') as f:
++        while True:
++            b=f.read(1024*1024)
++            if not b: break
++            h.update(b)
++    return h.hexdigest()
++
++def x64_macho(path):
++    # Validate the architecture table and the thin slice header, not executable authenticity.
++    size=path.stat().st_size
++    with path.open('rb') as f:
++        hdr=f.read(8)
++        if len(hdr)!=8: return False
++        if hdr[:4]==b'\xcf\xfa\xed\xfe': return size>=32 and int.from_bytes(hdr[4:],'little')==X86_64
++        if hdr[:4]==b'\xfe\xed\xfa\xcf': return size>=32 and int.from_bytes(hdr[4:],'big')==X86_64
++        fm={b'\xca\xfe\xba\xbe':('>',20),b'\xbe\xba\xfe\xca':('<',20),b'\xca\xfe\xba\xbf':('>',32),b'\xbf\xba\xfe\xca':('<',32)}
++        if hdr[:4] not in fm: return False
++        order,width=fm[hdr[:4]]; count=struct.unpack(order+'I',hdr[4:])[0]
++        if count<1 or count>64 or 8+count*width>size: return False
++        records=f.read(count*width)
++        for i in range(count):
++            row=records[i*width:(i+1)*width]; cpu=struct.unpack_from(order+'I',row)[0]
++            if cpu!=X86_64: continue
++            off,length=struct.unpack_from(order+('II' if width==20 else 'QQ'),row,8)
++            if off<8+count*width or length<32 or off>size or length>size-off: continue
++            f.seek(off); thin=f.read(8)
++            if thin[:4]==b'\xcf\xfa\xed\xfe' and int.from_bytes(thin[4:],'little')==X86_64: return True
++            if thin[:4]==b'\xfe\xed\xfa\xcf' and int.from_bytes(thin[4:],'big')==X86_64: return True
++        return False
++
++def bundle(app):
++    app=pathlib.Path(app)
++    if not app.is_dir() or app.is_symlink(): raise ValueError('expected real .app directory')
++    info=app/'Contents'/'Info.plist'
++    if not info.is_file() or not info.resolve().is_relative_to(app.resolve()): raise ValueError('missing or external Info.plist')
++    with info.open('rb') as f: p=plistlib.load(f)
++    exe=p.get('CFBundleExecutable'); name=p.get('CFBundleIdentifier')
++    if name not in MOZ_IDS or not isinstance(exe,str) or not PROFILE.fullmatch(exe) or exe in ('.','..'): raise ValueError('not a supported Firefox application bundle')
++    binary=app/'Contents'/'MacOS'/exe
++    if not binary.is_file() or not binary.resolve().is_relative_to(app.resolve()) or not binary.stat().st_mode&0o111 or not x64_macho(binary): raise ValueError('Firefox executable is not an x86-64 Mach-O binary')
++    return {'bundle_id':name,'version':str(p.get('CFBundleShortVersionString','unknown')),'executable':str(binary),'architecture':'x86_64'}
++
++def private_dir(path,create=True):
++    path=pathlib.Path(path)
++    if create: path.mkdir(mode=0o700,parents=True,exist_ok=True)
++    s=path.lstat()
++    if not stat.S_ISDIR(s.st_mode) or s.st_uid!=os.getuid() or s.st_mode&0o077: raise ValueError('store/profile must be a private user-owned directory: '+str(path))
++    return path
++
++def pack(app,image,engine=None):
++    meta=bundle(app)
++    if engine: subprocess.run([engine,'pack',str(app),str(image)],check=True)
++    else: fmg.pack(app,image)
++    return {'image':str(image),'sha256':digest(image),'bundle_id':meta['bundle_id'],'version':meta['version']}
++
++def install(image,store,expected=None,engine=None):
++    store=private_dir(store); installs=private_dir(store/'apps')
++    # Snapshot the input so digest and extraction refer to the same bytes even if
++    # the source is changed by a different process during install.
++    fd,snap=tempfile.mkstemp(prefix='.image-',dir=store); snap=pathlib.Path(snap)
++    tmp=None
++    try:
++        h=hashlib.sha256()
++        with os.fdopen(fd,'wb') as out, open(image,'rb') as inp:
++            while True:
++                b=inp.read(1024*1024)
++                if not b: break
++                h.update(b); out.write(b)
++        key=h.hexdigest()
++        if expected is not None and (not HEX.fullmatch(expected) or key!=expected): raise ValueError('SHA-256 mismatch')
++        dest=installs/key
++        if dest.exists():
++            private_dir(dest)
++            meta=bundle(dest/'Firefox.app')
++            return {'id':key,'cached':True,**meta}
++        tmp=pathlib.Path(tempfile.mkdtemp(prefix='.install-',dir=installs))
++        app=tmp/'Firefox.app'
++        if engine: subprocess.run([engine,'unpack',str(snap),str(app)],check=True)
++        else:
++            with fmg.Image(snap) as im: im.unpack(app)
++        meta=bundle(app)
++        try: os.rename(tmp,dest); tmp=None
++        except OSError:
++            if not dest.is_dir(): raise
++            private_dir(dest); bundle(dest/'Firefox.app')
++        return {'id':key,'cached':False,**bundle(dest/'Firefox.app')}
++    finally:
++        snap.unlink(missing_ok=True)
++        if tmp is not None and tmp.exists(): shutil.rmtree(tmp)
++
++def launch_plan(store,key,profile=None,low_memory=False):
++    if not HEX.fullmatch(key): raise ValueError('invalid installation ID')
++    store=private_dir(store); apps=private_dir(store/'apps'); installed=private_dir(apps/key,create=False)
++    meta=bundle(installed/'Firefox.app')
++    if profile is None: profile='lowmem' if low_memory else 'default'
++    if not PROFILE.fullmatch(profile) or profile in ('.','..'): raise ValueError('invalid profile name')
++    profiles=private_dir(store/'profiles'); profile_dir=private_dir(profiles/profile)
++    if low_memory:
++        userjs=profile_dir/'user.js'
++        if os.path.lexists(userjs):
++            if userjs.is_symlink() or not userjs.is_file() or userjs.read_text()!=PREFS: raise ValueError('existing user.js is not managed by FMG; choose a fresh profile')
++        else:
++            with userjs.open('x') as f: f.write(PREFS)
++    # Absolute app path and a persistent profile; no sandbox or GPU flags changed.
++    return {'argv':[meta['executable'],'-no-remote','-profile',str(profile_dir)],'profile':str(profile_dir),'cache_limit_kib':131072 if low_memory else None,'version':meta['version']}
++
++def main():
++    p=argparse.ArgumentParser(description=__doc__)
++    p.add_argument('--store',type=pathlib.Path,default=pathlib.Path.home()/'.fmg-firefox'); p.add_argument('--engine',help='path to compiled Rust fmgfs; defaults to Python reference')
++    sub=p.add_subparsers(dest='op',required=True)
++    q=sub.add_parser('pack'); q.add_argument('app',type=pathlib.Path); q.add_argument('image',type=pathlib.Path)
++    q=sub.add_parser('install'); q.add_argument('image',type=pathlib.Path); q.add_argument('--sha256')
++    q=sub.add_parser('run'); q.add_argument('id'); q.add_argument('--profile'); q.add_argument('--low-memory',action='store_true'); q.add_argument('--dry-run',action='store_true')
++    a=p.parse_args()
++    if a.op=='pack': result=pack(a.app,a.image,a.engine)
++    elif a.op=='install': result=install(a.image,a.store,a.sha256,a.engine)
++    else:
++        if not a.dry_run and (sys.platform!='darwin' or os.getuid()==0): raise ValueError('real launch requires an unprivileged PureDarwin/macOS user session')
++        result=launch_plan(a.store.resolve(),a.id,a.profile,a.low_memory)
++        if not a.dry_run: os.execv(result['argv'][0],result['argv'])
++    print(json.dumps(result,indent=2))
++if __name__=='__main__':
++    try: main()
++    except (ValueError,OSError,KeyError,TypeError,subprocess.CalledProcessError) as e: print('pd-firefox:',e,file=sys.stderr); sys.exit(1)
+diff --git a/tools/acer/fmg/install-tools.sh b/tools/acer/fmg/install-tools.sh
+new file mode 100755
+--- /dev/null
++++ b/tools/acer/fmg/install-tools.sh
+@@ -0,0 +1,23 @@
++#!/bin/sh
++set -eu
++base=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
++prefix=${1:-"$HOME/.local"}
++mkdir -p "$prefix/bin" "$prefix/share/fmg"
++install -m 644 "$base/fmg.py" "$prefix/share/fmg/fmg.py"
++install -m 755 "$base/pd-firefox" "$prefix/bin/pd-firefox"
++if command -v cargo >/dev/null 2>&1; then
++    cargo test --offline --manifest-path "$base/fmg/Cargo.toml"
++    cargo build --release --offline --manifest-path "$base/fmg/Cargo.toml"
++    python3 "$base/tests/cross_engine.py" "$base/fmg/target/release/fmgfs"
++    install -m 755 "$base/fmg/target/release/fmgfs" "$prefix/bin/fmgfs"
++else
++    printf '%s\n' 'Cargo missing: Rust FMG engine not installed; Python reference available.' >&2
++fi
++cat > "$prefix/bin/fmg" <<'SH'
++#!/bin/sh
++base=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
++if [ -x "$base/fmgfs" ]; then exec "$base/fmgfs" "$@"; fi
++exec python3 "$base/../share/fmg/fmg.py" "$@"
++SH
++chmod 755 "$prefix/bin/fmg"
++printf 'Tools installed under %s/bin\n' "$prefix"
+diff --git a/tools/acer/fmg/FORMAT.md b/tools/acer/fmg/FORMAT.md
+new file mode 100644
+--- /dev/null
++++ b/tools/acer/fmg/FORMAT.md
+@@ -0,0 +1,11 @@
++# FMGFS v1 format
++
++Little-endian, immutable indexed userspace filesystem image. No partition table or kernel mount; backing store may be ext4, APFS, HFS+, or another filesystem. File contents are uncompressed. Maximum 100,000 entries, 32 MiB index, 8 MiB symlink target data, 4096-byte paths. Readers must fail closed on unknown flags or malformed structure.
++
++Header (32 bytes): magic `46 4d 47 46 53 31 00 00` (FMGFS1), count u32, reserved u32 zero, index length u64, payload length u64. Physical file length equals 32 + index length + payload length.
++
++Index: count records, sorted by UTF-8 path bytes, with no duplicates. Record fixed prefix 32 bytes: kind u8 (1 dir, 2 file, 3 symlink), 3 reserved zero bytes, mode u32 (only lower 9 permission bits), path byte length u32, payload relative offset u64, payload length u64, standard IEEE CRC-32 u32; then UTF-8 path bytes. Paths are relative and contain no empty, dot, dot-dot, control or backslash components. Parent directory records must exist. Offsets are contiguous in index order, directories have length and CRC zero. A symlink's payload is a UTF-8 relative target. Link chains must terminate within the image, cannot traverse outside it or loop, and cannot resolve via missing entries. Max 40 link traversals. Special files are not supported.
++
++Payload: file bytes and link target bytes, contiguous, no padding. CRC covers each payload, not the metadata, and detects accidental corruption, not malicious tampering. Use independently trusted whole-image SHA-256 and software signature/provenance verification for trusted packages. FMG is not an application security boundary: installed programs execute with user permissions.
++
++No xattrs, ACLs, ownership, timestamps, hardlink identity, encryption, compression, journal, block allocation, writable mount, kernel VFS registration or FUSE driver yet. Extraction normalizes permissions to remove group/other write access and guarantees owner readability/traversability. Extraction is into a fresh private directory under a trusted parent; do not use shared writable parents or concurrently mutate pack sources. The pack operation publishes by same-filesystem hard link and needs a backing filesystem with hardlink support. Interrupted installation can leave temporary files; no crash-consistent on-disk journal is promised. Use a non-root account for launching programs.
+diff --git a/tools/acer/fmg/README.md b/tools/acer/fmg/README.md
+new file mode 100644
+--- /dev/null
++++ b/tools/acer/fmg/README.md
+@@ -0,0 +1,48 @@
++# PureDarwin Acer FMGFS + Firefox port adapter v0.1
++
++Experimental source add-on to the Acer PureDarwin project at upstream commit `4edd63a20f65ca941233ee7cd4da01fe5e4f0953`. This release adds an immutable, portable `.fmg` filesystem-image format, not a new bootable or writable kernel filesystem. It preserves the previous Linux GUI package subsystem in `previous-release/` and does not replace the original disk filesystem or rebuild the boot image.
++
++## Install / test
++
++Use Python 3.9+ and, for the Rust engine, Rust/Cargo 1.65+ on a Unix-like supported host. `./install-tools.sh` builds the engine if Cargo is available, runs Rust tests and checks interoperability. No crates are downloaded. If Cargo is unavailable, it installs the Python reference only. Add `$HOME/.local/bin` to PATH. On a host with Rust, use `cargo test --offline --manifest-path fmg/Cargo.toml` and `cargo build --release --offline --manifest-path fmg/Cargo.toml`. See `FORMAT.md`.
++
++```sh
++python3 tests/test_fmg.py
++python3 tests/benchmark_fmg.py
++# Run from the source folder:
++python3 fmg.py pack ./my-directory ./my-app.fmg
++python3 fmg.py verify ./my-app.fmg
++python3 fmg.py list ./my-app.fmg
++python3 fmg.py unpack ./my-app.fmg ./fresh-output
++# If Rust is installed:
++fmgfs list ./my-app.fmg
++```
++
++`fmgfs` supports pack/list/verify/unpack/cat. Indexed lookup avoids scanning file payloads, and the engine streams file contents in 128 KiB buffers; the index and link map consume additional memory. No compression or filesystem-wide mmap is used. These are design choices, not measured speed or RAM improvements over existing filesystems. The reference benchmark uses a synthetic bundle only. See `HOST-TESTS.txt` and `HOST-BENCHMARK.json`.
++
++## Native Firefox packaging
++
++Start with a locally supplied authentic Intel or universal macOS Firefox.app. Verify the original signature on a trusted Mac before packaging. Run on a regular user account, not the root desktop used by the previous Acer preview. The adapter requires Python 3.9+ on the target; install it first or use the built Rust engine to unpack manually.
++
++```sh
++./pd-firefox pack /path/to/Firefox.app ./Firefox.fmg
++./pd-firefox install ./Firefox.fmg --sha256 SHA256_PRINTED_BY_PACK
++./pd-firefox run INSTALL_ID --dry-run
++./pd-firefox run INSTALL_ID
++# Optional, separate profile and 128 MiB disk cache cap, not a RAM guarantee:
++./pd-firefox run INSTALL_ID --low-memory
++# Use the compiled Rust engine for pack/install instead of Python:
++./pd-firefox --engine /path/to/fmgfs pack /path/to/Firefox.app ./Firefox.fmg
++```
++
++Install copies and hashes the archive, extracts it once into a private content-addressed app directory and checks Firefox's bundle ID and executable architecture. Subsequent launch by ID uses the cached app, even when the FMG image is absent. Profiles live separately. The executable is not rebuilt, and its sandbox settings are not weakened. The low-memory profile only caps disk cache; it does not guarantee lower browser RAM or faster pages. Do not use this experimental OS as a daily browser until its security, sandbox, TLS and update behavior is independently verified.
++
++The Firefox source-build recipe is `firefox/mozconfig-puredarwin-opt`. It requests optimized Rust and standard optimized C/C++ builds, with optional PGO on a supported Intel macOS build host. The full Gecko tree is not bundled or compiled here. PureDarwin upstream reports stock Firefox running since October 2026; this does not establish compatibility with any arbitrary Firefox version or our Acer image. See `firefox/README.md`.
++
++## Verified vs blocked
++
++- Python FMG and simulated Firefox package/launch planning: tested by 25 host tests (Linux).
++- Rust implementation and cross-engine tests: source provided, not compiled here (no Rust toolchain; apt update timed out).
++- The sample `.fmg` contains example data, not an actual Firefox binary.
++- No native Firefox launch, XNU FMG execution, actual browser performance, Radeon GPU acceleration, kernel mounting, or boot image rebuild verified.
++- Next: compile the Rust engine for the PureDarwin x86_64 target with its compatible SDK/runtime, verify ABI and toolchain, run it in the VM, install a trusted Firefox.app, verify process sandbox/GUI/graphics and network behavior, benchmark startup and browsing on the physical Acer. Keep ext4 as the backing filesystem until a VFS driver and robust crash-recovery model are designed and tested.
+diff --git a/tools/acer/fmg/firefox/README.md b/tools/acer/fmg/firefox/README.md
+new file mode 100644
+--- /dev/null
++++ b/tools/acer/fmg/firefox/README.md
+@@ -0,0 +1,12 @@
++# Native Firefox port adapter
++
++This is a packaging/launch adapter for a locally supplied Intel or universal macOS Firefox.app. It does not ship Gecko, replace Firefox's Rust/C++ rendering engine, or claim a new browser build. The PureDarwin upstream commit used by the Acer project reports unmodified macOS Firefox running on its Cocoa frameworks. That report is upstream evidence only, not a run on the Acer preview.
++
++- https://github.com/PureDarwin/PureDarwin/blob/4edd63a20f65ca941233ee7cd4da01fe5e4f0953/README.md
++- https://firefox-source-docs.mozilla.org/setup/macos_build.html
++- https://firefox-source-docs.mozilla.org/performance/Benchmarking.html
++- https://firefox-source-docs.mozilla.org/build/buildsystem/pgo.html
++
++Use an official, supported, security-updated Firefox for Mac obtained from Mozilla, extract the .app on a trusted machine, and verify provenance and signing there. FMG is not a signature verification system. It does not preserve extended attributes, ACLs, ownership, timestamps or hardlink identity. Do not redistribute Mozilla's branded builds without respecting their distribution and trademark requirements.
++
++The supplied mozconfig is an experimental source-build recipe, not a validated cross-build. Use Mozilla's supported build-host procedure and `./mach build` then `./mach package`; use an actual packaged app, not a symlink farm from an object directory. PGO is optional and needs a supported profiling host. Stock release Firefox already uses optimization; this is not a claim that our custom config beats stock Firefox. Do not disable security sandboxing, site isolation, certificate validation or WebRender checks. There is no browser-specific acceleration claim until tests pass on the physical device.
+diff --git a/tools/acer/fmg/firefox/mozconfig-puredarwin-opt b/tools/acer/fmg/firefox/mozconfig-puredarwin-opt
+new file mode 100644
+--- /dev/null
++++ b/tools/acer/fmg/firefox/mozconfig-puredarwin-opt
+@@ -0,0 +1,12 @@
++# Experimental Intel macOS-compatible build, intended for a supported macOS build host.
++# Copy to a clean Firefox source checkout or set MOZCONFIG to this file.
++# Do not overwrite upstream release configuration or disable Firefox sandboxing.
++mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/obj-pd-opt
++mk_add_options MOZ_PARALLEL_BUILD=3
++ac_add_options --enable-project=browser
++ac_add_options --target=x86_64-apple-darwin
++ac_add_options --enable-optimize
++ac_add_options --disable-debug
++ac_add_options RUSTC_OPT_LEVEL=2
++# Optional: on a supported Intel macOS build host, separately benchmark PGO.
++# ac_add_options MOZ_PGO=1
+diff --git a/tools/acer/fmg/tests/test_fmg.py b/tools/acer/fmg/tests/test_fmg.py
+new file mode 100644
+--- /dev/null
++++ b/tools/acer/fmg/tests/test_fmg.py
+@@ -0,0 +1,116 @@
++import importlib.machinery
++import importlib.util
++import os
++import pathlib
++import plistlib
++import shutil
++import struct
++import sys
++import tempfile
++import unittest
++
++ROOT=pathlib.Path(__file__).resolve().parents[1]; sys.path.insert(0,str(ROOT))
++import fmg
++loader=importlib.machinery.SourceFileLoader('pd_firefox',str(ROOT/'pd-firefox'))
++spec=importlib.util.spec_from_loader(loader.name,loader); ff=importlib.util.module_from_spec(spec); loader.exec_module(ff)
++
++def fixture(root,arch=ff.X86_64):
++    app=root/'Firefox.app'; mac=app/'Contents'/'MacOS'; mac.mkdir(parents=True)
++    with (app/'Contents'/'Info.plist').open('wb') as f: plistlib.dump({'CFBundleIdentifier':'org.mozilla.firefox','CFBundleExecutable':'firefox','CFBundleShortVersionString':'fixture-only'},f)
++    # Synthetic Mach-O header for architecture checks; never executed.
++    p=mac/'firefox'; p.write_bytes(struct.pack('<IIIIIIII',0xfeedfacf,arch,3,2,0,0,0,0)); p.chmod(0o755)
++    (mac/'example.dat').write_bytes(b'FMG fixture\0'*1000)
++    (mac/'link').symlink_to('example.dat'); return app
++
++class TestFMG(unittest.TestCase):
++    def setUp(self): self.t=tempfile.TemporaryDirectory(); self.root=pathlib.Path(self.t.name); self.src=self.root/'src'; self.src.mkdir(); self.im=self.root/'test.fmg'
++    def tearDown(self): self.t.cleanup()
++    def make(self):
++        (self.src/'dir').mkdir(); p=self.src/'dir'/'hello'; p.write_bytes(b'hello\x00world'); p.chmod(0o755); (self.src/'alias').symlink_to('dir/hello'); fmg.pack(self.src,self.im)
++    def test_roundtrip(self):
++        self.make()
++        with fmg.Image(self.im) as im: im.verify(); im.unpack(self.root/'out')
++        self.assertEqual((self.root/'out'/'alias').read_bytes(),b'hello\0world'); self.assertTrue((self.root/'out'/'alias').is_symlink()); self.assertEqual((self.root/'out'/'dir'/'hello').stat().st_mode&0o777,0o755)
++    def test_reproducible(self):
++        self.make(); other=self.root/'second.fmg'; fmg.pack(self.src,other); self.assertEqual(ff.digest(self.im),ff.digest(other))
++    def test_empty(self):
++        fmg.pack(self.src,self.im)
++        with fmg.Image(self.im) as im: self.assertEqual(im.entries,[]); im.verify()
++    def test_crc(self):
++        self.make(); b=bytearray(self.im.read_bytes()); b[-1]^=1; self.im.write_bytes(b)
++        with fmg.Image(self.im) as im:
++            with self.assertRaises(ValueError): im.unpack(self.root/'out')
++        self.assertFalse((self.root/'out').exists())
++    def test_header_truncated(self):
++        self.make(); self.im.write_bytes(self.im.read_bytes()[:-1]);
++        with self.assertRaises(ValueError): fmg.Image(self.im)
++    def test_path_traversal(self):
++        (self.src/'abc').write_bytes(b'hi'); fmg.pack(self.src,self.im); b=bytearray(self.im.read_bytes()); b[64:67]=b'../'; self.im.write_bytes(b)
++        with self.assertRaises(ValueError): fmg.Image(self.im)
++    def test_unsafe_link(self):
++        (self.src/'bad').symlink_to('../outside');
++        with self.assertRaises(ValueError): fmg.pack(self.src,self.im)
++        self.assertFalse(self.im.exists())
++    def test_absolute_link(self):
++        (self.src/'bad').symlink_to('/etc/passwd');
++        with self.assertRaises(ValueError): fmg.pack(self.src,self.im)
++    def test_loop(self):
++        (self.src/'a').symlink_to('b'); (self.src/'b').symlink_to('a');
++        with self.assertRaises(ValueError): fmg.pack(self.src,self.im)
++    def test_internal_framework_links(self):
++        d=self.src/'Framework'/'Versions'/'A'; d.mkdir(parents=True); (d/'lib').write_bytes(b'framework'); (d.parent/'Current').symlink_to('A'); (d.parent.parent/'lib').symlink_to('Versions/Current/lib'); fmg.pack(self.src,self.im)
++        with fmg.Image(self.im) as im: im.unpack(self.root/'out')
++        self.assertEqual((self.root/'out'/'Framework'/'lib').read_bytes(),b'framework')
++    def test_link_escape_via_symlink(self):
++        (self.src/'a').symlink_to('.'); (self.src/'b').symlink_to('a/../outside');
++        with self.assertRaises(ValueError): fmg.pack(self.src,self.im)
++    def test_no_overwrite(self):
++        self.make(); (self.root/'out').mkdir()
++        with fmg.Image(self.im) as im:
++            with self.assertRaises(FileExistsError): im.unpack(self.root/'out')
++        with self.assertRaises(FileExistsError): fmg.pack(self.src,self.im)
++    def test_special_file(self):
++        os.mkfifo(self.src/'fifo')
++        with self.assertRaises(ValueError): fmg.pack(self.src,self.im)
++    def test_large_file(self):
++        p=self.src/'large'; p.write_bytes(bytes(range(256))*32768); fmg.pack(self.src,self.im)
++        with fmg.Image(self.im) as im: im.verify(); im.unpack(self.root/'out')
++        self.assertEqual(ff.digest(p),ff.digest(self.root/'out'/'large'))
++    def test_bad_index_offsets(self):
++        self.make(); b=bytearray(self.im.read_bytes()); struct.pack_into('<Q',b,32+12,2); self.im.write_bytes(b)
++        with self.assertRaises(ValueError): fmg.Image(self.im)
++
++class TestFirefox(unittest.TestCase):
++    def setUp(self): self.t=tempfile.TemporaryDirectory(); self.root=pathlib.Path(self.t.name); self.store=self.root/'store'; self.app=fixture(self.root); self.im=self.root/'firefox.fmg'
++    def tearDown(self): self.t.cleanup()
++    def pack_install(self):
++        meta=ff.pack(self.app,self.im); return ff.install(self.im,self.store,meta['sha256'])
++    def test_pack_install_launch_plan(self):
++        m=self.pack_install(); plan=ff.launch_plan(self.store,m['id']); self.assertTrue(pathlib.Path(plan['argv'][0]).exists()); self.assertFalse(m['cached']); self.assertEqual(plan['argv'][1],'-no-remote'); self.assertNotIn('sandbox',' '.join(plan['argv'])); self.assertFalse((pathlib.Path(plan['profile'])/'user.js').exists())
++    def test_cached_no_image_needed(self):
++        m=self.pack_install(); self.assertTrue(ff.install(self.im,self.store)['cached']); self.im.unlink(); self.assertTrue(ff.launch_plan(self.store,m['id'])['argv'])
++    def test_reject_wrong_hash(self):
++        ff.pack(self.app,self.im)
++        with self.assertRaises(ValueError): ff.install(self.im,self.store,'0'*64)
++    def test_reject_arm_only(self):
++        p=self.app/'Contents'/'MacOS'/'firefox'; p.write_bytes(struct.pack('<IIIIIIII',0xfeedfacf,0x0100000c,3,2,0,0,0,0))
++        with self.assertRaises(ValueError): ff.pack(self.app,self.im)
++    def test_fat_x64(self):
++        p=self.app/'Contents'/'MacOS'/'firefox'; thin=p.read_bytes(); p.write_bytes(struct.pack('>IIIIIII',0xcafebabe,1,ff.X86_64,3,28,32,0)+thin); self.assertTrue(ff.x64_macho(p))
++    def test_profile_separate(self):
++        m=self.pack_install(); plan=ff.launch_plan(self.store,m['id'],low_memory=True); self.assertEqual(plan['cache_limit_kib'],131072); prefs=(pathlib.Path(plan['profile'])/'user.js').read_text(); self.assertIn('131072',prefs); self.assertNotIn('security.sandbox',prefs); self.assertNotIn('fission',prefs); self.assertNotEqual(plan['profile'],ff.launch_plan(self.store,m['id'])['profile'])
++    def test_profile_refuses_overwrite(self):
++        m=self.pack_install(); plan=ff.launch_plan(self.store,m['id']); user=pathlib.Path(plan['profile'])/'user.js'; user.write_text('custom')
++        with self.assertRaises(ValueError): ff.launch_plan(self.store,m['id'],profile='default',low_memory=True)
++        self.assertEqual(user.read_text(),'custom')
++    def test_missing_install(self):
++        with self.assertRaises(FileNotFoundError): ff.launch_plan(self.store,'1'*64)
++        self.assertFalse((self.store/'apps'/('1'*64)).exists())
++    def test_private_store(self):
++        self.store.mkdir(mode=0o777); self.store.chmod(0o777); ff.pack(self.app,self.im)
++        with self.assertRaises(ValueError): ff.install(self.im,self.store)
++    def test_profile_escape(self):
++        m=self.pack_install()
++        with self.assertRaises(ValueError): ff.launch_plan(self.store,m['id'],profile='../escape')
++
++if __name__=='__main__': unittest.main(verbosity=2)
+diff --git a/tools/acer/fmg/tests/benchmark_fmg.py b/tools/acer/fmg/tests/benchmark_fmg.py
+new file mode 100644
+--- /dev/null
++++ b/tools/acer/fmg/tests/benchmark_fmg.py
+@@ -0,0 +1,23 @@
++"""Measure FMG reference operations on a synthetic bundle, not Firefox execution."""
++import json, pathlib, statistics, tempfile, time, platform, sys
++sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent))
++from test_fmg import fixture, ff, fmg
++
++def measure(fn):
++    t=time.perf_counter(); value=fn(); return value,(time.perf_counter()-t)*1000
++
++with tempfile.TemporaryDirectory() as t:
++    root=pathlib.Path(t); app=fixture(root); data=app/'Contents'/'Resources'; data.mkdir()
++    block=bytes(range(256))*4096
++    with (data/'64MiB-fixture.dat').open('wb') as out:
++        for _ in range(64): out.write(block)
++    for i in range(256): (data/f'{i:04d}.dat').write_bytes(block[:4096])
++    image=root/'test.fmg'; store=root/'store'
++    meta,pack_ms=measure(lambda:ff.pack(app,image))
++    def verify():
++        with fmg.Image(image) as im: im.verify()
++    _,verify_ms=measure(verify)
++    installed,install_ms=measure(lambda:ff.install(image,store,meta['sha256']))
++    image_size=image.stat().st_size; image.unlink()
++    samples=[measure(lambda:ff.launch_plan(store,installed['id']))[1] for _ in range(30)]
++    print(json.dumps({'environment':platform.platform(),'engine':'Python reference','fixture':'synthetic 64 MiB data + 256 small files + synthetic Mach-O header; not Firefox','image_bytes':image_size,'pack_ms':round(pack_ms,2),'verify_ms':round(verify_ms,2),'first_install_ms':round(install_ms,2),'warm_launch_plan_median_ms':round(statistics.median(samples),3),'warm_launch_plan_samples':len(samples),'page_cache':'not flushed; first install not guaranteed cold disk','actual_browser_launched':False},indent=2))
+diff --git a/tools/acer/fmg/tests/cross_engine.py b/tools/acer/fmg/tests/cross_engine.py
+new file mode 100644
+--- /dev/null
++++ b/tools/acer/fmg/tests/cross_engine.py
+@@ -0,0 +1,12 @@
++"""Run only after compiling Rust. Tests byte compatibility, not a Darwin boot."""
++import pathlib, subprocess, sys, tempfile
++ROOT=pathlib.Path(__file__).resolve().parents[1]; sys.path.insert(0,str(ROOT)); import fmg
++engine=pathlib.Path(sys.argv[1]).resolve(strict=True)
++with tempfile.TemporaryDirectory() as t:
++    root=pathlib.Path(t); src=root/'src'; src.mkdir(); (src/'a').write_bytes(b'FMG\0'*100000); (src/'a').chmod(0o755); (src/'link').symlink_to('a')
++    p=root/'python.fmg'; r=root/'rust.fmg'; fmg.pack(src,p)
++    subprocess.run([engine,'verify',p],check=True); subprocess.run([engine,'unpack',p,root/'rust-output'],check=True)
++    subprocess.run([engine,'pack',src,r],check=True); assert p.read_bytes()==r.read_bytes()
++    with fmg.Image(r) as im: im.verify(); im.unpack(root/'python-output')
++    assert (root/'rust-output'/'link').read_bytes()==(root/'python-output'/'link').read_bytes()
++    print('Rust/Python FMG cross-engine round trip passed')

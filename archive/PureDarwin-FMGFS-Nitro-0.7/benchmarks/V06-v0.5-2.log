@@ -1,0 +1,6 @@
+[6278:6278:1204/170203.043093:ERROR:dbus/object_proxy.cc:573] Failed to call method: org.freedesktop.DBus.Properties.GetAll: object_path= /org/freedesktop/UPower/devices/DisplayDevice: org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.UPower was not provided by any .service files
+[6278:6316:1204/170204.823817:FATAL:dbus/bus.cc:1246] D-Bus connection was disconnected. Aborting.
+[6336:6345:1204/170204.823586:ERROR:ui/gfx/x/connection.cc:66] X connection error received.
+[6336:6336:1204/170204.823697:ERROR:ui/gfx/x/connection.cc:66] X connection error received.
+[1204/170204.856932:ERROR:third_party/crashpad/crashpad/util/file/file_io_posix.cc:145] open /sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq: No such file or directory (2)
+[1204/170204.857014:ERROR:third_party/crashpad/crashpad/util/file/file_io_posix.cc:145] open /sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq: No such file or directory (2)

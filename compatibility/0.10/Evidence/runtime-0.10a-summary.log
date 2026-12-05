@@ -1,0 +1,128 @@
+OPENMAC_PROBE_START
+OPENMAC_SYSTEM Darwin 25.5.0 x86_64
+OPENMAC_VOLUME_MOUNTED
+OPENMAC_TEST runtime native-fixture
+OPENMAC_RESULT runtime native-fixture 0
+OPENMAC_TEST firefox version
+OPENMAC_RESULT firefox version 0
+OPENMAC_TEST firefox html-render
+OPENMAC_RESULT firefox html-render 124
+OPENMAC_TEST chromium version
+OPENMAC_RESULT chromium version 134
+OPENMAC_TEST chromium html-dom
+OPENMAC_RESULT chromium html-dom 134
+OPENMAC_TEST bzip2 version
+OPENMAC_RESULT bzip2 version 0
+OPENMAC_TEST bzip2 roundtrip
+OPENMAC_RESULT bzip2 roundtrip 0
+OPENMAC_TEST gzip version
+OPENMAC_RESULT gzip version 1
+OPENMAC_TEST gzip roundtrip
+OPENMAC_RESULT gzip roundtrip 0
+OPENMAC_TEST curl version
+OPENMAC_RESULT curl version 0
+OPENMAC_TEST curl local-file
+OPENMAC_RESULT curl local-file 0
+OPENMAC_ABSENT hdiutil
+OPENMAC_ABSENT sudo
+OPENMAC_TEST tar version
+OPENMAC_RESULT tar version 1
+OPENMAC_TEST tar roundtrip
+OPENMAC_RESULT tar roundtrip 0
+OPENMAC_TEST network-cmds loopback
+OPENMAC_RESULT network-cmds loopback 127
+OPENMAC_TEST bun version
+OPENMAC_RESULT bun version 0
+OPENMAC_TEST bun javascript
+OPENMAC_RESULT bun javascript 0
+OPENMAC_TEST deno version
+OPENMAC_RESULT deno version 134
+OPENMAC_TEST fd version
+OPENMAC_RESULT fd version 0
+OPENMAC_TEST fd find-local-file
+OPENMAC_RESULT fd find-local-file 0
+OPENMAC_TEST gh version
+OPENMAC_RESULT gh version 0
+OPENMAC_TEST gh shell-completion
+OPENMAC_RESULT gh shell-completion 0
+OPENMAC_TEST go version
+OPENMAC_RESULT go version 0
+OPENMAC_TEST go build-and-run
+OPENMAC_RESULT go build-and-run 124
+OPENMAC_TEST jq version
+OPENMAC_RESULT jq version 0
+OPENMAC_TEST jq evaluate-json
+OPENMAC_RESULT jq evaluate-json 0
+OPENMAC_TEST node version
+OPENMAC_RESULT node version 134
+OPENMAC_TEST ripgrep version
+OPENMAC_RESULT ripgrep version 0
+OPENMAC_TEST ripgrep search-local-file
+OPENMAC_RESULT ripgrep search-local-file 0
+OPENMAC_TEST codex version
+OPENMAC_RESULT codex version 134
+OPENMAC_TEST claude-code version
+OPENMAC_RESULT claude-code version 0
+OPENMAC_TEST claude-code help
+OPENMAC_RESULT claude-code help 0
+OPENMAC_TEST opencode version
+OPENMAC_RESULT opencode version 0
+OPENMAC_TEST opencode help
+OPENMAC_RESULT opencode help 0
+OPENMAC_TEST homebrew version
+OPENMAC_RESULT homebrew version 0
+OPENMAC_ABSENT tailscale
+OPENMAC_TEST keka archive-roundtrip
+OPENMAC_RESULT keka archive-roundtrip 0
+OPENMAC_TEST macvim edit-local-file
+OPENMAC_RESULT macvim edit-local-file 134
+OPENMAC_TEST alttab start
+OPENMAC_RESULT alttab start 134
+OPENMAC_TEST codeedit start
+OPENMAC_RESULT codeedit start 134
+OPENMAC_TEST coteditor start
+OPENMAC_RESULT coteditor start 134
+OPENMAC_TEST coteditor-7.1.2 start
+OPENMAC_RESULT coteditor-7.1.2 start 134
+OPENMAC_TEST hammerspoon start
+OPENMAC_RESULT hammerspoon start 134
+OPENMAC_TEST hexfiend start
+OPENMAC_RESULT hexfiend start 134
+OPENMAC_TEST iina start
+OPENMAC_RESULT iina start 134
+OPENMAC_TEST keepingyouawake start
+OPENMAC_RESULT keepingyouawake start 134
+OPENMAC_TEST linearmouse start
+OPENMAC_RESULT linearmouse start 134
+OPENMAC_TEST maccy start
+OPENMAC_RESULT maccy start 134
+OPENMAC_TEST macvim start
+OPENMAC_RESULT macvim start 134
+OPENMAC_TEST monitorcontrol start
+OPENMAC_RESULT monitorcontrol start 134
+OPENMAC_TEST netnewswire start
+OPENMAC_RESULT netnewswire start 134
+OPENMAC_TEST openemu start
+OPENMAC_RESULT openemu start 134
+OPENMAC_TEST pika start
+OPENMAC_RESULT pika start 134
+OPENMAC_TEST rectangle start
+OPENMAC_RESULT rectangle start 134
+OPENMAC_TEST sloth start
+OPENMAC_RESULT sloth start 124
+OPENMAC_TEST stats start
+OPENMAC_RESULT stats start 134
+OPENMAC_TEST swiftbar start
+OPENMAC_RESULT swiftbar start 134
+OPENMAC_TEST keka start
+OPENMAC_RESULT keka start 124
+OPENMAC_TEST iterm2 start
+OPENMAC_RESULT iterm2 start 134
+OPENMAC_TEST reaper start
+OPENMAC_RESULT reaper start 134
+OPENMAC_TEST itsycal-0.15.15 start
+OPENMAC_RESULT itsycal-0.15.15 start 134
+OPENMAC_TEST telegram-macos start
+OPENMAC_RESULT telegram-macos start 134
+OPENMAC_PROBE_COMPLETE
+qemu-system-x86_64: terminating on signal 15 from pid 6 (bash)

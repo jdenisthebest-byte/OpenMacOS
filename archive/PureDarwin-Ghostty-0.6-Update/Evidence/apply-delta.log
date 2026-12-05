@@ -1,0 +1,8 @@
+verified /System/Library/Frameworks/IOSurface.framework/Versions/A/IOSurface
+verified /System/Library/Frameworks/UserNotifications.framework/Versions/A/UserNotifications
+verified /System/Library/Frameworks/SwiftUI.framework/Versions/A/SwiftUI
+verified /usr/lib/libPDAppKitScroll.dylib
+verified /usr/lib/libPDGray.dylib
+verified /usr/lib/libPDSurfaceMeta.dylib
+verified /usr/lib/libPDNotificationActions.dylib
+Created compatibility test image: PureDarwin-Compat-0.6.img

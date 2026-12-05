@@ -1,0 +1,121 @@
+{
+  "format": 1,
+  "base_sha256": "e7d2e10d9951f189756c5dc68769d82153272f8d3d780027d9bd447c9a0da006",
+  "files": [
+    {
+      "target": "/System/Library/Frameworks/IOSurface.framework/Versions/A/IOSurface",
+      "previous": "bfde8fe7f7515cc36c994ba91427593c84ca0103dbc0380d8ff8e632a8dc34db",
+      "sha256": "1670c32b5cc72663cfb1747fbde92001f321f44927f66cbf4bff9c4d626e56f2",
+      "source": "/System/Library/Frameworks/IOSurface.framework/Versions/A/IOSurface",
+      "source_sha256": "bfde8fe7f7515cc36c994ba91427593c84ca0103dbc0380d8ff8e632a8dc34db",
+      "edits": [
+        [
+          16,
+          "10"
+        ],
+        [
+          20,
+          "b0"
+        ],
+        [
+          26,
+          "00"
+        ],
+        [
+          1688,
+          "1f"
+        ],
+        [
+          1691,
+          "8038"
+        ],
+        [
+          1696,
+          "18"
+        ],
+        [
+          1706,
+          "01"
+        ],
+        [
+          1710,
+          "01"
+        ],
+        [
+          1712,
+          "2f7573722f6c69622f6c69625044537572666163654d6574612e64796c6962"
+        ]
+      ]
+    },
+    {
+      "target": "/System/Library/Frameworks/UserNotifications.framework/Versions/A/UserNotifications",
+      "previous": "f59b6eb80495625b05f32aae14b010b7ce326105837a095c9201771e2750ac50",
+      "sha256": "537a9f99415f4aec9804e17aba50637844f149e31c6bc8849069e5263cc1f21f",
+      "source": "/System/Library/Frameworks/UserNotifications.framework/Versions/A/UserNotifications",
+      "source_sha256": "f59b6eb80495625b05f32aae14b010b7ce326105837a095c9201771e2750ac50",
+      "edits": [
+        [
+          16,
+          "12"
+        ],
+        [
+          20,
+          "48"
+        ],
+        [
+          26,
+          "00"
+        ],
+        [
+          2856,
+          "1f"
+        ],
+        [
+          2859,
+          "8040"
+        ],
+        [
+          2864,
+          "18"
+        ],
+        [
+          2874,
+          "01"
+        ],
+        [
+          2878,
+          "01"
+        ],
+        [
+          2880,
+          "2f7573722f6c69622f6c696250444e6f74696669636174696f6e416374696f6e732e64796c6962"
+        ]
+      ]
+    },
+    {
+      "target": "/System/Library/Frameworks/SwiftUI.framework/Versions/A/SwiftUI",
+      "previous": "dbd0f1ec422a23ae8ebb72e2e036f3f1a373d3e59caa32764b24d97134fcb59e",
+      "sha256": "b3362399f8fb31e97a9b478ccd5e0dfa94e8c588783365d71e8258d782371455"
+    },
+    {
+      "target": "/usr/lib/libPDAppKitScroll.dylib",
+      "previous": "ec20db522b4cafd272312b5a5ea46cf9bfabbb125ef3ea2a2a82d5a96f47860f",
+      "sha256": "5b9c423244a8d4f26a81c25850eb064fe37126d7c3cd0c0f54c3747522b2ab7b"
+    },
+    {
+      "target": "/usr/lib/libPDGray.dylib",
+      "previous": "1fc9c628071f5dec3906139ebc0268de810e20819b35e5303ef90c27aa4a06a0",
+      "sha256": "a5767366c1e435a6caf6324f4b46021fcffd305413c4d22839d3726b95ed1ba8"
+    },
+    {
+      "target": "/usr/lib/libPDSurfaceMeta.dylib",
+      "previous": null,
+      "sha256": "3fe5070ef342ebf7dc9553258315c44431a9206db728bf0660517d9098544a08"
+    },
+    {
+      "target": "/usr/lib/libPDNotificationActions.dylib",
+      "previous": null,
+      "sha256": "d846d57e14901922c2a83d25d89f97d7649cf8d1dbbec9ed1ec0d7889a39a0a1"
+    }
+  ]
+}

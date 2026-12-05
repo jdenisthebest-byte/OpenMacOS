@@ -1,0 +1,32 @@
+PureDarwin Acer FMGFS v0.3 host verification
+
+Regression suite: 37/37 FMG/browser-adapter tests passed (0.998 s on this host).
+Real Linux Chromium package/extract/audit/version test:
+- Chromium 144.0.7559.96 --version exit 0.
+- FMG image: 352,490,231 bytes; pack 1,139.33 ms; unpack 190.39 ms; tree audit passed.
+- See HOST-CHROMIUM-V03.json.
+
+FMG vs .deb benchmark:
+- Same 352,489,189-byte Chromium runtime tree; 20 filesystem entries.
+- Locally generated .deb with zstd level 3 (not an official Debian download).
+- FMG package 352,490,231 bytes; .deb 135,430,454 bytes.
+- FMG pack 326.37 ms vs .deb build 1,322.29 ms.
+- Median FMG extraction 202.40 ms vs .deb extraction 817.55 ms (3 runs each).
+- Median tree SHA-256 verification 237.16 ms vs .deb 245.69 ms.
+- Extracted contents matched source. Source, FMG-extracted and .deb-extracted Chromium all reported version 144.0.7559.96 with exit 0.
+- See BENCHMARK-DEB.json. Host-only results, not PureDarwin/XNU performance.
+
+Browser page test diagnosis:
+- Managed policy /etc/chromium/policies/managed/000_policy_merge.json has URLBlocklist ["*"].
+- file://, http://127.0.0.1, and chrome://version navigations are blocked by organization policy.
+- CDP navigation to chrome://version returned net::ERR_BLOCKED_BY_ADMINISTRATOR.
+- The updated render harness detects the wildcard and exits 77 (skipped) without navigating.
+- No managed policy was changed or bypassed. No --no-sandbox flag was used.
+- This is a host policy restriction, not evidence that Chromium's renderer is broken.
+
+Not tested:
+- Real Google Chrome bundle or native macOS Firefox/Chrome on PureDarwin/XNU.
+- Browser page rendering on PureDarwin or Acer hardware.
+- Radeon 610M acceleration.
+- Rust FMG engine compilation (rustc/cargo unavailable in this environment).
+- A bootable image rebuild or kernel-mounted FMG VFS.

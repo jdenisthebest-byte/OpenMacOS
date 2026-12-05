@@ -1,0 +1,88 @@
+OPENMAC_PROBE_START
+OPENMAC_SYSTEM Darwin 25.5.0 x86_64
+OPENMAC_VOLUME_MOUNTED
+OPENMAC_TEST runtime native-fixture
+OPENMAC_RESULT runtime native-fixture 0
+OPENMAC_TEST firefox version
+OPENMAC_RESULT firefox version 0
+OPENMAC_TEST firefox window-start
+OPENMAC_RESULT firefox window-start 124
+OPENMAC_TEST firefox html-render
+OPENMAC_RESULT firefox html-render 124
+OPENMAC_TEST bzip2 version
+OPENMAC_RESULT bzip2 version 0
+OPENMAC_TEST bzip2 roundtrip
+OPENMAC_RESULT bzip2 roundtrip 0
+OPENMAC_TEST gzip version
+OPENMAC_RESULT gzip version 1
+OPENMAC_TEST gzip roundtrip
+OPENMAC_RESULT gzip roundtrip 0
+OPENMAC_TEST curl version
+OPENMAC_RESULT curl version 0
+OPENMAC_TEST curl local-file
+OPENMAC_RESULT curl local-file 0
+OPENMAC_ABSENT hdiutil
+OPENMAC_ABSENT sudo
+OPENMAC_TEST tar version
+OPENMAC_RESULT tar version 1
+OPENMAC_TEST tar roundtrip
+OPENMAC_RESULT tar roundtrip 0
+OPENMAC_TEST network-cmds loopback
+OPENMAC_RESULT network-cmds loopback 0
+OPENMAC_TEST ifconfig loopback-interface
+OPENMAC_RESULT ifconfig loopback-interface 0
+OPENMAC_TEST ping loopback-icmp
+OPENMAC_RESULT ping loopback-icmp 0
+OPENMAC_TEST netstat routing-table
+OPENMAC_RESULT netstat routing-table 0
+OPENMAC_TEST route route-lookup
+OPENMAC_RESULT route route-lookup 0
+OPENMAC_TEST arp neighbor-table
+OPENMAC_RESULT arp neighbor-table 0
+OPENMAC_TEST bun version
+OPENMAC_RESULT bun version 0
+OPENMAC_TEST bun javascript
+OPENMAC_RESULT bun javascript 0
+OPENMAC_TEST deno version
+OPENMAC_RESULT deno version 134
+OPENMAC_TEST fd version
+OPENMAC_RESULT fd version 0
+OPENMAC_TEST fd find-local-file
+OPENMAC_RESULT fd find-local-file 0
+OPENMAC_TEST gh version
+OPENMAC_RESULT gh version 0
+OPENMAC_TEST gh shell-completion
+OPENMAC_RESULT gh shell-completion 0
+OPENMAC_TEST go version
+OPENMAC_RESULT go version 0
+OPENMAC_TEST go compile-object
+OPENMAC_RESULT go compile-object 0
+OPENMAC_TEST jq version
+OPENMAC_RESULT jq version 0
+OPENMAC_TEST jq evaluate-json
+OPENMAC_RESULT jq evaluate-json 0
+OPENMAC_TEST node version
+OPENMAC_RESULT node version 134
+OPENMAC_TEST ripgrep version
+OPENMAC_RESULT ripgrep version 0
+OPENMAC_TEST ripgrep search-local-file
+OPENMAC_RESULT ripgrep search-local-file 0
+OPENMAC_ABSENT codex
+OPENMAC_ABSENT claude-code
+OPENMAC_ABSENT opencode
+OPENMAC_ABSENT homebrew
+OPENMAC_ABSENT tailscale
+OPENMAC_TEST keka archive-roundtrip
+OPENMAC_RESULT keka archive-roundtrip 0
+OPENMAC_TEST pika start
+OPENMAC_RESULT pika start 134
+OPENMAC_TEST rectangle start
+OPENMAC_RESULT rectangle start 134
+OPENMAC_TEST sloth start
+OPENMAC_RESULT sloth start 124
+OPENMAC_TEST keka start
+OPENMAC_RESULT keka start 124
+OPENMAC_TEST itsycal-0.15.15 start
+OPENMAC_RESULT itsycal-0.15.15 start 134
+OPENMAC_PROBE_COMPLETE
+qemu-system-x86_64: terminating on signal 15 from pid 312 (bash)

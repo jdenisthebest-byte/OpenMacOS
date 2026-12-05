@@ -1,0 +1,11 @@
+pd-candidate/NetNewsWire.app/Contents/MacOS/NetNewsWire: 8/8 direct names present
+pd-candidate/NetNewsWire.app/Contents/Frameworks/Account.framework/Versions/A/Account: 8/8 direct names present
+pd-app-coverage/cache/apps/CotEditor.app/Contents/MacOS/CotEditor: 8/16 direct names present
+  unresolved	_$s11Observation12ObservationsV17makeAsyncIteratorAC0E0Vyxq__GyF
+  unresolved	_$s11Observation12ObservationsV8IteratorV4next9isolationxSgScA_pSgYi_tYaq_YKF
+  unresolved	_$s11Observation12ObservationsV8IteratorV4next9isolationxSgScA_pSgYi_tYaq_YKFTu
+  unresolved	_$s11Observation12ObservationsV8IteratorVMn
+  unresolved	_$s11Observation12ObservationsV8IteratorVyxq__GScIAAMc
+  unresolved	_$s11Observation12ObservationsVMn
+  unresolved	_$s11Observation12ObservationsVyACyxq_GxyYbq_YKYAccfC
+  unresolved	_$s11Observation12ObservationsVyxq_GSciAAMc

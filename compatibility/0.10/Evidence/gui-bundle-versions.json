@@ -1,0 +1,242 @@
+{
+  "alttab": {
+    "name": "AltTab.app",
+    "reported_version": "11.10.2",
+    "bundle_version": "11.10.2",
+    "architectures": [
+      "x86_64",
+      "arm64"
+    ],
+    "minimum_os": "12.0",
+    "executable": "apps/alttab/AltTab.app/Contents/MacOS/AltTab"
+  },
+  "codeedit": {
+    "name": "CodeEdit.app",
+    "reported_version": "0.3.6",
+    "bundle_version": "47",
+    "architectures": [
+      "x86_64",
+      "arm64"
+    ],
+    "minimum_os": "13.0",
+    "executable": "apps/codeedit/CodeEdit.app/Contents/MacOS/CodeEdit"
+  },
+  "coteditor": {
+    "name": "CotEditor.app",
+    "reported_version": "7.1.3",
+    "bundle_version": "856",
+    "architectures": [
+      "x86_64",
+      "arm64"
+    ],
+    "minimum_os": "26.0",
+    "executable": "apps/coteditor/CotEditor.app/Contents/MacOS/CotEditor"
+  },
+  "coteditor-7.1.2": {
+    "name": "CotEditor.app",
+    "reported_version": "7.1.2",
+    "bundle_version": "853",
+    "architectures": [
+      "x86_64",
+      "arm64"
+    ],
+    "minimum_os": "26.0",
+    "executable": "apps/coteditor-7.1.2/CotEditor.app/Contents/MacOS/CotEditor"
+  },
+  "hammerspoon": {
+    "name": "Hammerspoon.app",
+    "reported_version": "1.1.1",
+    "bundle_version": "6936",
+    "architectures": [
+      "x86_64",
+      "arm64"
+    ],
+    "minimum_os": "13.0",
+    "executable": "apps/hammerspoon/Hammerspoon.app/Contents/MacOS/Hammerspoon"
+  },
+  "hexfiend": {
+    "name": "Hex Fiend.app",
+    "reported_version": "2.18.1",
+    "bundle_version": "1728795549",
+    "architectures": [
+      "x86_64",
+      "arm64"
+    ],
+    "minimum_os": "10.14.6",
+    "executable": "apps/hexfiend/Hex Fiend.app/Contents/MacOS/Hex Fiend"
+  },
+  "iina": {
+    "name": "IINA.app",
+    "reported_version": "1.5.1",
+    "bundle_version": "183",
+    "architectures": [
+      "x86_64",
+      "arm64"
+    ],
+    "minimum_os": "11",
+    "executable": "apps/iina/IINA.app/Contents/MacOS/IINA"
+  },
+  "keepingyouawake": {
+    "name": "KeepingYouAwake.app",
+    "reported_version": "1.6.8",
+    "bundle_version": "1060800",
+    "architectures": [
+      "x86_64",
+      "arm64"
+    ],
+    "minimum_os": "10.13",
+    "executable": "apps/keepingyouawake/KeepingYouAwake.app/Contents/MacOS/KeepingYouAwake"
+  },
+  "linearmouse": {
+    "name": "LinearMouse.app",
+    "reported_version": "0.13.0",
+    "bundle_version": "0.13.0",
+    "architectures": [
+      "x86_64",
+      "arm64"
+    ],
+    "minimum_os": "10.15",
+    "executable": "apps/linearmouse/LinearMouse.app/Contents/MacOS/LinearMouse"
+  },
+  "maccy": {
+    "name": "Maccy.app",
+    "reported_version": "2.8.0",
+    "bundle_version": "63",
+    "architectures": [
+      "x86_64",
+      "arm64"
+    ],
+    "minimum_os": "14.0",
+    "executable": "apps/maccy/Maccy.app/Contents/MacOS/Maccy"
+  },
+  "macvim": {
+    "name": "MacVim.app",
+    "reported_version": "9.2.1252",
+    "bundle_version": "184",
+    "architectures": [
+      "x86_64",
+      "arm64"
+    ],
+    "minimum_os": "10.13",
+    "executable": "apps/macvim/MacVim.app/Contents/MacOS/MacVim"
+  },
+  "monitorcontrol": {
+    "name": "MonitorControl.app",
+    "reported_version": "4.4.0",
+    "bundle_version": "7152",
+    "architectures": [
+      "x86_64",
+      "arm64"
+    ],
+    "minimum_os": "10.14",
+    "executable": "apps/monitorcontrol/MonitorControl.app/Contents/MacOS/MonitorControl"
+  },
+  "netnewswire": {
+    "name": "NetNewsWire.app",
+    "reported_version": "7.2.1",
+    "bundle_version": "7224",
+    "architectures": [
+      "x86_64",
+      "arm64"
+    ],
+    "minimum_os": "15.0",
+    "executable": "apps/netnewswire/NetNewsWire.app/Contents/MacOS/NetNewsWire"
+  },
+  "openemu": {
+    "name": "OpenEmu.app",
+    "reported_version": "2.4.1",
+    "bundle_version": "2.4.1",
+    "architectures": [
+      "x86_64"
+    ],
+    "minimum_os": "10.14.4",
+    "executable": "apps/openemu/OpenEmu.app/Contents/MacOS/OpenEmu"
+  },
+  "pika": {
+    "name": "Pika.app",
+    "reported_version": "2.0.3",
+    "bundle_version": "114",
+    "architectures": [
+      "x86_64",
+      "arm64"
+    ],
+    "minimum_os": "14.0",
+    "executable": "apps/pika/Pika.app/Contents/MacOS/Pika"
+  },
+  "rectangle": {
+    "name": "Rectangle.app",
+    "reported_version": "2.0.5",
+    "bundle_version": "112",
+    "architectures": [
+      "x86_64",
+      "arm64"
+    ],
+    "minimum_os": "14.0",
+    "executable": "apps/rectangle/Rectangle.app/Contents/MacOS/Rectangle"
+  },
+  "sloth": {
+    "name": "Sloth.app",
+    "reported_version": "3.6",
+    "bundle_version": "392",
+    "architectures": [
+      "x86_64",
+      "arm64"
+    ],
+    "minimum_os": "11.5",
+    "executable": "apps/sloth/Sloth.app/Contents/MacOS/Sloth"
+  },
+  "stats": {
+    "name": "Stats.app",
+    "reported_version": "3.1.1",
+    "bundle_version": "858",
+    "architectures": [
+      "x86_64",
+      "arm64"
+    ],
+    "minimum_os": "12.0",
+    "executable": "apps/stats/Stats.app/Contents/MacOS/Stats"
+  },
+  "swiftbar": {
+    "name": "SwiftBar.app",
+    "reported_version": "2.1.1",
+    "bundle_version": "597",
+    "architectures": [
+      "x86_64",
+      "arm64"
+    ],
+    "minimum_os": "12.0",
+    "executable": "apps/swiftbar/SwiftBar.app/Contents/MacOS/SwiftBar"
+  },
+  "keka": {
+    "name": "Keka.app",
+    "reported_version": "1.6.8",
+    "bundle_version": "5748",
+    "architectures": [
+      "x86_64",
+      "arm64"
+    ],
+    "minimum_os": "10.10",
+    "executable": "apps/keka/Keka.app/Contents/MacOS/Keka"
+  },
+  "iterm2": {
+    "name": "iTerm.app",
+    "reported_version": "3.7.9",
+    "bundle_version": "3.7.9",
+    "architectures": [
+      "x86_64",
+      "arm64"
+    ],
+    "minimum_os": "13.0",
+    "executable": "apps/iterm2/iTerm.app/Contents/MacOS/iTerm2"
+  },
+  "reaper": {
+    "name": "REAPER.app",
+    "reported_version": "7.86.0_f6d0464",
+    "bundle_version": "7.86.0_f6d0464",
+    "architectures": [
+      "x86_64"
+    ],
+    "minimum_os": null,
+    "executable": "apps/reaper/REAPER.app/Contents/MacOS/REAPER"
+  }
+}

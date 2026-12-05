@@ -1,0 +1,60 @@
+{
+  "gh": {
+    "bytes": 42253584,
+    "sha256": "a23748af178ecfe35e76d6d36247489ce4f110fb8893ca3281e7f2dc0bd5a4a2"
+  },
+  "codex": {
+    "bytes": 326977184,
+    "sha256": "1464635556e3092fc8a4a341013106491a6d38c024443a8c407129544f45686d"
+  },
+  "deno": {
+    "bytes": 98799200,
+    "sha256": "5d206ba69742549cc161db06e86f1d93c5622e1dbc8ba9d15a618e538fbc92f4"
+  },
+  "claude-code": {
+    "bytes": 378707584,
+    "sha256": "bbed99bb8a39bb3f94389c5c99d3d02cb75f3f983b5d1bc40b1b0d1efca84713"
+  },
+  "opencode": {
+    "bytes": 195440480,
+    "sha256": "fb9971ed709d4e3c2c2b51d83295b375754a62f61dbfedf097b56b2144cbd060"
+  },
+  "node": {
+    "bytes": 150107376,
+    "sha256": "e85cb6dd5f916a2aa0d05a5874dcf7c69b1ebd7a5347d7ff912bb4d9339f5e23"
+  },
+  "jq": {
+    "bytes": 871768,
+    "sha256": "e94b266e3c26690550006abe63152b782280f4e14374accdf04cbde844f00bc0"
+  },
+  "ripgrep": {
+    "bytes": 4223912,
+    "sha256": "dabb6baa856f1c84690d87485618f536d13412fab097057390cce46988832cb4"
+  },
+  "fd": {
+    "bytes": 3252896,
+    "sha256": "3060edfa6cc9e2c240e96b2d766ef8050d9b56e1325a32fe41991614dd5ced20"
+  },
+  "go": {
+    "bytes": 17606480,
+    "sha256": "74db2ff72e1c459f5d7ca5a475f7ffce289cc8781b2397bea84e98ecb90228c7"
+  },
+  "bun": {
+    "bytes": 98251056,
+    "sha256": "88f97645b270aef20f9f9442f1658461cab3e7128e658af4615144e3396f084a"
+  },
+  "ping": {
+    "bytes": 42920,
+    "sha256": "2c4af4372a8f11ce952613a7e785b4c48827c4266fb438cb7ce2883c6625da35"
+  },
+  "firefox": {
+    "version": "161.0",
+    "archive": "https://archive.mozilla.org/pub/firefox/releases/161.0/mac/en-US/Firefox%20161.0.dmg",
+    "vendor_checksum_algorithm": "sha512"
+  },
+  "chromium": {
+    "version": "161.0.8202.0",
+    "archive": "https://storage.googleapis.com/chromium-browser-snapshots/Mac/1763514/chrome-mac.zip",
+    "sha256": "12d3be310d56cae746aaa32fc12b5fd71a799fefa38e507022c6a2ff58be871b"
+  }
+}

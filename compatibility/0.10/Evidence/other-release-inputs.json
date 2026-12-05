@@ -1,0 +1,44 @@
+{
+  "ghostty.dmg": {
+    "url": "https://release.files.ghostty.org/1.4.0/Ghostty.dmg",
+    "sha256": "3a02075dbd24318d778426af41dee5507d53ecc4578ede96912ec9ce6d18d3e8",
+    "bytes": 34084491,
+    "verified_release_digest": false
+  },
+  "mygo.dmg": {
+    "url": "https://github.com/egoist/mygo-music/releases/download/v0.1.25/mygo-music-0.1.25-amd64.dmg",
+    "sha256": "3e52759de81d4890e30be2c13593dcde15a678d891b98761a833341706b4febd",
+    "bytes": 12526016,
+    "verified_release_digest": true
+  },
+  "sequelace.zip": {
+    "url": "https://github.com/Sequel-Ace/Sequel-Ace/releases/download/production/6.1.0-20117/Sequel-Ace-6.1.0.zip",
+    "sha256": "8337d0d45e631bb1850ba33eef596916e5dc99aeb58c623313e4b657482bc2fd",
+    "bytes": 22071704,
+    "verified_release_digest": true
+  },
+  "1password.zip": {
+    "url": "https://downloads.1password.com/mac/1Password.zip",
+    "sha256": "5c5c0c2869184e2c40c1f51b54b48bf8a81f96e3062afeae26db177479dc5fe5",
+    "bytes": 21456563,
+    "verified_release_digest": false
+  },
+  "discord.dmg": {
+    "url": "https://discord.com/api/download?platform=osx",
+    "sha256": "771f23f0f5e9c79560e61c991b75f313c05ecf3f7c923518acf0d4c0775f3e6e",
+    "bytes": 233973859,
+    "verified_release_digest": false
+  },
+  "figma.zip": {
+    "url": "https://desktop.figma.com/mac/Figma.zip",
+    "sha256": "d5a292a1b80d3d9d88326a1e41470977236b409d891f28af4f22302073e119b4",
+    "bytes": 145582395,
+    "verified_release_digest": false
+  },
+  "notion.dmg": {
+    "url": "https://www.notion.com/desktop/mac/download?arch=x64",
+    "sha256": "ffee3a3f5325f4ae199b7c6f2e6a76f651b1bdf4d531a1f65fd8a82cc96f4163",
+    "bytes": 223959123,
+    "verified_release_digest": false
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "format": 1,
+  "files": [
+    {
+      "file": "libOpenMacAppKit.dylib",
+      "target": "/usr/lib/libOpenMacAppKit.dylib",
+      "sha256": "0b699386d927c6e309800e3cc2d6a1a601909cb39f93a1524c47aa2cc0ecdd37"
+    },
+    {
+      "file": "AppKit-A",
+      "target": "/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit",
+      "previous": "633456d30222b1a9d31310f00d7a328b3528b9f14db85bb9e8fc123dac5bffdc",
+      "sha256": "079a852cbef5a9da96164ec0e5e62284d02e11f0d61972780545f0dc4560383a"
+    },
+    {
+      "file": "libOpenMacFoundation.dylib",
+      "target": "/usr/lib/libOpenMacFoundation.dylib",
+      "sha256": "54cc9a804116932957f5b20e886cbbb5ba042a1dfe478f00f395f18a7216ff19"
+    },
+    {
+      "file": "libFoundation.dylib",
+      "target": "/usr/lib/libFoundation.dylib",
+      "previous": "18977fd311e9263b5c74ee69301a4b70d27244205cfd41fe76480a5492506b0a",
+      "sha256": "9e06de3dd6d3096001b0670dd3eded0176f119e6c92ccb064b0c7e2c67bac26c"
+    },
+    {
+      "file": "libOpenMacCoreVideo.dylib",
+      "target": "/usr/lib/libOpenMacCoreVideo.dylib",
+      "sha256": "5917708a62e03851e227dc3e822ad4ccb04488b265eddb53da21b3044c60ae11"
+    },
+    {
+      "file": "CoreVideo",
+      "target": "/System/Library/Frameworks/CoreVideo.framework/Versions/A/CoreVideo",
+      "previous": "6626d661d5ba132f8482ac29897da0f9ba6e6a7d4b17d4c6e8d36d31b81e5d38",
+      "sha256": "5e7a9de8d1a7aeaf66a6391bc74c6be3ae9bf256d1645423408c17add3ca91e6"
+    },
+    {
+      "file": "libOpenMacSystem.dylib",
+      "target": "/usr/lib/libOpenMacSystem.dylib",
+      "sha256": "10d7b9e23aa09a902e99b303be87433f1f9b5d7863e4c662c1d7a41324b5b9c6"
+    },
+    {
+      "file": "libSystem.B.dylib",
+      "target": "/usr/lib/libSystem.B.dylib",
+      "previous": "a77312191c3b613362cfee3575bf8519f2bf382a6238956d79a485acabd82213",
+      "sha256": "8ceea50dfc66a1c998eb28f69bf248f92872089e335a9fc1259b09ef9085fc3b"
+    },
+    {
+      "file": "libOpenMacKeychain.dylib",
+      "target": "/usr/lib/libOpenMacKeychain.dylib",
+      "sha256": "90e97de432d694db6161b588ba0c9e7bdd8bda7f09ea451e950f9e31068a7b05"
+    },
+    {
+      "file": "libSecurityBase.dylib",
+      "target": "/usr/lib/libSecurityBase.dylib",
+      "previous": "97a7d9dacb01c2e04319afce018d2557263f156b234dbc72c3109bda9ba3e960",
+      "sha256": "620211da1c08b454479351bc6a25434560cb3c418a15c57233d3e62432044257"
+    },
+    {
+      "file": "libOpenMacCoreMath.dylib",
+      "target": "/usr/lib/libOpenMacCoreMath.dylib",
+      "sha256": "b14ccfe265c639e8a7ef0b15f32aaf1d7e45c8d79e4fd2cbcacd7dd563ad88d3"
+    },
+    {
+      "file": "CoreServices",
+      "target": "/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices",
+      "previous": "255c8f7ffe676f9852b38c6838c0319b56a3c8c0f3ac2e6dd7b3a4a580ae61c5",
+      "sha256": "bad75bf843e1a3628c5cb7ad8522d53eb75d0fbf749b41aebce0715374dc71f1"
+    },
+    {
+      "file": "ping",
+      "target": "/usr/bin/ping",
+      "sha256": "fc4de6aa8abd3015d4d172842524e2e2d4627fdc1913c0d8dc6e08e4584b686d"
+    },
+    {
+      "file": "arp",
+      "target": "/usr/sbin/arp",
+      "sha256": "93f48c889769dc00ba5dc29c43c7533664e10fb487e9486bb34d916bb02de5c3"
+    },
+    {
+      "file": "ifconfig",
+      "target": "/usr/sbin/ifconfig",
+      "sha256": "9fa67d5aead5d7e98baab7fe7b864576d5a9c69fd468a75c45ec963da99580f6"
+    },
+    {
+      "file": "netstat",
+      "target": "/usr/sbin/netstat",
+      "sha256": "a98a13109067e7cbdbeb0aef4067b8df9756481ef8ecfd235990df74363e1438"
+    },
+    {
+      "file": "route",
+      "target": "/usr/sbin/route",
+      "sha256": "255c371288d689f21c855760a7d90abfa15d1c9d796cbf181f328038895b258f"
+    }
+  ]
+}

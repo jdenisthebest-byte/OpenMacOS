@@ -1,0 +1,7 @@
+provider	matched strong	unmatched strong	matched weak	unmatched weak
+libswiftAppKit	2	0	0	0
+libswiftCoreGraphics	7	0	0	0
+libswiftos	8	0	0	0
+libswift_StringProcessing	4	0	0	0
+libswiftSystem	3	0	0	0
+libswiftUniformTypeIdentifiers	17	1	0	0

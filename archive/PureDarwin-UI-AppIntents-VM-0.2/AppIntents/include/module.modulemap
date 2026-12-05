@@ -1,0 +1,4 @@
+module PDAppIntents {
+    header "PDAppIntents.h"
+    export *
+}

@@ -1,0 +1,633 @@
+{
+  "format": 1,
+  "base_sha256": "e7d2e10d9951f189756c5dc68769d82153272f8d3d780027d9bd447c9a0da006",
+  "files": [
+    {
+      "target": "/System/Library/Frameworks/Accelerate.framework/Versions/A/Accelerate",
+      "previous": null,
+      "sha256": "0ab047f6d51b28beb7e5e139c57a32e98dabe6a5e20e16ac8b3e763b0b1aaf2f"
+    },
+    {
+      "target": "/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit",
+      "previous": "ab2dc7f76e013015f144a95f2c34198ce0a0eafd299b65a037984c1f9888f80b",
+      "sha256": "633456d30222b1a9d31310f00d7a328b3528b9f14db85bb9e8fc123dac5bffdc",
+      "source": "/System/Library/Frameworks/AppKit.framework/Versions/A/AppKit",
+      "source_sha256": "ab2dc7f76e013015f144a95f2c34198ce0a0eafd299b65a037984c1f9888f80b",
+      "edits": [
+        [
+          16,
+          "1e"
+        ],
+        [
+          20,
+          "f8"
+        ],
+        [
+          4312,
+          "1f"
+        ],
+        [
+          4315,
+          "8040"
+        ],
+        [
+          4320,
+          "18"
+        ],
+        [
+          4330,
+          "01"
+        ],
+        [
+          4334,
+          "01"
+        ],
+        [
+          4336,
+          "2f7573722f6c69622f6c696250444170704b6974576964676574732e64796c6962"
+        ]
+      ]
+    },
+    {
+      "target": "/System/Library/Frameworks/Carbon.framework/Versions/A/Frameworks/HIToolbox.framework/Versions/A/HIToolbox",
+      "previous": "6d10b063837ba447911bb33e8ff9df521c0e2565801e72d997c7f1a39a2cf36c",
+      "sha256": "e1fb7d23599c118c6d3a4405a3bf04384a167724f759ec58da2314e98e86aa6b",
+      "source": "/System/Library/Frameworks/Carbon.framework/Versions/A/Frameworks/HIToolbox.framework/Versions/A/HIToolbox",
+      "source_sha256": "6d10b063837ba447911bb33e8ff9df521c0e2565801e72d997c7f1a39a2cf36c",
+      "edits": [
+        [
+          16,
+          "13"
+        ],
+        [
+          20,
+          "88"
+        ],
+        [
+          2152,
+          "1f"
+        ],
+        [
+          2155,
+          "8040"
+        ],
+        [
+          2160,
+          "18"
+        ],
+        [
+          2170,
+          "01"
+        ],
+        [
+          2174,
+          "01"
+        ],
+        [
+          2176,
+          "2f7573722f6c69622f6c69625044436172626f6e4576656e74732e64796c6962"
+        ]
+      ]
+    },
+    {
+      "target": "/System/Library/Frameworks/CoreDisplay.framework/Versions/A/CoreDisplay",
+      "previous": null,
+      "sha256": "448f277fce7ba2d6288d05d717578ef657ef3d78b452106c876e73c71bc20f28"
+    },
+    {
+      "target": "/System/Library/Frameworks/CoreImage.framework/Versions/A/CoreImage",
+      "previous": null,
+      "sha256": "bb9835e6a6c0e1707df0a9476f5ba96fad9575df4a7987dacb38d6de17ee15d0"
+    },
+    {
+      "target": "/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices",
+      "previous": "893b309b948c81ff27b0ec4d6a175f026b6798da0ff0186583ad0c13ebbf8383",
+      "sha256": "255c8f7ffe676f9852b38c6838c0319b56a3c8c0f3ac2e6dd7b3a4a580ae61c5"
+    },
+    {
+      "target": "/System/Library/Frameworks/CoreSpotlight.framework/Versions/A/CoreSpotlight",
+      "previous": null,
+      "sha256": "ac7c1177aac837cb003e4f8149bd8aad4044a9555eecc8fb2ce234e53690f871"
+    },
+    {
+      "target": "/System/Library/Frameworks/CryptoKit.framework/Versions/A/CryptoKit",
+      "previous": null,
+      "sha256": "9f0f682de22da045a8c5357c820395707008c015a646e2c1b25dadf74070e218"
+    },
+    {
+      "target": "/System/Library/Frameworks/DeveloperToolsSupport.framework/Versions/A/DeveloperToolsSupport",
+      "previous": null,
+      "sha256": "f129dd8c8e2a8c2beee211622581f27957f93acb7455ea516b33312344ee4ca6"
+    },
+    {
+      "target": "/System/Library/Frameworks/EventKit.framework/Versions/A/EventKit",
+      "previous": null,
+      "sha256": "a1df0d320aabc6d87791077daec11d5b9310777f49c46b1f159411c3225b0599"
+    },
+    {
+      "target": "/System/Library/Frameworks/ExceptionHandling.framework/Versions/A/ExceptionHandling",
+      "previous": null,
+      "sha256": "8e399e6c3f61f7748696720dbfdb25dbdf7313a65b69596e083a4f9cf088b71a"
+    },
+    {
+      "target": "/System/Library/Frameworks/FinderSync.framework/Versions/A/FinderSync",
+      "previous": null,
+      "sha256": "8df288a7b852e960c0319d948c0bddb50147e89a94df6cc61d15cd2678ca1833"
+    },
+    {
+      "target": "/System/Library/Frameworks/IOSurface.framework/Versions/A/IOSurface",
+      "previous": "bfde8fe7f7515cc36c994ba91427593c84ca0103dbc0380d8ff8e632a8dc34db",
+      "sha256": "1670c32b5cc72663cfb1747fbde92001f321f44927f66cbf4bff9c4d626e56f2",
+      "source": "/System/Library/Frameworks/IOSurface.framework/Versions/A/IOSurface",
+      "source_sha256": "bfde8fe7f7515cc36c994ba91427593c84ca0103dbc0380d8ff8e632a8dc34db",
+      "edits": [
+        [
+          16,
+          "10"
+        ],
+        [
+          20,
+          "b0"
+        ],
+        [
+          26,
+          "00"
+        ],
+        [
+          1688,
+          "1f"
+        ],
+        [
+          1691,
+          "8038"
+        ],
+        [
+          1696,
+          "18"
+        ],
+        [
+          1706,
+          "01"
+        ],
+        [
+          1710,
+          "01"
+        ],
+        [
+          1712,
+          "2f7573722f6c69622f6c69625044537572666163654d6574612e64796c6962"
+        ]
+      ]
+    },
+    {
+      "target": "/System/Library/Frameworks/JavaScriptCore.framework/Versions/A/JavaScriptCore",
+      "previous": null,
+      "sha256": "5b30a8da34167a64d0cf575237e10c7eefe4e2c4490997b92baaf35f16fbb67b"
+    },
+    {
+      "target": "/System/Library/Frameworks/Network.framework/Versions/A/Network",
+      "previous": null,
+      "sha256": "dbde42875600558ce1ee3c2852b8a9ea5657546fcf3b76a8765d2f07c5506882"
+    },
+    {
+      "target": "/System/Library/Frameworks/OSAKit.framework/Versions/A/OSAKit",
+      "previous": null,
+      "sha256": "3ff367d284044826b2aaf4da7fc72d6b0a0e62ac0a2edbd2b3f7ace3ffb1ae19"
+    },
+    {
+      "target": "/System/Library/Frameworks/QuartzCore.framework/Versions/A/QuartzCore",
+      "previous": "d685a8386ec13a4ce1c56adf18732e668dad157654800674071a6a5a8aaf7329",
+      "sha256": "be299aeee478fcb2e35beb8815535dc5a622d2252b93dc99890f150d0d53fc1b"
+    },
+    {
+      "target": "/System/Library/Frameworks/QuickLookThumbnailing.framework/Versions/A/QuickLookThumbnailing",
+      "previous": null,
+      "sha256": "a6dd3c00d10b0a33818c4b4cc75e62fe0cebae38301913d1da44567db53e5efe"
+    },
+    {
+      "target": "/System/Library/Frameworks/QuickLookUI.framework/Versions/A/QuickLookUI",
+      "previous": null,
+      "sha256": "4f244f07b8be51c2159ef51dd771971a4cb858f385e2647a9cbd17acfd758354"
+    },
+    {
+      "target": "/System/Library/Frameworks/SafariServices.framework/Versions/A/SafariServices",
+      "previous": null,
+      "sha256": "150de4ffc7fefde15a8eae87fd892654be66e72f8c352246eef5847e01048c59"
+    },
+    {
+      "target": "/System/Library/Frameworks/ScriptingBridge.framework/Versions/A/ScriptingBridge",
+      "previous": null,
+      "sha256": "185434496f11f394f475719ce2873fb1da7b4882cae2319049489d67a93b6153"
+    },
+    {
+      "target": "/System/Library/Frameworks/SwiftUI.framework/Versions/A/SwiftUI",
+      "previous": "dbd0f1ec422a23ae8ebb72e2e036f3f1a373d3e59caa32764b24d97134fcb59e",
+      "sha256": "98d0d6626a59edfcd468d86992258e4cddd346bfa653e7032fe138a16871c07f"
+    },
+    {
+      "target": "/System/Library/Frameworks/UserNotifications.framework/Versions/A/UserNotifications",
+      "previous": "f59b6eb80495625b05f32aae14b010b7ce326105837a095c9201771e2750ac50",
+      "sha256": "537a9f99415f4aec9804e17aba50637844f149e31c6bc8849069e5263cc1f21f",
+      "source": "/System/Library/Frameworks/UserNotifications.framework/Versions/A/UserNotifications",
+      "source_sha256": "f59b6eb80495625b05f32aae14b010b7ce326105837a095c9201771e2750ac50",
+      "edits": [
+        [
+          16,
+          "12"
+        ],
+        [
+          20,
+          "48"
+        ],
+        [
+          26,
+          "00"
+        ],
+        [
+          2856,
+          "1f"
+        ],
+        [
+          2859,
+          "8040"
+        ],
+        [
+          2864,
+          "18"
+        ],
+        [
+          2874,
+          "01"
+        ],
+        [
+          2878,
+          "01"
+        ],
+        [
+          2880,
+          "2f7573722f6c69622f6c696250444e6f74696669636174696f6e416374696f6e732e64796c6962"
+        ]
+      ]
+    },
+    {
+      "target": "/System/Library/PrivateFrameworks/PIP.framework/Versions/A/PIP",
+      "previous": null,
+      "sha256": "b134cc582ba7f01a6607d18cd2745425a2d2b67f245535c2991f5f8ef469c83c"
+    },
+    {
+      "target": "/usr/lib/libFoundation.dylib",
+      "previous": "ed9d30afcd3d7d10ceed7614fbdc52230ff87ff96108784d110b2c6259df873e",
+      "sha256": "18977fd311e9263b5c74ee69301a4b70d27244205cfd41fe76480a5492506b0a",
+      "source": "/usr/lib/libFoundation.dylib",
+      "source_sha256": "ed9d30afcd3d7d10ceed7614fbdc52230ff87ff96108784d110b2c6259df873e",
+      "edits": [
+        [
+          16,
+          "13"
+        ],
+        [
+          20,
+          "f0"
+        ],
+        [
+          26,
+          "01"
+        ],
+        [
+          2968,
+          "1f"
+        ],
+        [
+          2971,
+          "8040"
+        ],
+        [
+          2976,
+          "18"
+        ],
+        [
+          2986,
+          "01"
+        ],
+        [
+          2990,
+          "01"
+        ],
+        [
+          2992,
+          "2f7573722f6c69622f6c6962504446696c65466f756e646174696f6e2e64796c6962"
+        ],
+        [
+          3032,
+          "1f"
+        ],
+        [
+          3035,
+          "8038"
+        ],
+        [
+          3040,
+          "18"
+        ],
+        [
+          3050,
+          "01"
+        ],
+        [
+          3054,
+          "01"
+        ],
+        [
+          3056,
+          "2f7573722f6c69622f6c69625044436861727365742e64796c6962"
+        ]
+      ]
+    },
+    {
+      "target": "/usr/lib/libIOKitCF.dylib",
+      "previous": "4e4ce235eb3ae884907bcb029e4e34db0d9c0963e3552b0a8cc742697433cbc3",
+      "sha256": "8337cb670e18f92829d81f703e34008d01ab00dceeb7037b0554a312da005f51",
+      "source": "/usr/lib/libIOKitCF.dylib",
+      "source_sha256": "4e4ce235eb3ae884907bcb029e4e34db0d9c0963e3552b0a8cc742697433cbc3",
+      "edits": [
+        [
+          16,
+          "13"
+        ],
+        [
+          20,
+          "b0"
+        ],
+        [
+          26,
+          "00"
+        ],
+        [
+          2704,
+          "1f"
+        ],
+        [
+          2707,
+          "8040"
+        ],
+        [
+          2712,
+          "18"
+        ],
+        [
+          2722,
+          "01"
+        ],
+        [
+          2726,
+          "01"
+        ],
+        [
+          2728,
+          "2f7573722f6c69622f6c69625044506f776572536f75726365732e64796c6962"
+        ]
+      ]
+    },
+    {
+      "target": "/usr/lib/libPDAppKitScroll.dylib",
+      "previous": "ec20db522b4cafd272312b5a5ea46cf9bfabbb125ef3ea2a2a82d5a96f47860f",
+      "sha256": "5b9c423244a8d4f26a81c25850eb064fe37126d7c3cd0c0f54c3747522b2ab7b"
+    },
+    {
+      "target": "/usr/lib/libPDAppKitWidgets.dylib",
+      "previous": null,
+      "sha256": "6a483d5b23ee10e17708d22820f910363064975ecc750f7ad28e49793fb059b8"
+    },
+    {
+      "target": "/usr/lib/libPDCarbonEvents.dylib",
+      "previous": null,
+      "sha256": "d0e0148ce674d182f87139efcb8e001364fb935088577361c3f1d93468acd27b"
+    },
+    {
+      "target": "/usr/lib/libPDCharset.dylib",
+      "previous": null,
+      "sha256": "ebec0465de345d9ea9dd314e16ff2d2f34c6c62000649b09266f043870db09f4"
+    },
+    {
+      "target": "/usr/lib/libPDFileFoundation.dylib",
+      "previous": null,
+      "sha256": "522a9561fd4988faf73fcccc6df998061da3b342f64f1a835face50a49d6f7ec"
+    },
+    {
+      "target": "/usr/lib/libPDGray.dylib",
+      "previous": "1fc9c628071f5dec3906139ebc0268de810e20819b35e5303ef90c27aa4a06a0",
+      "sha256": "a5767366c1e435a6caf6324f4b46021fcffd305413c4d22839d3726b95ed1ba8"
+    },
+    {
+      "target": "/usr/lib/libPDNotificationActions.dylib",
+      "previous": null,
+      "sha256": "d846d57e14901922c2a83d25d89f97d7649cf8d1dbbec9ed1ec0d7889a39a0a1"
+    },
+    {
+      "target": "/usr/lib/libPDPowerSources.dylib",
+      "previous": null,
+      "sha256": "3b791104c0f5a7062b07482154aad3e20bdeb76ec420be57ed2bb794d4a2eb8e"
+    },
+    {
+      "target": "/usr/lib/libPDStat.dylib",
+      "previous": null,
+      "sha256": "33edd46bf06122dfbf80cc0f909f0a6a116c1969734dadc1be101f873ed60cdc"
+    },
+    {
+      "target": "/usr/lib/libPDStockCoreServices.dylib",
+      "previous": null,
+      "sha256": "e2b54497970ae879a40dc7c8d9d9de1484bdbe0f59f66add23bdff458f4d35a9",
+      "source": "/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices",
+      "source_sha256": "893b309b948c81ff27b0ec4d6a175f026b6798da0ff0186583ad0c13ebbf8383",
+      "edits": [
+        [
+          1361,
+          "7573722f6c69622f6c6962504453746f636b436f726553657276696365732e64796c"
+        ],
+        [
+          1396,
+          "62000000000000000000000000000000000000000000000000000000000000000000000000"
+        ]
+      ]
+    },
+    {
+      "target": "/usr/lib/libPDStockQuartzCore.dylib",
+      "previous": null,
+      "sha256": "45a98c33d577fb346eb364a97f37c9d923509912ff7fe8f47d63702984575423",
+      "source": "/System/Library/Frameworks/QuartzCore.framework/Versions/A/QuartzCore",
+      "source_sha256": "d685a8386ec13a4ce1c56adf18732e668dad157654800674071a6a5a8aaf7329",
+      "edits": [
+        [
+          2593,
+          "7573722f6c69622f6c6962504453746f636b51756172747a436f72652e64796c696200000000000000000000000000000000000000000000000000000000000000000000"
+        ]
+      ]
+    },
+    {
+      "target": "/usr/lib/libPDSurfaceMeta.dylib",
+      "previous": null,
+      "sha256": "3fe5070ef342ebf7dc9553258315c44431a9206db728bf0660517d9098544a08"
+    },
+    {
+      "target": "/usr/lib/libPDTrustChain.dylib",
+      "previous": null,
+      "sha256": "d903fa550bc0a97e714ff054667eb50154be2d3b6b4becec35b06685685341a0"
+    },
+    {
+      "target": "/usr/lib/libSecurityBase.dylib",
+      "previous": "a225323777b70d62803de06bc645164acfd09a6a82f9abef7dcda1c304a88f46",
+      "sha256": "97a7d9dacb01c2e04319afce018d2557263f156b234dbc72c3109bda9ba3e960",
+      "source": "/usr/lib/libSecurityBase.dylib",
+      "source_sha256": "a225323777b70d62803de06bc645164acfd09a6a82f9abef7dcda1c304a88f46",
+      "edits": [
+        [
+          16,
+          "12"
+        ],
+        [
+          20,
+          "70"
+        ],
+        [
+          26,
+          "00"
+        ],
+        [
+          3160,
+          "1f"
+        ],
+        [
+          3163,
+          "8038"
+        ],
+        [
+          3168,
+          "18"
+        ],
+        [
+          3178,
+          "01"
+        ],
+        [
+          3182,
+          "01"
+        ],
+        [
+          3184,
+          "2f7573722f6c69622f6c696250445472757374436861696e2e64796c6962"
+        ]
+      ]
+    },
+    {
+      "target": "/usr/lib/libSystem.B.dylib",
+      "previous": "49551ccdc20b26b79c27e323c3f6f749a644075e9652697638e7f595cab6c0c8",
+      "sha256": "a77312191c3b613362cfee3575bf8519f2bf382a6238956d79a485acabd82213",
+      "source": "/usr/lib/libSystem.B.dylib",
+      "source_sha256": "49551ccdc20b26b79c27e323c3f6f749a644075e9652697638e7f595cab6c0c8",
+      "edits": [
+        [
+          16,
+          "11"
+        ],
+        [
+          20,
+          "b0"
+        ],
+        [
+          3224,
+          "1f"
+        ],
+        [
+          3227,
+          "8038"
+        ],
+        [
+          3232,
+          "18"
+        ],
+        [
+          3242,
+          "01"
+        ],
+        [
+          3246,
+          "01"
+        ],
+        [
+          3248,
+          "2f7573722f6c69622f6c69625044537461742e64796c6962"
+        ]
+      ]
+    },
+    {
+      "target": "/usr/lib/libbz2.1.0.dylib",
+      "previous": null,
+      "sha256": "1ef47a02390564ebb5d724c93ae25d470a39ed90047d4d07cee289fee6b8d0e5"
+    },
+    {
+      "target": "/usr/lib/libexpat.1.dylib",
+      "previous": null,
+      "sha256": "18dc2df6959ed3932873741894c2da26126e437b2d629a747e079fba265ac9d7"
+    },
+    {
+      "target": "/usr/lib/libxar.1.dylib",
+      "previous": null,
+      "sha256": "d0409926d2a70214abac8e6d3c9c3706d88b51a21187f213f4abdca78ea36eeb"
+    },
+    {
+      "target": "/usr/lib/swift/libswiftCoreFoundation.dylib",
+      "previous": "d597a69d086131c999cbc6239fdd174670809d71fe638b0bbd4c243bab8ffa14",
+      "sha256": "90215f3a83d2f9b81880175622e181f21819558140a9a35b3f075a86b5ec5dcb",
+      "source": "/usr/lib/swift/libswiftCoreFoundation.dylib",
+      "source_sha256": "d597a69d086131c999cbc6239fdd174670809d71fe638b0bbd4c243bab8ffa14",
+      "edits": [
+        [
+          16,
+          "16"
+        ],
+        [
+          20,
+          "0009"
+        ],
+        [
+          26,
+          "00"
+        ],
+        [
+          2264,
+          "1f"
+        ],
+        [
+          2267,
+          "8048"
+        ],
+        [
+          2272,
+          "18"
+        ],
+        [
+          2282,
+          "01"
+        ],
+        [
+          2286,
+          "01"
+        ],
+        [
+          2288,
+          "2f7573722f6c69622f73776966742f6c69627377696674436f726547726170686963732e64796c6962"
+        ]
+      ]
+    },
+    {
+      "target": "/usr/lib/swift/libswiftCoreGraphics.dylib",
+      "previous": "12feb8e6c46f94687a089927732db0ba4d6cc42db20a94d4a73dbc73ead80b34",
+      "sha256": "9b9349316beed336203c75ea4868377749703fd87a40a9ca543a922c2fe4f487"
+    },
+    {
+      "target": "/usr/lib/swift/libswiftNetwork.dylib",
+      "previous": null,
+      "sha256": "2ccf26455260faf1aaf3190b0c7df85c32e7218290513a466e253ab04b6e0c02"
+    }
+  ]
+}

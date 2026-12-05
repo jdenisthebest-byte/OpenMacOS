@@ -1,0 +1,908 @@
+{
+  "results": [
+    {
+      "id": "1password",
+      "name": "1Password",
+      "version": null,
+      "kind": "Electron",
+      "source": "https://1password.com",
+      "reference": {
+        "project": "RefyOS",
+        "status": "progress",
+        "import_coverage_percent": null
+      },
+      "status": "Blocked",
+      "result": "The Intel Electron executable stops at AVFAudio.framework.",
+      "observed_version": "8.12.48"
+    },
+    {
+      "id": "alttab",
+      "name": "AltTab",
+      "version": "11.10.2",
+      "kind": "AppKit",
+      "source": "https://github.com/lwouis/alt-tab-macos",
+      "reference": {
+        "project": "RefyOS",
+        "status": "surveyed",
+        "import_coverage_percent": 81.7
+      },
+      "status": "Blocked",
+      "result": "The loader requires CoreTelephony.",
+      "observed_version": null
+    },
+    {
+      "id": "appcommander",
+      "name": "AppCommander",
+      "version": "1.0",
+      "kind": "SwiftUI",
+      "source": null,
+      "reference": {
+        "project": "RefyOS",
+        "status": "surveyed",
+        "import_coverage_percent": 61.1
+      },
+      "status": "Build needed",
+      "result": "The exact 1.0 Intel bundle is still needed.",
+      "observed_version": null
+    },
+    {
+      "id": "bun",
+      "name": "Bun",
+      "version": "1.4.5",
+      "kind": "Command line",
+      "source": "https://github.com/oven-sh/bun",
+      "reference": {
+        "project": "RefyOS",
+        "status": "works",
+        "import_coverage_percent": 100
+      },
+      "status": "Workflow checked",
+      "result": "Ran JavaScript and printed the expected value.",
+      "observed_version": "1.4.5"
+    },
+    {
+      "id": "bzip2",
+      "name": "bzip2",
+      "version": "1.0.8",
+      "kind": "Built-in tools",
+      "source": "https://sourceware.org/bzip2/",
+      "reference": {
+        "project": "RefyOS",
+        "status": "works",
+        "import_coverage_percent": null
+      },
+      "status": "Workflow checked",
+      "result": "Compressed and decompressed the input byte for byte.",
+      "observed_version": "1.0.8"
+    },
+    {
+      "id": "chromium",
+      "name": "Chromium",
+      "version": null,
+      "kind": "Chromium",
+      "source": "https://www.chromium.org/getting-involved/download-chromium/",
+      "status": "Blocked",
+      "result": "Both the version and unprivileged headless runs stop at /usr/lib/libsandbox.1.dylib.",
+      "observed_version": "161.0.8202.0"
+    },
+    {
+      "id": "claude-code",
+      "name": "Claude Code",
+      "version": "2.1.330",
+      "kind": "Command line",
+      "source": "https://claude.com/claude-code",
+      "reference": {
+        "project": "RefyOS",
+        "status": "works",
+        "import_coverage_percent": null
+      },
+      "status": "Startup checked",
+      "result": "Printed its version and command help.",
+      "observed_version": "2.1.330"
+    },
+    {
+      "id": "codeedit",
+      "name": "CodeEdit",
+      "version": "0.3.6",
+      "kind": "SwiftUI",
+      "source": "https://github.com/CodeEditApp/CodeEdit",
+      "reference": {
+        "project": "RefyOS",
+        "status": "surveyed",
+        "import_coverage_percent": 52.6
+      },
+      "status": "Blocked",
+      "result": "The loader requires ExtensionKit.",
+      "observed_version": null
+    },
+    {
+      "id": "codex",
+      "name": "Codex CLI",
+      "version": "0.172.0",
+      "kind": "Command line",
+      "source": "https://github.com/openai/codex",
+      "reference": {
+        "project": "RefyOS",
+        "status": "works",
+        "import_coverage_percent": null
+      },
+      "status": "Blocked",
+      "result": "The executable requires the Security constant kSecAttrKeyTypeAES.",
+      "observed_version": null
+    },
+    {
+      "id": "coteditor-7.1.2",
+      "name": "CotEditor",
+      "version": "7.1.2",
+      "kind": "AppKit + SwiftUI",
+      "source": "https://github.com/coteditor/CotEditor/releases",
+      "reference": {
+        "project": "Cutefish Reef"
+      },
+      "status": "Blocked",
+      "result": "The loader requires StoreKit.",
+      "observed_version": null
+    },
+    {
+      "id": "coteditor",
+      "name": "CotEditor",
+      "version": "7.1.3",
+      "kind": "AppKit + SwiftUI",
+      "source": "https://github.com/coteditor/CotEditor",
+      "reference": {
+        "project": "RefyOS",
+        "status": "surveyed",
+        "import_coverage_percent": 44.3
+      },
+      "status": "Blocked",
+      "result": "The loader requires StoreKit.",
+      "observed_version": null
+    },
+    {
+      "id": "curl",
+      "name": "curl",
+      "version": "8.21.0",
+      "kind": "Built-in tools",
+      "source": "https://curl.se",
+      "reference": {
+        "project": "RefyOS",
+        "status": "works",
+        "import_coverage_percent": null
+      },
+      "status": "Workflow checked",
+      "result": "Read a local URL and matched the content byte for byte.",
+      "observed_version": "8.21.0"
+    },
+    {
+      "id": "deno",
+      "name": "Deno",
+      "version": "2.9.8",
+      "kind": "Command line",
+      "source": "https://github.com/denoland/deno",
+      "reference": {
+        "project": "RefyOS",
+        "status": "works",
+        "import_coverage_percent": 100
+      },
+      "status": "Workflow checked",
+      "result": "Ran the original executable and evaluated JavaScript offline.",
+      "observed_version": "2.9.8"
+    },
+    {
+      "id": "discord",
+      "name": "Discord",
+      "version": null,
+      "kind": "Electron",
+      "source": "https://discord.com",
+      "reference": {
+        "project": "RefyOS",
+        "status": "progress",
+        "import_coverage_percent": null
+      },
+      "status": "Blocked",
+      "result": "The Intel Electron executable stops at AVFAudio.framework.",
+      "observed_version": "0.0.425"
+    },
+    {
+      "id": "enchanted",
+      "name": "Enchanted",
+      "version": "1.8.2",
+      "kind": "SwiftUI",
+      "source": "https://github.com/gluonfield/enchanted",
+      "reference": {
+        "project": "RefyOS",
+        "status": "surveyed",
+        "import_coverage_percent": 50.8
+      },
+      "status": "Build needed",
+      "result": "The 1.8.2 source release has no downloadable desktop binary in its release assets.",
+      "observed_version": null
+    },
+    {
+      "id": "fd",
+      "name": "fd",
+      "version": "10.5.2",
+      "kind": "Command line",
+      "source": "https://github.com/sharkdp/fd",
+      "reference": {
+        "project": "RefyOS",
+        "status": "works",
+        "import_coverage_percent": 100
+      },
+      "status": "Workflow checked",
+      "result": "Found the expected file in an isolated directory.",
+      "observed_version": "10.5.2"
+    },
+    {
+      "id": "figma",
+      "name": "Figma",
+      "version": null,
+      "kind": "Electron",
+      "source": "https://www.figma.com",
+      "reference": {
+        "project": "RefyOS",
+        "status": "progress",
+        "import_coverage_percent": null
+      },
+      "status": "Blocked",
+      "result": "The Intel Electron executable stops at AVFAudio.framework.",
+      "observed_version": "126.12.8"
+    },
+    {
+      "id": "firefox",
+      "name": "Firefox",
+      "version": "161.0",
+      "kind": "Other native",
+      "source": "https://www.mozilla.org/firefox/",
+      "reference": {
+        "project": "RefyOS",
+        "status": "partial",
+        "import_coverage_percent": 100
+      },
+      "status": "Startup checked",
+      "result": "XPCOM loads and Firefox reports its version. Its Dock icon appears. The local HTML screenshot test reaches its time limit.",
+      "observed_version": "161.0"
+    },
+    {
+      "id": "ghostty",
+      "name": "Ghostty",
+      "version": "1.4.0",
+      "kind": "AppKit + SwiftUI",
+      "source": "https://ghostty.org/download",
+      "reference": {
+        "project": "Cutefish Reef"
+      },
+      "status": "Blocked",
+      "result": "The Intel 1.4.0 binary reaches SwiftUI.SafeAreaRegions.all in the experimental SwiftUI run. A terminal session has yet to launch.",
+      "observed_version": null
+    },
+    {
+      "id": "gh",
+      "name": "GitHub CLI",
+      "version": "2.105.0",
+      "kind": "Command line",
+      "source": "https://github.com/cli/cli",
+      "reference": {
+        "project": "RefyOS",
+        "status": "works",
+        "import_coverage_percent": 100
+      },
+      "status": "Workflow checked",
+      "result": "Printed its exact version and generated Bash shell completions.",
+      "observed_version": "2.105.0"
+    },
+    {
+      "id": "go",
+      "name": "Go",
+      "version": "1.27.4",
+      "kind": "Command line",
+      "source": "https://go.dev/",
+      "reference": {
+        "project": "RefyOS",
+        "status": "works",
+        "import_coverage_percent": 100
+      },
+      "status": "Workflow checked",
+      "result": "Compiled a local source file into a nonempty object. A separate full build-and-run test hit its time limit.",
+      "observed_version": "1.27.4"
+    },
+    {
+      "id": "gzip",
+      "name": "gzip",
+      "version": "file_cmds-479",
+      "kind": "Built-in tools",
+      "source": "https://github.com/apple-oss-distributions/file_cmds",
+      "reference": {
+        "project": "RefyOS",
+        "status": "works",
+        "import_coverage_percent": null
+      },
+      "status": "Workflow checked",
+      "result": "Compressed and decompressed the input byte for byte. The file_cmds revision is unverified.",
+      "observed_version": null
+    },
+    {
+      "id": "hammerspoon",
+      "name": "Hammerspoon",
+      "version": "1.1.1",
+      "kind": "AppKit",
+      "source": "https://github.com/Hammerspoon/hammerspoon",
+      "reference": {
+        "project": "RefyOS",
+        "status": "surveyed",
+        "import_coverage_percent": 67.8
+      },
+      "status": "Blocked",
+      "result": "The loader requires libxml2.2.dylib.",
+      "observed_version": null
+    },
+    {
+      "id": "hdiutil",
+      "name": "hdiutil",
+      "version": null,
+      "kind": "Built-in tools",
+      "source": null,
+      "reference": {
+        "project": "RefyOS",
+        "status": "works",
+        "import_coverage_percent": null
+      },
+      "status": "Absent",
+      "result": "hdiutil is absent from the guest.",
+      "observed_version": null
+    },
+    {
+      "id": "hexfiend",
+      "name": "Hex Fiend",
+      "version": "2.18.1",
+      "kind": "AppKit",
+      "source": "https://github.com/HexFiend/HexFiend",
+      "reference": {
+        "project": "RefyOS",
+        "status": "surveyed",
+        "import_coverage_percent": null
+      },
+      "status": "Blocked",
+      "result": "The loader requires Tcl 8.5.",
+      "observed_version": null
+    },
+    {
+      "id": "homebrew",
+      "name": "Homebrew",
+      "version": "7.0.16",
+      "kind": "Command line",
+      "source": "https://brew.sh",
+      "reference": {
+        "project": "RefyOS",
+        "status": "partial",
+        "import_coverage_percent": null
+      },
+      "status": "Startup only",
+      "result": "The 7.0.16 release tree starts and prints its generic archive version banner. Package installation remains unverified.",
+      "observed_version": null
+    },
+    {
+      "id": "hornet-doin",
+      "name": "HoRNet DoIn",
+      "version": "1.3.3",
+      "kind": "Other native",
+      "source": "https://www.hornetplugins.com",
+      "reference": {
+        "project": "RefyOS",
+        "status": "works",
+        "import_coverage_percent": null
+      },
+      "status": "Build needed",
+      "result": "The 1.3.3 macOS distribution was unavailable to this test run.",
+      "observed_version": null
+    },
+    {
+      "id": "network-cmds",
+      "name": "ifconfig, ping, netstat, route, arp",
+      "version": "network_cmds-741.100.2",
+      "kind": "Built-in tools",
+      "source": "https://github.com/apple-oss-distributions/network_cmds",
+      "reference": {
+        "project": "RefyOS",
+        "status": "works",
+        "import_coverage_percent": null
+      },
+      "status": "Workflow checked",
+      "result": "All five native tools passed their loopback or routing-table checks.",
+      "observed_version": "network_cmds-741.100.2"
+    },
+    {
+      "id": "iina",
+      "name": "IINA",
+      "version": "1.5.1",
+      "kind": "AppKit + SwiftUI",
+      "source": "https://github.com/iina/iina",
+      "reference": {
+        "project": "RefyOS",
+        "status": "surveyed",
+        "import_coverage_percent": 72.8
+      },
+      "also_requested_by": "Cutefish Reef list",
+      "status": "Blocked",
+      "result": "The CoreVideo additions load. FFmpeg now stops at VideoToolbox's kVTCompressionPropertyKey_DataRateLimits.",
+      "observed_version": null
+    },
+    {
+      "id": "iterm2",
+      "name": "iTerm2",
+      "version": "3.7.9",
+      "kind": "AppKit + SwiftUI",
+      "source": "https://github.com/gnachman/iTerm2",
+      "reference": {
+        "project": "RefyOS",
+        "status": "surveyed",
+        "import_coverage_percent": 75.7
+      },
+      "status": "Blocked",
+      "result": "The loader requires libaprutil-1.0.dylib.",
+      "observed_version": null
+    },
+    {
+      "id": "itsycal-0.15.15",
+      "name": "Itsycal",
+      "version": "0.15.15",
+      "kind": "AppKit",
+      "source": "https://itsycal.s3.amazonaws.com/Itsycal-0.15.15.zip",
+      "reference": {
+        "project": "Cutefish Reef"
+      },
+      "status": "Blocked",
+      "result": "The app now stops at -[MoTableView setFloatsGroupRows:].",
+      "observed_version": null
+    },
+    {
+      "id": "itsycal",
+      "name": "Itsycal",
+      "version": "0.29.0",
+      "kind": "AppKit",
+      "source": "https://github.com/sfsam/Itsycal",
+      "reference": {
+        "project": "RefyOS",
+        "status": "surveyed",
+        "import_coverage_percent": 94.5
+      },
+      "status": "ARM64 release",
+      "result": "The official 0.29.0 executable contains only an ARM64 slice. XNU rejected it on the Intel VM.",
+      "observed_version": "0.29.0"
+    },
+    {
+      "id": "jq",
+      "name": "jq",
+      "version": "1.8.2",
+      "kind": "Command line",
+      "source": "https://github.com/jqlang/jq",
+      "reference": {
+        "project": "RefyOS",
+        "status": "works",
+        "import_coverage_percent": 100
+      },
+      "status": "Workflow checked",
+      "result": "Evaluated JSON and returned the expected Boolean result.",
+      "observed_version": "1.8.2"
+    },
+    {
+      "id": "keepingyouawake",
+      "name": "KeepingYouAwake",
+      "version": "1.6.8",
+      "kind": "AppKit",
+      "source": "https://github.com/newmarcel/KeepingYouAwake",
+      "reference": {
+        "project": "RefyOS",
+        "status": "partial",
+        "import_coverage_percent": 99
+      },
+      "status": "Blocked",
+      "result": "The loader requires NSDateComponentsFormatter.",
+      "observed_version": null
+    },
+    {
+      "id": "keka",
+      "name": "Keka",
+      "version": "1.6.8",
+      "kind": "AppKit",
+      "source": "https://www.keka.io/",
+      "reference": {
+        "project": "Cutefish Reef"
+      },
+      "status": "Workflow checked",
+      "result": "The original archive tool compressed and extracted bytes that matched. The ZIP and preferences windows were observed in the 0.9 VM.",
+      "observed_version": "1.6.8"
+    },
+    {
+      "id": "linearmouse",
+      "name": "LinearMouse",
+      "version": null,
+      "kind": "AppKit + SwiftUI",
+      "source": "https://github.com/linearmouse/linearmouse",
+      "reference": {
+        "project": "RefyOS",
+        "status": "surveyed",
+        "import_coverage_percent": 59.2
+      },
+      "status": "Blocked",
+      "result": "The loader requires CoreBluetooth.",
+      "observed_version": "0.13.0"
+    },
+    {
+      "id": "maccy",
+      "name": "Maccy",
+      "version": "2.8.0",
+      "kind": "SwiftUI",
+      "source": "https://github.com/p0deje/Maccy",
+      "reference": {
+        "project": "RefyOS",
+        "status": "surveyed",
+        "import_coverage_percent": 54.1
+      },
+      "status": "Blocked",
+      "result": "The loader requires SwiftData.",
+      "observed_version": null
+    },
+    {
+      "id": "macvim",
+      "name": "MacVim",
+      "version": "r184",
+      "kind": "AppKit",
+      "source": "https://github.com/macvim-dev/macvim",
+      "reference": {
+        "project": "RefyOS",
+        "status": "works",
+        "import_coverage_percent": 95.3
+      },
+      "status": "Blocked",
+      "result": "The GUI stops at NSProtocolChecker. The bundled Vim executable requires libncurses.5.4.dylib.",
+      "observed_version": "9.2.1252 (r184)"
+    },
+    {
+      "id": "mstodo",
+      "name": "Microsoft To Do",
+      "version": "2.169 (260306.1239)",
+      "kind": "AppKit + SwiftUI",
+      "source": "https://apps.apple.com/app/microsoft-to-do/id1274495053",
+      "reference": {
+        "project": "RefyOS",
+        "status": "surveyed",
+        "import_coverage_percent": 73.9
+      },
+      "status": "Build needed",
+      "result": "The exact Mac App Store bundle is still needed.",
+      "observed_version": null
+    },
+    {
+      "id": "word",
+      "name": "Microsoft Word",
+      "version": "16.114",
+      "kind": "Other native",
+      "source": "https://learn.microsoft.com/officeupdates/update-history-office-for-mac",
+      "reference": {
+        "project": "Cutefish Reef"
+      },
+      "status": "Blocked",
+      "result": "Microsoft's full 26101123 release stopped at Quartz in the 0.9 VM.",
+      "observed_version": null
+    },
+    {
+      "id": "monitorcontrol",
+      "name": "MonitorControl",
+      "version": "4.4.0",
+      "kind": "AppKit + SwiftUI",
+      "source": "https://github.com/MonitorControl/MonitorControl",
+      "reference": {
+        "project": "RefyOS",
+        "status": "surveyed",
+        "import_coverage_percent": 91.5
+      },
+      "status": "Blocked",
+      "result": "The loader requires the OSD private framework.",
+      "observed_version": null
+    },
+    {
+      "id": "mygo",
+      "name": "MyGo Music",
+      "version": "0.1.25",
+      "kind": "Other native",
+      "source": "https://music.egoist.dev/download/",
+      "reference": {
+        "project": "Cutefish Reef"
+      },
+      "status": "Blocked",
+      "result": "The Intel app reaches its delegate and crashes while copying a block callback.",
+      "observed_version": null
+    },
+    {
+      "id": "netnewswire",
+      "name": "NetNewsWire",
+      "version": "7.2.1",
+      "kind": "AppKit + SwiftUI",
+      "source": "https://github.com/Ranchero-Software/NetNewsWire/releases",
+      "reference": {
+        "project": "Cutefish Reef"
+      },
+      "status": "Blocked",
+      "result": "The local CloudKit layer loads. The executable stops at Foundation's Data.range(of:options:in:).",
+      "observed_version": null
+    },
+    {
+      "id": "node",
+      "name": "Node.js",
+      "version": "26.13.1",
+      "kind": "Command line",
+      "source": "https://nodejs.org/",
+      "reference": {
+        "project": "RefyOS",
+        "status": "works",
+        "import_coverage_percent": 100
+      },
+      "status": "Workflow checked",
+      "result": "Ran the original executable and evaluated JavaScript offline.",
+      "observed_version": "26.13.1"
+    },
+    {
+      "id": "notion",
+      "name": "Notion",
+      "version": null,
+      "kind": "Electron",
+      "source": "https://www.notion.com",
+      "reference": {
+        "project": "RefyOS",
+        "status": "progress",
+        "import_coverage_percent": null
+      },
+      "status": "Blocked",
+      "result": "The Intel Electron executable stops at AVFAudio.framework.",
+      "observed_version": "7.46.0"
+    },
+    {
+      "id": "omnifocus",
+      "name": "OmniFocus",
+      "version": "4.9.3",
+      "kind": "AppKit + SwiftUI",
+      "source": "https://www.omnigroup.com/omnifocus",
+      "reference": {
+        "project": "Cutefish Reef"
+      },
+      "status": "Blocked",
+      "result": "The developer-signed Intel release stopped at AVKit in the 0.9 VM.",
+      "observed_version": null
+    },
+    {
+      "id": "opencode",
+      "name": "opencode",
+      "version": "1.19.6",
+      "kind": "Command line",
+      "source": "https://github.com/sst/opencode",
+      "reference": {
+        "project": "RefyOS",
+        "status": "works",
+        "import_coverage_percent": null
+      },
+      "status": "Startup checked",
+      "result": "Printed its version and command help.",
+      "observed_version": "1.19.6"
+    },
+    {
+      "id": "openemu",
+      "name": "OpenEmu",
+      "version": "2.4.1",
+      "kind": "AppKit",
+      "source": "https://github.com/OpenEmu/OpenEmu",
+      "reference": {
+        "project": "RefyOS",
+        "status": "surveyed",
+        "import_coverage_percent": 89.9
+      },
+      "status": "Blocked",
+      "result": "The loader requires Quartz.",
+      "observed_version": null
+    },
+    {
+      "id": "pika",
+      "name": "Pika",
+      "version": "2.0.3",
+      "kind": "SwiftUI",
+      "source": "https://github.com/superhighfives/pika",
+      "reference": {
+        "project": "RefyOS",
+        "status": "partial",
+        "import_coverage_percent": null
+      },
+      "status": "Blocked",
+      "result": "The app now stops at _NSMaxValueBinding.",
+      "observed_version": null
+    },
+    {
+      "id": "reaper",
+      "name": "REAPER",
+      "version": "7.86",
+      "kind": "Other native",
+      "source": "https://www.reaper.fm/",
+      "reference": {
+        "project": "RefyOS",
+        "status": "works",
+        "import_coverage_percent": 88.9
+      },
+      "status": "Blocked",
+      "result": "The loader requires libstdc++.6.dylib.",
+      "observed_version": "7.86.0_f6d0464"
+    },
+    {
+      "id": "rectangle",
+      "name": "Rectangle",
+      "version": "2.0.5",
+      "kind": "AppKit + SwiftUI",
+      "source": "https://github.com/rxhanson/Rectangle",
+      "reference": {
+        "project": "RefyOS",
+        "status": "surveyed",
+        "import_coverage_percent": 64.6
+      },
+      "status": "Blocked",
+      "result": "The app now stops at _NSMaxValueBinding.",
+      "observed_version": null
+    },
+    {
+      "id": "ripgrep",
+      "name": "ripgrep",
+      "version": "16.0.0",
+      "kind": "Command line",
+      "source": "https://github.com/BurntSushi/ripgrep",
+      "reference": {
+        "project": "RefyOS",
+        "status": "works",
+        "import_coverage_percent": 100
+      },
+      "status": "Workflow checked",
+      "result": "Matched the expected line in a local file.",
+      "observed_version": "16.0.0"
+    },
+    {
+      "id": "sequelace",
+      "name": "Sequel Ace",
+      "version": "6.1.0 (20117)",
+      "kind": "AppKit + SwiftUI",
+      "source": "https://github.com/Sequel-Ace/Sequel-Ace",
+      "reference": {
+        "project": "RefyOS",
+        "status": "surveyed",
+        "import_coverage_percent": 65.5
+      },
+      "status": "Blocked",
+      "result": "The loader requires CoreTelephony.",
+      "observed_version": null
+    },
+    {
+      "id": "slack",
+      "name": "Slack",
+      "version": null,
+      "kind": "Electron",
+      "source": "https://slack.com",
+      "reference": {
+        "project": "RefyOS",
+        "status": "progress",
+        "import_coverage_percent": null
+      },
+      "status": "Blocked",
+      "result": "The Intel Electron executable stops at AVFAudio.framework.",
+      "observed_version": "4.53.292"
+    },
+    {
+      "id": "sloth",
+      "name": "Sloth",
+      "version": "3.6",
+      "kind": "AppKit",
+      "source": "https://sveinbjorn.org/sloth",
+      "reference": {
+        "project": "Cutefish Reef"
+      },
+      "status": "Window observed",
+      "result": "The file-list window appeared in the 0.10 VM. Sample process and file rows were observed in the 0.9 VM.",
+      "observed_version": "3.6"
+    },
+    {
+      "id": "speedtest",
+      "name": "Speedtest by Ookla",
+      "version": "1.29",
+      "kind": "GUI",
+      "source": "https://apps.apple.com/app/speedtest-by-ookla/id1153157709",
+      "reference": {
+        "project": "Cutefish Reef"
+      },
+      "status": "Build needed",
+      "result": "The exact Mac App Store bundle is still needed.",
+      "observed_version": null
+    },
+    {
+      "id": "stats",
+      "name": "Stats",
+      "version": "3.1.1",
+      "kind": "AppKit + SwiftUI",
+      "source": "https://github.com/exelban/stats",
+      "reference": {
+        "project": "RefyOS",
+        "status": "surveyed",
+        "import_coverage_percent": 71.3
+      },
+      "status": "Blocked",
+      "result": "The loader requires WidgetKit.",
+      "observed_version": null
+    },
+    {
+      "id": "sudo",
+      "name": "sudo",
+      "version": "1.9.17p2",
+      "kind": "Built-in tools",
+      "source": "https://www.sudo.ws",
+      "reference": {
+        "project": "RefyOS",
+        "status": "works",
+        "import_coverage_percent": null
+      },
+      "status": "Absent",
+      "result": "sudo is absent from the guest.",
+      "observed_version": null
+    },
+    {
+      "id": "swiftbar",
+      "name": "SwiftBar",
+      "version": "2.1.1",
+      "kind": "AppKit + SwiftUI",
+      "source": "https://github.com/swiftbar/SwiftBar",
+      "reference": {
+        "project": "RefyOS",
+        "status": "works",
+        "import_coverage_percent": null
+      },
+      "status": "Blocked",
+      "result": "The loader requires Intents.",
+      "observed_version": null
+    },
+    {
+      "id": "tailscale",
+      "name": "Tailscale",
+      "version": "1.105.0",
+      "kind": "Command line",
+      "source": "https://tailscale.com",
+      "reference": {
+        "project": "RefyOS",
+        "status": "partial",
+        "import_coverage_percent": null
+      },
+      "status": "Build needed",
+      "result": "The exact 1.105.0 Intel build was unavailable to this test run.",
+      "observed_version": null
+    },
+    {
+      "id": "tar",
+      "name": "tar (bsdtar)",
+      "version": "3.8.8",
+      "kind": "Built-in tools",
+      "source": "https://www.libarchive.org",
+      "reference": {
+        "project": "RefyOS",
+        "status": "works",
+        "import_coverage_percent": null
+      },
+      "status": "Workflow checked",
+      "result": "Created an archive and extracted matching bytes. The requested bsdtar revision is unverified.",
+      "observed_version": null
+    },
+    {
+      "id": "telegram-macos",
+      "name": "Telegram for macOS",
+      "version": "13.2.0",
+      "kind": "AppKit + SwiftUI",
+      "source": "https://macos.telegram.org",
+      "reference": {
+        "project": "Cutefish Reef"
+      },
+      "status": "Blocked",
+      "result": "The loader requires SceneKit.",
+      "observed_version": null
+    }
+  ]
+}
