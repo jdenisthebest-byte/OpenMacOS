@@ -14,7 +14,9 @@ Reported by the project developer; independent verification and reproducible tes
 | --- | --- |
 | Ghostty | Main interface launches; terminal sessions are not functional yet. |
 | Keka | Runs smoothly in current reported testing. |
-| Itsycal | Launches to its move-to-Applications prompt. |
+| Itsycal | Launches to its move-to-Applications prompt. | 
+| Claude Code 2.1.330 | Version command returns output; full CLI operation is not yet verified. |
+| Firefox | Local browser fixture renders and displays JavaScript arithmetic result 42; broader browsing is unverified. |
 
 ### Compatibility demonstrated in related Darwin projects
 
@@ -58,6 +60,13 @@ Reaches the move-to-Applications prompt; full functionality is not established.
 Compression settings and preferences windows render; the developer reports smooth operation.
 
 ![Keka running](keka-running.webp)
+
+### December 5, 2026 — new VM tests
+
+- **Claude Code 2.1.330:** version output visible; fixture completion not shown.
+- **Firefox:** localhost page renders with JavaScript test result 42.
+
+Screenshot files are pending upload.
 
 ## Roadmap
 
