@@ -1,0 +1,55 @@
+Intel Darwin VM launch probes, December 5, 2026
+Google Chrome for Testing 158.0.8127.107, mac-x64
+Microsoft Word 16.115.3 (26112915), x86_64 slice
+
+OpenMac 0.11 baseline
+OPENMAC_SYSTEM Darwin 25.5.0 x86_64
+OPENMAC_RESULT window-metadata behavior 0
+OPENMAC_RESULT weak-map behavior 0
+OPENMAC_RESULT sandbox-fixture behavior 0
+OPENMAC_RESULT avfaudio-fixture behavior 0
+OPENMAC_RESULT directory-fixture behavior 0
+OPENMAC_RESULT menu-fixture behavior 0
+OPENMAC_RESULT edge-insets-fixture behavior 0
+OPENMAC_RESULT quartz-fixture behavior 0
+OPENMAC_TEST word launch
+dyld: Library not loaded: /System/Library/Frameworks/CallKit.framework/Versions/A/CallKit
+  Reason: image not found
+OPENMAC_RESULT word launch 134
+OPENMAC_TEST chrome version
+dyld: Library not loaded: /System/Library/Frameworks/CryptoTokenKit.framework/Versions/A/CryptoTokenKit
+  Reason: image not found
+OPENMAC_RESULT chrome version 134
+OPENMAC_TEST chrome render
+dyld: Library not loaded: /System/Library/Frameworks/CryptoTokenKit.framework/Versions/A/CryptoTokenKit
+  Reason: image not found
+OPENMAC_RESULT chrome render 134
+OPENMAC_PROBE_COMPLETE
+
+OpenMac 0.12 with CryptoTokenKit, CallKit and CoreMediaIO
+OPENMAC_SYSTEM Darwin 25.5.0 x86_64
+OPENMAC_PROVIDER_TEST CryptoTokenKit PASS
+OPENMAC_PROVIDER_TEST CallKit PASS
+OPENMAC_PROVIDER_TEST CoreMediaIO PASS
+OPENMAC_RESULT providers-fixture behavior 0
+OPENMAC_RESULT window-metadata behavior 0
+OPENMAC_RESULT weak-map behavior 0
+OPENMAC_RESULT sandbox-fixture behavior 0
+OPENMAC_RESULT avfaudio-fixture behavior 0
+OPENMAC_RESULT directory-fixture behavior 0
+OPENMAC_RESULT menu-fixture behavior 0
+OPENMAC_RESULT edge-insets-fixture behavior 0
+OPENMAC_RESULT quartz-fixture behavior 0
+OPENMAC_TEST word launch
+dyld: Library not loaded: /System/Library/Frameworks/Photos.framework/Versions/A/Photos
+  Reason: image not found
+OPENMAC_RESULT word launch 134
+OPENMAC_TEST chrome version
+dyld: Library not loaded: /System/Library/Frameworks/CoreBluetooth.framework/Versions/A/CoreBluetooth
+  Reason: image not found
+OPENMAC_RESULT chrome version 134
+OPENMAC_TEST chrome render
+dyld: Library not loaded: /System/Library/Frameworks/CoreBluetooth.framework/Versions/A/CoreBluetooth
+  Reason: image not found
+OPENMAC_RESULT chrome render 134
+OPENMAC_PROBE_COMPLETE

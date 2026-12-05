@@ -59,7 +59,7 @@ run_case() {
     return "$status"
 }
 
-for fixture in window-metadata weak-map sandbox-fixture avfaudio-fixture directory-fixture menu-fixture edge-insets-fixture; do
+for fixture in providers-fixture window-metadata weak-map sandbox-fixture avfaudio-fixture directory-fixture menu-fixture edge-insets-fixture; do
     if [[ -x "$volume/$fixture" ]]; then
         run_case "$fixture" behavior 20 "$volume/$fixture"
     fi
@@ -114,16 +114,28 @@ page="file://$volume/browser-proof.html"
 firefox="$volume/apps/firefox/Firefox.app/Contents/MacOS/firefox"
 chromium="$volume/apps/chromium/Chromium.app/Contents/MacOS/Chromium"
 runner="$volume/run-unprivileged"
-if [[ -x "$chromium" && -x "$runner" ]]; then
-    mkdir -p "$work/chromium-home"
-    chown nobody "$work/chromium-home"
-    HOME="$work/chromium-home" run_case chromium version 20 "$runner" "$chromium" --version
-    if HOME="$work/chromium-home" run_case chromium render 100 "$runner" "$chromium" \
-            --headless --user-data-dir="$work/chromium-home/profile" --dump-dom "$page" &&
-            grep -Fq 'id="openmac-result">42<' "$work/result"; then
-        printf 'OPENMAC_WORKFLOW chromium local-dom-and-javascript 42\n'
+probe_browser() {
+    local target=$1 binary=$2 home="$work/$1-home"
+    [[ -x "$binary" ]] || return 0
+    if [[ ! -x "$runner" ]]; then
+        printf 'OPENMAC_ABSENT %s runner\n' "$target"
+        return 0
     fi
+    mkdir -m 0700 "$home" && chown nobody "$home" || return 1
+    HOME="$home" run_case "$target" version 20 "$runner" "$binary" --version
+    if HOME="$home" run_case "$target" render 100 "$runner" "$binary" \
+            --headless --user-data-dir="$home/profile" --dump-dom "$page" &&
+            grep -Fq 'id="openmac-result">42<' "$work/result"; then
+        printf 'OPENMAC_WORKFLOW %s local-dom-and-javascript 42\n' "$target"
+    fi
+}
+
+probe_browser chromium "$chromium"
+chrome="$volume/apps/chrome/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing"
+if [[ ! -x "$chrome" ]]; then
+    chrome="$volume/apps/chrome/Google Chrome.app/Contents/MacOS/Google Chrome"
 fi
+probe_browser chrome "$chrome"
 
 if [[ -x "$firefox" ]]; then
     mkdir -p "$work/firefox-home/profile" "$work/firefox-home/cache"

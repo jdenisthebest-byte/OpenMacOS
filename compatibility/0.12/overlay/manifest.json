@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "files": [
+    {
+      "file": "CryptoTokenKit",
+      "target": "/System/Library/Frameworks/CryptoTokenKit.framework/Versions/A/CryptoTokenKit",
+      "sha256": "9a779adf28b9333ad2f809d2fc9e97a20e85027b39d167b9a1a4d2ba905ca288"
+    },
+    {
+      "file": "CallKit",
+      "target": "/System/Library/Frameworks/CallKit.framework/Versions/A/CallKit",
+      "sha256": "f4a04b639d2ade8743dba966294686446c611b80d0f44e42164dc52e06662144"
+    },
+    {
+      "file": "CoreMediaIO",
+      "target": "/System/Library/Frameworks/CoreMediaIO.framework/Versions/A/CoreMediaIO",
+      "sha256": "7b2e4e38a40378c27b31d1fdb779c8389e70083ed73947532f11e300ca78d94a"
+    }
+  ]
+}

@@ -46,8 +46,9 @@ The source directories below preserve the compatibility kits, hardware patches, 
 | PureDarwin-SwiftUI-VM-0.1 | [16 files](../archive/PureDarwin-SwiftUI-VM-0.1/) |
 | PureDarwin-UI-AppIntents-VM-0.2 | [53 files](../archive/PureDarwin-UI-AppIntents-VM-0.2/) |
 
-The original disk images and compiled kits are external build inputs. Their archived names and checksums identify the exact files used during development.
-The vendors supply their own application bundles. The source archives retain upstream notices and license files.
+The [compatibility kit downloads](../builds/) include the runtime overlays and fixtures. The [0.12 Chrome and Word checkpoint](../compatibility/0.12/) includes a built overlay and its VM test output.
+
+The base disk images are separate build inputs. The table identifies the original files used during development. Use the [published kit checksums](../builds/SHA256SUMS) for the repository downloads. The vendors supply their own application bundles. The source archives retain upstream notices and license files.
 
 | Original build input | Size (bytes) | SHA-256 |
 | --- | ---: | --- |
