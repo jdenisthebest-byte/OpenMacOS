@@ -6,7 +6,7 @@ OpenMac OS is our independent operating system project, based on a fork of the u
 
 > **Development status:** Experimental. OpenMac 0.11 boots in an x86_64 QEMU VM. Boot and hardware support on the Acer Aspire A315-24P remain unverified.
 
-The [checkpoint index](docs/checkpoints.md) links to the runtime updates, source patches, fixtures, test evidence and Acer work. The [compatibility kits](builds/) and [0.12 Chrome and Word tests](compatibility/0.12/) document the VM and its build inputs.
+The [checkpoint index](docs/checkpoints.md) links to the runtime updates, source patches, fixtures, test evidence and Acer work. The [compatibility kits](builds/) and [0.13 Chrome and Word tests](compatibility/0.13/) document the VM and its build inputs.
 
 ## Current application compatibility
 
@@ -19,8 +19,8 @@ The table summarizes developer reports and saved VM results. The [0.11 test repo
 | Itsycal | Launches to its move-to-Applications prompt. | 
 | Claude Code 2.1.330 | Prints its version and reads a generated file against a local API fixture. |
 | Firefox | Local browser fixture renders and displays JavaScript arithmetic result 42; broader browsing is unverified. |
-| Google Chrome for Testing 158.0.8127.107 | Passes the CryptoTokenKit and CoreMediaIO loader checks. Startup stops at CoreBluetooth. |
-| Microsoft Word 16.115.3 | Passes the CallKit loader check. Startup stops at Photos. |
+| Google Chrome for Testing 158.0.8127.107 | Passes CoreBluetooth and the resolver checks. Startup stops at a missing CoreMedia audio API. |
+| Microsoft Word 16.115.3 | Passes CallKit, Photos and PhotosUI. Startup stops at missing MetricKit. |
 
 ### Compatibility demonstrated in related Darwin projects
 

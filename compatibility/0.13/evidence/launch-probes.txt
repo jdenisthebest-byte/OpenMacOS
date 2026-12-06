@@ -1,0 +1,44 @@
+OpenMac 0.13 QEMU compatibility run
+Darwin 25.5.0, x86_64, disposable VM, network disconnected
+
+OPENMAC_SYSTEM Darwin 25.5.0 x86_64
+OPENMAC_PROVIDER_TEST CryptoTokenKit PASS
+OPENMAC_PROVIDER_TEST CallKit PASS
+OPENMAC_PROVIDER_TEST CoreMediaIO PASS
+OPENMAC_RESULT providers-fixture behavior 0
+OPENMAC_PROVIDER_TEST CoreBluetooth PASS
+OPENMAC_PROVIDER_TEST Photos PASS
+OPENMAC_PROVIDER_TEST Speech PASS
+OPENMAC_PROVIDER_TEST CoreML PASS
+OPENMAC_PROVIDER_TEST MediaAccessibility PASS
+OPENMAC_RESULT desktop-providers-fixture behavior 0
+OPENMAC_PROVIDER_TEST Resolver PASS
+OPENMAC_RESULT resolver-fixture behavior 0
+OPENMAC_RESULT window-metadata behavior 0
+OPENMAC_RESULT weak-map behavior 0
+OPENMAC_RESULT sandbox-fixture behavior 0
+OPENMAC_RESULT avfaudio-fixture behavior 0
+OPENMAC_RESULT directory-fixture behavior 0
+OPENMAC_RESULT menu-fixture behavior 0
+OPENMAC_RESULT edge-insets-fixture behavior 0
+OPENMAC_RESULT quartz-fixture behavior 0
+OPENMAC_TEST word launch
+dyld: Library not loaded: /System/Library/Frameworks/MetricKit.framework/Versions/A/MetricKit
+  Referenced from: /Volumes/OpenMacLab/apps/word/Microsoft Word.app/Contents/Frameworks/mso20.framework/Versions/A/mso20
+  Reason: image not found
+OPENMAC_RESULT word launch 134
+OPENMAC_TEST chrome version
+  Referenced from: /Volumes/OpenMacLab/apps/chrome/Google Chrome for Testing.app/Contents/MacOS/../Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Google Chrome for Testing Framework
+  Expected in: /System/Library/Frameworks/CoreMedia.framework/Versions/A/CoreMedia
+dyld: Symbol not found: _CMAudioFormatDescriptionGetStreamBasicDescription
+  Referenced from: /Volumes/OpenMacLab/apps/chrome/Google Chrome for Testing.app/Contents/MacOS/../Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Google Chrome for Testing Framework
+  Expected in: /System/Library/Frameworks/CoreMedia.framework/Versions/A/CoreMedia
+OPENMAC_RESULT chrome version 134
+OPENMAC_TEST chrome render
+  Referenced from: /Volumes/OpenMacLab/apps/chrome/Google Chrome for Testing.app/Contents/MacOS/../Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Google Chrome for Testing Framework
+  Expected in: /System/Library/Frameworks/CoreMedia.framework/Versions/A/CoreMedia
+dyld: Symbol not found: _CMAudioFormatDescriptionGetStreamBasicDescription
+  Referenced from: /Volumes/OpenMacLab/apps/chrome/Google Chrome for Testing.app/Contents/MacOS/../Frameworks/Google Chrome for Testing Framework.framework/Versions/158.0.8127.107/Google Chrome for Testing Framework
+  Expected in: /System/Library/Frameworks/CoreMedia.framework/Versions/A/CoreMedia
+OPENMAC_RESULT chrome render 134
+OPENMAC_PROBE_COMPLETE

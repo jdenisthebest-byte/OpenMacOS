@@ -1,0 +1,4 @@
+module OpenMacPhotoPicker {
+    header "PhotoPicker.h"
+    export *
+}
