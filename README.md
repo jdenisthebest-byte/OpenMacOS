@@ -77,6 +77,16 @@ Compression settings and preferences windows render; the developer reports smoot
 
 The local page displayed the JavaScript result `42`.
 
+#### Ghostty 1.4.0
+
+OpenMac's built-in Terminal displays the original Intel Ghostty version and build information.
+
+![Ghostty 1.4.0 version and build information in the OpenMac VM](docs/screenshots/ghostty-version.png)
+
+With the title bar and decorations hidden, Ghostty starts a shell on `/dev/ttys001`. A usable Ghostty window remains unverified.
+
+![Ghostty startup log showing the display link and shell attachment in the OpenMac VM](docs/screenshots/ghostty-shell-startup.png)
+
 ## Roadmap
 
 | Area | Goal |
